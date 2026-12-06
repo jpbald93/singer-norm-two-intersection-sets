@@ -174,11 +174,11 @@ attachments:
 | `reviews/GATE_SHEET_R3.md` (claim rows, no verdicts) | 10 578 | `3e6366d0aef0b700cbf98cc142d86beeb4c6058375cd2fcb81c6bfa902738046` |
 
 **What came back: nothing.** The task was still running, with no report posted, when this deposit was
-made — 55 minutes after the reviewer started (19:00:38Z) and one hour after the task was created. This is
-the third attempt at this reviewer on this paper (the two earlier ones are §4): the first stalled for 57
-minutes and was cancelled, the second was cut off by a platform credit stop and stalled, and this one has
-neither reported nor failed. It is recorded as **no report received**, not as a review that found nothing.
-No finding of this round has been triaged because none exists to triage.
+made: more than an hour after the reviewer started (19:00:38Z), with its process live and not stalled, and
+after the two earlier attempts (§4) had failed in the same way — one stalled for 57 minutes and was
+cancelled, the other was cut off by a platform credit stop and stalled. It is recorded as **no report
+received**, not as a review that found nothing. No finding of this round has been triaged because none
+exists to triage.
 
 **What this does and does not mean for the deposit.** No text was changed in response to this round, so
 the deposit's text is the text Astra's round 3 and Opus 5.5's round 4 (§6) produced, plus the reframing the
