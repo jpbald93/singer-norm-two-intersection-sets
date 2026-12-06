@@ -2,22 +2,25 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3232 jobs, exit 0
-axioms        98 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3233 jobs, exit 0
+axioms        111 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        24/24 rejected, tree restored byte-identical
-warnings      19 (unused-section-variable lint; 15 pre-existing, 2 in Trace.lean, 1 in Fourier.lean)
+tamper        27/27 rejected, tree restored byte-identical
+warnings      19 (unused-section-variable lint; 15 pre-existing, 2 in Trace.lean, 1 in Fourier.lean, 1 in Instantiation.lean)
 scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any prime power base; Lemma 1.7
-              for m = 2 over odd q (model, both fibre counts, g_E = -g_K^2); the trace-zero counts
-              (q^2 zeros, the trace-zero units and the q+1 classes of the line); the Fourier inversion for
-              a finite abelian group and its instantiation at A (the character of the norm image);
-              Theorem 1.1 not
-              formalised beyond that counting step, see COVERAGE.md and THEOREM_11_SCOPE.md
+              for m = 2 over odd q; the trace-zero counts and the line; the Fourier inversion for a finite
+              abelian group, its instantiation at A and the character of the norm image; and the coefficient
+              side: B.B and 2A - B.B on K*/F_s*, their augmentations and character values, the line B at
+              K = F_{s^3} with its s+1 points, and the statement that the characters determine 2A - B.B.
+              What is missing is the analytic identity psi(nu(l_1)) = -psi(B)^2 and the transport of
+              nu(l_1) into Z[K*/F_s*]; Theorem 1.1 itself is not formalised. See COVERAGE.md and
+              THEOREM_11_SCOPE.md
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        e13e93a844a9f9da8853c4ac81813bd2ff88a2b4d4c15d5c991e0e788432d045  SingerNorm/Singer.lean
 sha256        9cd45946525583c0872e7672c23f4d0d9b675b7fd66cfce33d6db01e32bb4901  SingerNorm/HasseDavenport.lean
 sha256        d2b219c402bddc409595bce7bb344316bf53317f3a0bf601509618946efe006c  SingerNorm/Trace.lean
 sha256        2346c7fca337b81ae71edde0e7396cb032c2842e11a12ac89a51c8a1f75a9373  SingerNorm/Fourier.lean
 sha256        5ed61e69450333b6e6fb8eee69ebd2a3f926b02abbaa082875b74a48d2dfcd06  SingerNorm/Instantiation.lean
-sha256        39a6df2f7b78de01381f1e286705a3a0829485f3093784862112f21caa90d8f0  gate.sh
-sha256        ac7cf75a79deb4498f1d305be81d9307dcca639eb0b5ff59eb21f2307c7b2ee6  tests/tamper.sh
+sha256        8a53f262e8e9b28172810eee937338a3b5d811b3878f804a1576a8170b22bbad  SingerNorm/Coefficients.lean
+sha256        1418bc94e8bf61a05ea86738116898c372d0702bc6bb1ae34fbd9b4265095b72  gate.sh
+sha256        83cc85de54499f22eb9e2636fcb44cf75c3196820b40c7045d9da1193f5b3038  tests/tamper.sh

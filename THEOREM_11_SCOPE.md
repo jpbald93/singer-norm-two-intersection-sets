@@ -79,15 +79,28 @@ name the character.
    fibre-count function is the sum of $\psi\circ\varphi$ over the set; and `char_sum_normImage` reads that at
    $\varphi=\bar\nu$, i.e. $\psi(\nu(\ell_1))=\sum_{x\in\ell_1}\chi(x)$ with $\chi=\psi\circ N$. What is *not*
    done is the coefficient side — $2A-B\cdot B$ as a function on $A$ — and the division by $|K^*|=q-1$.
-4. **The group-ring bookkeeping.** $\nu(c\ell_1)=\nu(c)\nu(\ell_1)$, the augmentation identity
-   $2|A|-(s+1)^2=s^2+1$, and the convolution $B\cdot B$ as a function on $A$. Cheap once the instantiation
-   above and (1)–(3) exist, and it needs a group-ring type for $A$ (Mathlib's `MonoidAlgebra` suffices).
+4. ~~**The coefficient side.**~~ **DONE, 6 December.** `lean/SingerNorm/Coefficients.lean` builds the product
+   `B·B` and the element `2A − B·B` as coefficient functions on any finite abelian group `A` (`prodCoeff`,
+   `twoAminusBB`), proves their augmentations (`|B|²` and `2|A| − |B|²`), their character sums (`ψ(B)²` for every
+   `ψ`, `−ψ(B)²` for every `ψ ≠ 1`), and `eq_twoAminusBB`: an integer-valued function on `A` with augmentation
+   `2|A| − |B|²` and character values `−ψ(B)²` at every nontrivial character *is* `2A − B·B`. At `K = F_{s³}` it
+   builds the line `B` as the set of `F_s^*`-classes of trace-zero units of `K`, reads `|B| = s+1` off the orbit
+   count of `Trace.lean` (`card_lineB`, whose key step is `orbit_eq_of_mk_eq`: two trace-zero units with the same
+   class lie in the same `F_s^*`-orbit), computes `|K^*/F_s^*| = (s³−1)/(s−1) = s²+s+1` (`card_quotient`), and
+   reads off the augmentation `2(s²+s+1) − (s+1)² = s²+1` (`sum_twoAminusBB_lineB`). `sum_normImage` gives the
+   left-hand side the same augmentation — the coefficients of `ν(S)` sum to `|S|`, at `S = ℓ₁` to `s²+1`. What is
+   not group-ring bookkeeping is left: the analytic identity `ψ(ν(ℓ₁)) = −ψ(B)²`, that is the division by
+   `|K^*| = q−1` in the two applications of Lemma 1.6, and the transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to
+   `Z[K^*/F_s^*]`.
 
 ## Verdict
 
-Theorem 1.1 is **not** formalised, and cannot be in one step. Three of the four pieces are now in the tree:
-(1), (2), and the inversion lemma of (3). What remains is the coefficient side of (4) — $2A-B\cdot B$ as a function on $A$ — and the division by
-$q-1$. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked.
-What is now known, and was not before, is exactly where the difficulty sits, that the chain's arithmetic
-is correct, that every counting statement the chain needs is proved, and that the Fourier inversion is a
-theorem too.
+Theorem 1.1 is **not** formalised, and cannot be in one step. All four pieces are now in the tree: (1), (2),
+the inversion and its instantiation in (3), and the coefficient side in (4). What remains is the single step that
+joins them, the analytic identity $\psi(\nu(\ell_1))=-\psi(B)^2$ — the division by $|K^*|=q-1$ in the two
+applications of Lemma 1.6 — together with the transport of $\nu(\ell_1)$ from $\Z[E^*/F_s^*]$, where the tree
+computes it, to $\Z[K^*/F_s^*]$, where the identity lives. The paper's §10 claim is unaffected and stays exact:
+Theorem 1.1 is not machine-checked. What is now known, and was not before, is exactly where the difficulty sits,
+that the chain's arithmetic is correct, that every counting statement the chain needs is proved, that the Fourier
+inversion is a theorem, and that $2A-B\cdot B$ is a theorem with the augmentation and the character values the
+proof requires.

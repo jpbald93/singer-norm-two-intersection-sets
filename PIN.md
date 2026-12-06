@@ -11,9 +11,14 @@ itself), and the counting step of Theorem 1.1 (the trace has exactly q^2 zeros, 
 and s^2 over F_s; the trace-zero units number q^2 - 1 and form q + 1 classes modulo F_q^*, the line of
 s^2 + 1 points), and the Fourier inversion on a finite abelian group in the form the proof of Theorem 1.1
 uses (two integer-valued functions with the same character sums at every nontrivial character and the same
-augmentation are equal), and instantiates it at A = E*/F_s* together with the identity that the character
-of the norm image of a set is the character sum over the set — the step psi(nu(l_1)) = sum over l_1 of chi.
-It proves nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
+augmentation are equal), instantiates it at A = E*/F_s* together with the identity that the character
+of the norm image of a set is the character sum over the set — the step psi(nu(l_1)) = sum over l_1 of chi —
+and, since 6 December, the coefficient side of the identity: B.B and 2A - B.B as coefficient functions on a
+finite abelian group, their augmentations |B|^2 and 2|A| - |B|^2, their character sums psi(B)^2 and
+-psi(B)^2, the statement that those two invariants determine 2A - B.B, the line B of PG(2,s) at K = F_{s^3}
+with its s+1 points, and the augmentation 2(s^2+s+1) - (s+1)^2 = s^2+1 of the paper's element. What is left
+is the analytic identity psi(nu(l_1)) = -psi(B)^2 and the transport of nu(l_1) into Z[K*/F_s*]. It proves
+nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
 to the tree only in part (gate, axiom audit, tamper, unused-variable check, name anchors). The pins below
@@ -36,9 +41,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `832065fea435a938ac25712bcbe2397fbbce8bfbc3087fade307079b1c6fde8e` |
-| typeset source | `paper/paper.tex`, sha256 `4dea0e6773b16fcf84ddc016443cdb053dcb55f8cd10ad9057b29a09f1a253b5` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 188694 bytes, sha256 `15a17f9fbd270c632ada5d3b36678950f3cf07c0821e404cbf14e845df39a3c6` |
+| source | `paper/PAPER.md`, sha256 `1983d7a46aaf2a3cdcf8ed94bf1906d18cd6bf502b76ecd0dbfc3cc5c7a46df9` |
+| typeset source | `paper/paper.tex`, sha256 `0d16ed9a8e1a3aba8a74f67dd1c1cc04c2315fd21c1afcab36bfb72506b41905` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 189889 bytes, sha256 `45f3b8d19d42d65df2793970cf12c66dc097ec1bb920830824cae6dc60c98726` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

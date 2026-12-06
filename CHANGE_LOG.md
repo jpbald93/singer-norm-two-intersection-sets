@@ -464,3 +464,39 @@ Declaration count 94 → 98; build 3232 jobs; gate PASS; tamper 24/24 with two n
 `wrong augmentation`). The paper's §10 now says the inversion, its instantiation at `A` and the
 character-of-the-image identity are in the tree, and names what is left: the coefficient side `2A − B·B` and
 the division by `|K^*| = q − 1`.
+
+## 21. Lean: the coefficient side `2A − B·B` (6 December 2026)
+
+The user's pick on the task's hand-back: *Build the coefficient side (2A − B·B)*.
+
+New file `Coefficients.lean`:
+
+- `prodCoeff B`: the coefficient of `a` in `B · B = ∑_{y,z ∈ B} [y z]` in `ℤ[A]`, `A` any finite abelian
+  group — the number of pairs with `y z = a`;
+- `twoAminusBB B`: the coefficient of `a` in `2 · [A] − B · B`, i.e. `a ↦ 2 − (B·B)(a)`;
+- `sum_prodCoeff`, `sum_twoAminusBB`: the augmentations, `|B|²` and `2|A| − |B|²`;
+- `char_prodCoeff`: `∑_a (B·B)(a) ψ(a) = ψ(B)²` for **every** character `ψ`, the trivial one included;
+- `char_twoAminusBB`: `∑_a (2A − B·B)(a) ψ(a) = −ψ(B)²` for every `ψ ≠ 1` (the whole group contributes
+  `0` by the first orthogonality, and `ψ(B·B) = ψ(B)²`);
+- `eq_twoAminusBB`: **an integer-valued function on `A` with augmentation `2|A| − |B|²` and character values
+  `−ψ(B)²` at every nontrivial character is `2A − B·B`** — `eq_of_fourier_eq_int` with the two sides computed.
+  This is the sense in which the coefficient side is now closed: the two invariants determine the element;
+- `sum_normImage`: the coefficients of the norm image of a set `S` sum to `|S|`, so the left-hand side of
+  Theorem 1.1 carries the augmentation `s² + 1` at `S = ℓ₁`.
+
+The line itself, at `K = F_{s³}` (`s = p^m`), inside `K^* / F_s^*`:
+
+- `lineB`: the `F_s^*`-classes of the trace-zero units of `K`, as a `Finset` of the quotient;
+- `orbit_eq_of_mk_eq`: two trace-zero units with the same class lie in the same `F_s^*`-orbit (the
+  `QuotientGroup.eq_iff_div_mem` step), which is what makes the orbit quotient of `Trace.lean` the set of
+  classes;
+- `card_lineB`: `|B| = s + 1`, from `card_traceZero_orbits`;
+- `card_quotient`: `|K^*/F_s^*| = (s³ − 1)/(s − 1) = s² + s + 1`;
+- `sum_twoAminusBB_lineB`: the augmentation of the paper's element is `2(s²+s+1) − (s+1)² = s² + 1`.
+
+Declaration count 98 → 111; gate PASS; tamper 24/24 → 27/27 with three new defects aimed at
+`Coefficients.lean` (the wrong sign in the coefficient element, the wrong sign in the character values, a
+wrong count for the line). `THEOREM_11_SCOPE.md` item (4) is closed and its verdict rewritten; `COVERAGE.md`
+gains two rows and a new "Named gap" paragraph; the paper's §10 says the coefficient side is in the tree and
+names what is left — the analytic identity `ψ(ν(ℓ₁)) = −ψ(B)²`, i.e. the division by `|K^*| = q − 1`, and the
+transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`.
