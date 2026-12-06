@@ -1,0 +1,5 @@
+s=3: multiplicities of D mod 13: values [0, 1, 2], identity holds for 3 multipliers, e.g. [(4, 0), (10, 0), (12, 0)]
+s=5: multiplicities of D mod 31: values [0, 1, 2], identity holds for 3 multipliers, e.g. [(11, 18), (24, 18), (27, 18)]
+s=7: multiplicities of D mod 57: values [0, 1, 2], identity holds for 3 multipliers, e.g. [(22, 0), (40, 0), (52, 0)]
+s=9: multiplicities of D mod 91: values [0, 1, 2], identity holds for 6 multipliers, e.g. [(10, 0), (30, 0), (64, 0)]
+s=11: multiplicities of D mod 133: values [0, 1, 2], identity holds for 3 multipliers, e.g. [(68, 0), (83, 0), (115, 0)]

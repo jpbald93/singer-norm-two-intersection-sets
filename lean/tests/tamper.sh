@@ -1,0 +1,81 @@
+#!/bin/bash
+# Planted defects: each must be rejected by gate.sh, and the real tree must stay byte-identical.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+export PATH="$HOME/.elan/bin:$PATH"
+SRC=SingerNorm/Basic.lean
+SRC2=SingerNorm/Singer.lean
+SRC3=SingerNorm/HasseDavenport.lean
+SRC4=SingerNorm/Trace.lean
+cp "$SRC" /tmp/tamper_orig.lean
+cp "$SRC2" /tmp/tamper_orig2.lean
+cp "$SRC3" /tmp/tamper_orig3.lean
+cp "$SRC4" /tmp/tamper_orig4.lean
+before=$(sha256sum "$SRC" | cut -d' ' -f1)
+before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
+before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
+before4=$(sha256sum "$SRC4" | cut -d' ' -f1)
+pass=0; fail=0
+try() { # name, file, sed-expression
+  cp /tmp/tamper_orig.lean "$SRC"
+  cp /tmp/tamper_orig2.lean "$SRC2"
+  cp /tmp/tamper_orig3.lean "$SRC3"
+  cp /tmp/tamper_orig4.lean "$SRC4"
+  sed -i "$3" "$2"
+  if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
+}
+cp /tmp/tamper_orig.lean "$SRC"
+cp /tmp/tamper_orig2.lean "$SRC2"
+cp /tmp/tamper_orig3.lean "$SRC3"
+cp /tmp/tamper_orig4.lean "$SRC4"
+# 1. a hole
+try "sorry" "$SRC" 's/^  rw \[h4\]$/  sorry/'
+# 2. an axiom
+try "axiom" "$SRC" 's/^namespace SingerNorm$/axiom cheat : False\nnamespace SingerNorm/'
+# 3. a native decision procedure
+try "native_decide" "$SRC" 's/^  rw \[h4\]$/  native_decide/'
+# 4. a false statement (the norm exponent)
+try "wrong norm exponent" "$SRC" 's/powMonoidHom (s ^ 3 + 1)/powMonoidHom (s ^ 3 + 2)/'
+# 5. a dropped hypothesis in a REQUIRED declaration
+try "dropped hypothesis" "$SRC" 's/(hs : 1 ≤ s) (hcard/(hcard/'
+# 6. a wrong trace exponent in the Singer lemma
+try "wrong trace exponent" "$SRC2" 's/x \^ (p \^ (2 \* n))/x ^ (p ^ (3 * n))/'
+# 7. a false conclusion in the Singer lemma (the normalising factor)
+try "wrong Singer factor" "$SRC2" 's|(((p \^ n : ℕ) : ℂ)) \* gauss χ ψ|(((p ^ n : ℕ) : ℂ)) ^ 2 * gauss χ ψ|'
+# 8. a wrong norm exponent in the extension model
+try "wrong norm exponent (extension)" "$SRC3" 's/x \^ (p \^ n + 1)$/x ^ (p ^ n)/'
+# 9. the wrong sign in the (Tr, N) fibre count
+try "wrong fibre-count sign" "$SRC3" 's/= 1 - quadraticChar/= 1 + quadraticChar/'
+# 10. the wrong discriminant in the fibre count
+try "wrong fibre-count discriminant" "$SRC3" 's/(u \^ 2 - 4 \* t) := by/(u ^ 2 - 2 * t) := by/'
+# 11. a dropped hypothesis in the fibre count
+try "dropped hypothesis (fibre count)" "$SRC3" 's/(hcard : Nat.card E = (p \^ n) \^ 2) (u t : ↥(Ksub p n E)) :/(u t : ↥(Ksub p n E)) :/'
+# 12. a dropped hypothesis in the assembly
+try "dropped hypothesis (assembly)" "$SRC3" 's/(χ : MulChar ↥(Ksub p n E) ℂ) (hχ : χ ≠ 1) (ψ/(χ : MulChar ↥(Ksub p n E) ℂ) (ψ/'
+# 13. the wrong sign in Hasse--Davenport
+try "wrong sign (assembly)" "$SRC3" 's/= - (∑ y : ↥(Ksub p n E), χ y \* ψ y) \^ 2 := by/= (∑ y : ↥(Ksub p n E), χ y * ψ y) ^ 2 := by/'
+# 14. a wrong subfield size in the generalised Singer lemma
+try "wrong subfield size" "$SRC2" 's/Nat.card (Kset p n E) = p \^ n := by/Nat.card (Kset p n E) = p ^ (n + 1) := by/'
+# 15. a wrong weight in the level-set identity
+try "wrong weight (level-set)" "$SRC3" 's/((s.filter (fun a => g a = b)).card : ℂ) \* w b := by/((s.filter (fun a => g a = b)).card : ℂ) * w b * w b := by/'
+# 16. a dropped hypothesis in the trace-zero count
+try "dropped hypothesis (trace-zero count)" "$SRC4" 's/^theorem card_ker_tr3 (hcard : Nat.card E = p \^ (3 \* n)) :/theorem card_ker_tr3 :/'
+# 17. a wrong trace-zero count
+try "wrong trace-zero count" "$SRC4" 's/^    Nat.card {x : E \/\/ tr3 p n x = 0} = (p \^ n) \^ 2 := by$/    Nat.card {x : E \/\/ tr3 p n x = 0} = (p ^ n) ^ 3 := by/'
+# 18. a wrong count at the `l1` level
+try "wrong count (l1 level)" "$SRC4" 's/Nat.card {x : E \/\/ tr3 p (2 \* m) x = 0} = (p \^ m) \^ 4 := by/Nat.card {x : E \/\/ tr3 p (2 * m) x = 0} = (p ^ m) ^ 5 := by/'
+# 19. a wrong orbit count for F_q^* on the trace-zero units
+try "wrong orbit count" "$SRC4" 's/      p \^ n + 1 := by/      p ^ n + 2 := by/'
+# 20. the action trivialised (multiplication replaced by the identity)
+try "trivial action" "$SRC4" 's/fun h u => ⟨h.1 \* u.1, by/fun h u => ⟨u.1, by/'
+cp /tmp/tamper_orig.lean "$SRC"
+cp /tmp/tamper_orig2.lean "$SRC2"
+cp /tmp/tamper_orig3.lean "$SRC3"
+cp /tmp/tamper_orig4.lean "$SRC4"
+after=$(sha256sum "$SRC" | cut -d' ' -f1)
+after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
+after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
+after4=$(sha256sum "$SRC4" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+echo "tamper: $pass rejected, $fail missed"
+[ "$fail" -eq 0 ]

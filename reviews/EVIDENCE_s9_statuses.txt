@@ -1,0 +1,47 @@
+EVIDENCE FOR THE s=9 LIFT STATUSES (extracted from the supplement's logs; the full archive is supplement/paperS-supplement in the deposit, SHA256SUMS 63 files verifying)
+
+== logs/summary_lift81b.txt (first CP-SAT model)
+classes recorded: 314; missing: []
+final statuses: {'INFEASIBLE': 314}
+time per class (s): median 0.19, max 651.7, under 10 s: 284, total 1.03 h
+classes run more than once: {193: [('UNKNOWN', 120.0), ('INFEASIBLE', 183.63)], 213: [('UNKNOWN', 120.0), ('INFEASIBLE', 424.95)], 233: [('UNKNOWN', 119.89), ('INFEASIBLE', 467.36)]}
+
+== logs/summary_lift81c.txt (second CP-SAT model)
+classes recorded: 314; missing: []
+final statuses: {'INFEASIBLE': 314}
+time per class (s): median 0.62, max 2835.7, under 10 s: 281, total 4.25 h
+classes run more than once: {193: [('UNKNOWN', 900.0), ('INFEASIBLE', 2835.74)], 213: [('UNKNOWN', 900.0), ('INFEASIBLE', 1031.83)], 233: [('UNKNOWN', 900.0), ('UNKNOWN', 3600.0), ('INFEASIBLE', 1204.72)], 238: [('UNKNOWN', 900.0), ('INFEASIBLE', 2815.2)], 260: [('INFEASIBLE', 1.84), ('INFEASIBLE', 1.85)], 261: [('INFEASIBLE', 0.19), ('INFEASIBLE', 0.2)], 262: [('INFEASIBLE', 4.68), ('INFEASIBLE', 4.54)], 263: [('INFEASIBLE', 0.12), ('INFEASIBLE', 0.12)], 264: [('INFEASIBLE', 0.36), ('INFEASIBLE', 0.36)], 265: [('INFEASIBLE', 1.11), ('INFEASIBLE', 1.1)], 266: [('INFEASIBLE', 2.6), ('INFEASIBLE', 2.77)], 267: [('INFEASIBLE', 1.14), ('INFEASIBLE', 1.15)], 268: [('INFEASIBLE', 0.07), ('INFEASIBLE', 0.08)], 269: [('INFEASIBLE', 1.46), ('INFEASIBLE', 1.62)], 270: [('INFEASIBLE', 3.38), ('INFEASIBLE', 3.38)], 271: [('INFEASIBLE', 0.86), ('INFEASIBLE', 0.87)], 272: [('INFEASIBLE', 1.13), ('INFEASIBLE', 1.16)], 273: [('INFEASIBLE', 1.93), ('INFEASIBLE', 1.99)]}
+
+== check/logs/s9_lift_highs_summary.txt (independent HiGHS model)
+HiGHS lifts, first model, 600 s limit, one thread per class
+classes: 314 (all indices 0..313 present: True)
+status: {'Infeasible': 314}
+median 2.62 s, maximum 379.87 s, under 10 s: 282, total 1.11 CPU hours
+slowest: [{'idx': 274, 'status': 'Infeasible', 't': 379.87}, {'idx': 235, 'status': 'Infeasible', 't': 199.5}, {'idx': 307, 'status': 'Infeasible', 't': 186.26}, {'idx': 303, 'status': 'Infeasible', 't': 181.31}, {'idx': 286, 'status': 'Infeasible', 't': 178.18}]
+
+== first 12 lines of a per-class log (logs/lift81b_main.log)
+{"multiplier": 10}
+{"classes": 314, "quotient_line_values": [2, 5, 8]}
+{"idx": 0, "status": "INFEASIBLE", "t": 0.01}
+{"idx": 1, "status": "INFEASIBLE", "t": 0.02}
+{"idx": 2, "status": "INFEASIBLE", "t": 0.01}
+{"idx": 3, "status": "INFEASIBLE", "t": 0.03}
+{"idx": 4, "status": "INFEASIBLE", "t": 0.0}
+{"idx": 5, "status": "INFEASIBLE", "t": 0.0}
+{"idx": 6, "status": "INFEASIBLE", "t": 0.0}
+{"idx": 7, "status": "INFEASIBLE", "t": 0.03}
+{"idx": 8, "status": "INFEASIBLE", "t": 0.08}
+{"idx": 9, "status": "INFEASIBLE", "t": 0.03}
+
+== check/logs/s9_lift_highs_even.log, first 8 lines
+{"idx": 0, "status": "Infeasible", "t": 0.05}
+{"idx": 2, "status": "Infeasible", "t": 0.01}
+{"idx": 4, "status": "Infeasible", "t": 0.03}
+{"idx": 6, "status": "Infeasible", "t": 0.0}
+{"idx": 8, "status": "Infeasible", "t": 0.18}
+{"idx": 10, "status": "Infeasible", "t": 0.68}
+{"idx": 12, "status": "Infeasible", "t": 0.81}
+{"idx": 14, "status": "Infeasible", "t": 0.82}
+
+== control
+{"control": "unital (line of PG(2,9))", "fibre_vector": [0, 1, 2, 0, 2, 1, 1, 0, 1, 2, 0, 0, 0], "status": "Optimal", "t": 0.13}

@@ -1,0 +1,118 @@
+# VERIFICATION — what was run, what was re-run, and what was not
+
+This paper has **no Lean development** and makes no formalisation claim. The fifteen-layer Lean battery
+of the series therefore does not apply: there is no tree to pin, no gate to run, no axiom audit, no
+statement sheet and no layer 13/14/15. Nothing in this record or in the paper says otherwise. What was
+verified instead is the mathematics by reading, the literature by search, and every number by re-running
+the archive's own programs.
+
+## 1. The record of the run
+
+| stage | artifact | outcome |
+|---|---|---|
+| 1 novelty gate | `GATE.md`, `SCOUT.md` | 22 rows: 12 `NONE-FOUND`, 4 `EXISTS-PARTIAL` with a named gap, 6 `EXISTS-FULL` (all lemmas or results the paper does not claim); decision `REFRAME` |
+| 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
+| 3 formalisation | — | not applicable: no Lean development exists for this paper and none was written |
+| 4 battery | — | not applicable for the same reason |
+| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 15 pages, 13 numbered sections, 249-word abstract, 20 references, 0 format fails |
+| 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
+| 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
+
+## 2. What was re-run for this deposit
+
+Every numerical claim of the paper was re-executed from the supplementary archive on the machine that
+produced this deposit, not taken on trust. The logs are in `paper`-independent files at the root and in
+`liftlogs/`.
+
+| claim | program | result of the re-run | agrees? |
+|---|---|---|---|
+| ν(ℓ₁) = 2A − B·B exactly, and C/Int(C) for odd s, for s ∈ {2,3,4,5,7,8,9,11,16} (Thm 2.4, Rem. 4.1) | `check/norm_identity.py` | true for all nine s; oval, |Ext|, |Int| and both identities true wherever s is odd | yes |
+| 14, 26, 62 two-intersection sets for p = 2,3,5; 48 for s=4 with types (1,5),(12,16),(3,7),(10,14) (Rem. 6.1(2),(4)) | `check/brute.c` + `check/classify_all.py` | 14 / 26 / 62 sets, all lines or complements; 48 = 21 + 21 + 3 + 3, exactly the stated types | yes |
+| type (75,91) for the index-3 orbits at s=16 (Rem. 6.1(4)) | `check/index3_s16.py` | three cosets, line intersection numbers [75, 91], |S| = 91 ≡ 3 mod 4, lines of PG(2,16) meet S in 3 or 7 points | yes |
+| 12090 projected vectors in 314 orbits (Prop. 2.11) | `check/s9_project_mitm.py` | 12090 vectors, 314 orbits, 3 is a multiplier of ν(ℓ₁) modulo 13 | yes |
+| all 314 lifts infeasible, first (HiGHS) model, with a unital control | `check/s9_lift_highs.py` | `liftlogs/`: four parallel batches over the 314 classes (216, 267, 310, 313), **314/314 reported Infeasible**, median 3.08 s, slowest 427.6 s, 1.27 CPU hours in total; the control (a line of PG(2,9), values {1,10}) is Optimal in 0.15 s | yes |
+
+The programme versions and the exact commands are in `PIN.md`. The re-run used freshly regenerated
+`s9_data.json` from the meet-in-the-middle projection, so the lift inputs are the archive's independent
+ones, not the ones the paper's CP-SAT run used.
+
+## 3. What was not re-run
+
+- **The CP-SAT lifts.** The two CP-SAT models (314 classes each, plus the symmetry-broken rerun) were not
+  repeated; only the independently written HiGHS model was re-run. The paper reports both and says the
+  two agree on the 14 classes solved twice.
+- **The 2^31 brute-force search for p=5.** The Gray-code enumeration over all 2^31 subsets is the one the
+  archive reports; the re-run repeated the all-subsets classification for s=2,3,4,5 through `brute.c`,
+  which for s=5 is the same 2^31 enumeration, and it reproduced 62.
+- **The literature search** was not repeated by a second reader. Its gaps are stated in `SCOUT.md` §4.
+- **No infeasibility certificate exists** for either solver, so nothing in Section 8 of the paper can be
+  checked without trusting a solver. The paper says so in its own words, and the review record repeats it.
+
+## 4. What the run could not establish
+
+1. That no prior source contains the identity ν(ℓ) = a(2A − B·B) as stated. The search found none and
+   states its gaps; a private or unindexed statement would be invisible to it.
+2. That the 2017–2026 literature on sets of type (m,n) in PG(3,q) contains no non-trivial example of type
+   (m,m+s). Those papers were read at title level only, and one of them containing such an example would
+   defeat the motivation of Corollary 2.9 and the paper's "open for five decades".
+3. Any statement about the correctness of the CP-SAT runs beyond what the archive logs report.
+4. The hand check. It is the author's own gate and the paper does not claim it.
+
+## 5. The format gate
+
+`paper/check_paper_format.py` is the reimplementation of the lost `check_paper_format.py` (spec gap G1),
+adapted for a paper with no Lean tree: the Lean-anchor and pin checks are replaced by a check that the
+paper claims no machine or formal verification anywhere, and the hand-check clause is required to be
+**absent** until the author confirms it. Its last run (`FORMAT_CHECK.log`) reports 13 rows, 0 fails:
+no version token, abstract 249 words, 13 numbered sections, 20 references, 15 pages, title 100
+characters, no claim of formal verification, no claim of peer review, hand-check clause absent, AI
+paragraph present (97 words), no placeholders, no unresolved references, no missing glyphs.
+
+## 6. The deposit, verified the way a reader would
+
+From a fresh clone of the repository at its latest tag (`v1.0.1`, the commit that records the author's
+acceptance of the reframing; `v1.0.0` is the deposit as first handed back and `v1.0.1` adds only records):
+
+```
+git clone <repo> fresh && cd fresh
+sha256sum -c DEPOSIT_ZIP.sha256        # Paper-Singer-deposit.zip: OK
+mkdir unpack && cd unpack
+unzip -q ../Paper-Singer-deposit.zip
+sha256sum -c SHA256SUMS                # 127 files, 0 failures
+```
+
+The archive holds 128 files (127 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
+it is `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`. The repository name is
+`singer-norm-two-intersection-sets` and the push is authorised (his DM message of 2026-12-06T19:00Z,
+id 15553597); the archive is self-verifying from its own unpack.
+
+## 7. The Lean tree (added in round 3)
+
+A Lean 4 development with Mathlib sits in `lean/` of the deposit. It is **partial**: it formalises the
+setup of §2 — `unitsPow` for the units of `F_s`, `F_{s^2}`, `F_{s^3}` inside `F_{s^6}`, the norm
+`x ↦ x^(s^3+1)`, `nu_mem_Kunits`, `nu_mem_Aunits_of_mem_Lunits`, the induced `nuBar : G →* A` and
+`H = ker nuBar`, `mem_fibre_iff`: the fibre of `ν` over a point is exactly the `H`-coset through it; the three field cardinalities `|F_{s^k}^*| = s^k−1` via the new `card_pow_eq_one_eq_gcd`, and `card_H`: `|H| = s²−s+1` — so **Lemma 1.5 is proved in full**; and, in `Singer.lean`, `tr3`, the subfield `F_q` as `Kadd`, `card_Kset`, and `singer_sum`, which is **Lemma 1.6 in the representative form**: the sum of a nontrivial character over the trace-zero set is `(q−1)/q` times the Gauss sum, now for `|E| = q³` with `q = p^n` an arbitrary prime power (it was restricted to `q = p^{2e}` until 6 December, which excluded the second application in Theorem 1.1). In `HasseDavenport.lean` it builds the quadratic-extension model — `Ksub`, the fixed points of `x ↦ x^q` inside `E = F_{q^2}`, as a `Subfield E`; `tr2 x = x + x^q` and `norm2 x = x^(q+1)`, both landing in `Ksub` — proves both counting steps of Lemma 1.7's elementary `m = 2` proof in odd characteristic (`count_in_Ksub`/`count_in_K`, `#{y ∈ K : y(u−y) = v} = 1 + χ₂(u²−4v)`, and `card_fibre`, `#{x ∈ E : Tr x = u, N x = t} = 1 − χ₂(u²−4t)`, the latter via `isSquare_of_mem_Ksub` and the substitution `δ = 2x − u`), and then proves the relation itself, `hasse_davenport_two`: for every nontrivial `χ` on `K^*` and every additive `ψ`, `∑_x χ(N x) ψ(Tr x) = −(∑_y χ y ψ y)²` — the sum over `E` decomposed over the trace fibres, `g_K²` expanded and reindexed, and the two inner sums matched, the sign carried by `1 − χ₂` against `1 + χ₂`. In `Trace.lean` it proves the trace-zero counts: for a field with `q³` elements and `q = p^n`, the trace `x + x^q + x^(q²)` is onto `F_q` and has exactly `q²` zeros (`card_ker_tr3`) — the two paper-level instances are `card_trace_zero_E` (`s⁴`) and `card_trace_zero_K` (`s²`) — the trace-zero units number `q²−1` (`card_traceZero_units`), and the units of `F_q^*` act on them freely, so Burnside's lemma gives `q+1` orbits (`card_traceZero_orbits`), read at the paper's parameters as `card_line_E`, the line `ℓ₁` of `s²+1` points. Theorem 1.1 itself and Theorem 1.3 are not proved, and the case `m = 2` is proved over odd `q` only.
+
+| what was run | result |
+|---|---|
+| gate (`lean/gate.sh`) | build 3021 jobs exit 0; forbidden-token scan clean; 87 `#print axioms` reports, one per required declaration |
+| axiom audit | all 87 on a subset of `[propext, Classical.choice, Quot.sound]` |
+| tamper (`lean/tests/tamper.sh`) | 20 planted defects rejected (the fifteen above, and five aimed at `Trace.lean`: a dropped hypothesis in the trace-zero count, a wrong trace-zero count, a wrong count at the `l1` level, a wrong orbit count and a trivialised action); tree byte-identical afterwards |
+| warnings | 17 (unused-section-variable and unused-simp-argument lint; 15 pre-existing, 2 in `Trace.lean`); no errors |
+| independent check of the new statements | the two counting statements were also checked numerically, outside Lean, in `galois`'s field model: `#{x : tr3 x = 0} = q²` for `q = 2,3,4,5,7,8,9`, and the `F_q*`-orbits on the nonzero trace-zero elements number `q + 1` for `q = 3,4,5,8,9` |
+
+What it does not do: Theorem 1.1 has both analytic inputs now — Lemma 1.6 and Lemma 1.7 for `m = 2` over odd `q` — and, since 6 December, its counting step: `Trace.lean` proves the trace-zero count (a field with `q³` elements has exactly `q²` elements of trace zero, hence `s⁴` over `L = F_{s²}` and `s²` over `F_s`), the `q²−1` trace-zero units, and the free action of `F_q^*` on them with `q+1` orbits — at `q = s²` the line `ℓ₁` of `s²+1` points, so that the trace-zero set is `s²−1` copies of it. What is missing is the passage from the lemmas to the group ring: the Fourier inversion and the division by `|K*| = q−1`. The `m = 2` case is proved over odd `q` only, while Lemma 1.7 holds for all `q`;
+Theorem 1.3 needs the valuation in `Z[ζ_N]`. Neither is formalised, and `lean/COVERAGE.md` gives the statement-by-statement sheet. The
+fifteen-layer battery of the series is therefore **not** applied to this paper: layers 4–15 presuppose
+a tree that proves the paper's statements, and this one does not.
+
+## 8. The index-3 recomputation (round 4)
+
+Remark 6.1(4) now records the index-3 types at `s = 25` and `s = 64`, and the three-valued cases at `s = 7`
+and `s = 13`. They were computed for this deposit, independently of the reviewer who reported them: for each
+`s`, a Singer difference set `B` of `PG(2,s)` in `Z_N` (`N = s^2+s+1`) from the trace-zero condition in
+`GF(p^{3e})`, the multiset `D = 2A − B·B` of Theorem 2.3, and the convolution `S·D^(-1)` for the three
+cosets `S` of the index-3 subgroup. Controls: `s = 4` gives `(3,7)` and `s = 16` gives `(75,91)`, both as in
+the paper. Results: `s = 25` gives `(192,217)` with line numbers `{7,12}`, `s = 64` gives `(1323,1387)` with
+`{19,27}`, `s = 7` gives `(13,16,21)` and `s = 13` `(49,57,64)`. The two-valued cases satisfy the congruence
+of Theorem 2.5.

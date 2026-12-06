@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/HgIBmRP41hq2jCSkLaKl0Z/wPqo</id>
+  <title>arXiv Query: search_query=ti:"sets of type"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-06T03:34:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22sets+of+type%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>22</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26563v1</id>
+    <title>You Have Mail: Set-Theoretic Types for Actors</title>
+    <updated>2026-11-19T18:30:14Z</updated>
+    <link href="https://arxiv.org/abs/2611.26563v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26563v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a type system for the processes of Elixir, a dynamic language based on the actor model whose static type system covers only its functional core. Each process is typed by $\mathtt{pid}(t)$, where the ``interface'' $t$ is the type of the messages the process expects in its mailbox: sends are checked against the recipient's interface, and receives rely on the interface of the process that performs them.
+  One of the difficulties of typing Elixir is that mailboxes are implicit: a function shipped in a message may evaluate $\mathtt{self()}$ and execute receive instructions, and both refer to whichever process eventually runs the function---$\mathtt{self()}$ returns that process's pid, receive reads that process's mailbox---so the mailbox they act on is not known where the function is written. We solve this problem by inferring, for every function, bounds on the type of the mailboxes it can be used with; as a result, the system types higher-order functions that travel in messages even when they contain reference to $\mathtt{self()}$ and receive instructions.
+  The only new annotation the programmer writes is the interface of each spawned process; everything else is inferred by reusing the existing subtyping and constraint-resolution machinery of Elixir, and the system is proved sound.
+  For legacy code, the interface can be reconstructed from the receive clauses: what the branches do with their messages bounds it from above, and the most permissive solution is sharp enough to recover received pids and closures.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:30:14Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Giuseppe Castagna</name>
+    </author>
+    <author>
+      <name>Luca Padovani</name>
+    </author>
+    <author>
+      <name>Daniele Varacca</name>
+    </author>
+    <author>
+      <name>Amine Nasri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09927v1</id>
+    <title>Implementing Set-Theoretic Types</title>
+    <updated>2026-09-25T12:52:43Z</updated>
+    <link href="https://arxiv.org/abs/2611.09927v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.09927v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Set-theoretic types provide a rich type algebra that supports unrestricted unions, intersections, and negations, together with a decidable type constraint-solving algorithm known as tallying. These types are particularly well suited for typing dynamic languages, where functions often exhibit both generic and overloaded behavior. However, the complexity of their implementation has hindered their widespread adoption. In this paper, we introduce a modular representation for set-theoretic types and revisit the algorithms for subtyping and tallying. We compare our approach with the historical CDuce implementation and evaluate the performance impact of some optimizations and design choices.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-25T12:52:43Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Mickaël Laurent</name>
+      <arxiv:affiliation>UK</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kim Nguyen</name>
+      <arxiv:affiliation>LMF</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.22032v1</id>
+    <title>Set-Theoretic Types for Erlang: Theory, Implementation, and Evaluation</title>
+    <updated>2026-03-23T14:36:41Z</updated>
+    <link href="https://arxiv.org/abs/2603.22032v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.22032v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erlang's dynamic typing discipline can lead to runtime errors that persist even after process restarts. Some of these runtime errors could be prevented through static type checking. While Erlang provides a type specification language, the compiler does not enforce these types, thereby limiting their role to documentation purposes. Type checking Erlang code is challenging due to language features such as dynamic type tests, subtyping, equi-recursive types, polymorphism, intersection types in signatures, and untagged union types. This work presents a set-theoretic type system for Erlang which captures the core features of Erlang's existing type language. The formal type system guarantees type soundness, and ensures that type checking remains decidable. Additionally, an implementation of a type checker is provided, supporting all features of the Erlang type language and most term-level language constructs. A case study with modules from Erlang's standard library, an external project, and the type checker itself demonstrates its effectiveness in verifying real-world Erlang code.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-23T14:36:41Z</published>
+    <arxiv:comment>85 pages, under review for JFP</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Albert Schimpf</name>
+    </author>
+    <author>
+      <name>Stefan Wehr</name>
+    </author>
+    <author>
+      <name>Annette Bieniusa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.07838v1</id>
+    <title>Factorizing random sets and type III Arveson systems</title>
+    <updated>2026-03-08T23:01:51Z</updated>
+    <link href="https://arxiv.org/abs/2603.07838v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.07838v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a representative-level framework for the Liebscher-Tsirelson random-set construction of Arveson systems from stationary factorizing measure types.
+  We introduce the notion of a measurable factorizing family of probability measures on hyperspaces of closed subsets of time intervals and prove that every such family canonically generates an Arveson system. Within this framework we obtain a purely measure-theoretic characterization of spatiality: positive normalized units correspond exactly to dominated families of measures that factorize strictly.
+  We then present a general mechanism for constructing type III Arveson systems via infinite products of measurable factorizing families. Starting from a type II$_0$ seed satisfying a quantitative Hellinger-smallness condition, we form a marked infinite product indexed by $[0,1]\times\mathbb N$ and show, using Kakutani's criterion, that the resulting product system admits no units. This yields a robust construction principle for type III random-set systems.
+  As an application we analyze zero sets of Brownian motion. After anchor-adapted localization and Palm-type uniformization, the Brownian seed satisfies the required overlap estimates, and the associated infinite-product construction produces explicit examples of type III random-set systems, as anticipated in the work of Tsirelson and Liebscher.</summary>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-08T23:01:51Z</published>
+    <arxiv:primary_category term="math.PR"/>
+    <author>
+      <name>Remus Floricel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.11226v1</id>
+    <title>Counting integral points in thin sets of type II: singularities, sieves, and stratification</title>
+    <updated>2025-05-16T13:23:23Z</updated>
+    <link href="https://arxiv.org/abs/2505.11226v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.11226v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consider an absolutely irreducible polynomial $F(Y,X_1,\ldots,X_n) \in \mathbb{Z}[Y,X_1,\ldots,X_n]$ that is monic in $Y$ and is a polynomial in $Y^m$ for an integer $m \geq 1$. Let $N(F,B)$ count the number of $\mathbf{x} \in [-B,B]^n \cap \mathbb{Z}^n$ such that $F(y,\mathbf{x})=0$ is solvable for $y \in\mathbb{Z}$. In nomenclature of Serre, bounding $N(F,B)$ corresponds to counting integral points in an affine thin set of type II. Previously, in this generality Serre proved $N(F,B) \ll_F B^{n-1/2}(\log B)^γ$ for some $γ&lt;1$. When $m \geq 2$, this new work proves $N(F,B) \ll_{n,F,ε} B^{n-1+1/(n+1) + ε}$ under a nondegeneracy condition that encapsulates that $F(Y,\mathbf{X})$ is truly a polynomial in $n+1$ variables, even after performing any $\text{GL}_n(\mathbb{Q})$ change of variables on $X_1,\ldots,X_n$. Under GRH, this result also holds when $m=1$. We show that generic polynomials satisfy the relevant nondegeneracy condition. Moreover, for a certain class of polynomials, we prove the stronger bound $N(F,B) \ll_{F} B^{n-1}(\log B)^{e(n)}$, comparable to a conjecture of Serre. A key strength of these results is that they require no nonsingularity property of $F(Y,\mathbf{X})$. The Katz-Laumon stratification for character sums, in a new uniform formulation appearing in a companion paper of Bonolis, Kowalski and Woo, is a key ingredient in the sieve method we develop to prove upper bounds that explicitly control any dependence on the size of the coefficients of $F$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-16T13:23:23Z</published>
+    <arxiv:comment>55 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Dante Bonolis</name>
+    </author>
+    <author>
+      <name>Lillian B. Pierce</name>
+    </author>
+    <author>
+      <name>Katharine Woo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.10398v1</id>
+    <title>Drone-type-Set: Drone types detection benchmark for drone detection and tracking</title>
+    <updated>2024-05-16T18:56:46Z</updated>
+    <link href="https://arxiv.org/abs/2405.10398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.10398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Unmanned Aerial Vehicles (UAVs) market has been significantly growing and Considering the availability of drones at low-cost prices the possibility of misusing them, for illegal purposes such as drug trafficking, spying, and terrorist attacks posing high risks to national security, is rising. Therefore, detecting and tracking unauthorized drones to prevent future attacks that threaten lives, facilities, and security, become a necessity. Drone detection can be performed using different sensors, while image-based detection is one of them due to the development of artificial intelligence techniques. However, knowing unauthorized drone types is one of the challenges due to the lack of drone types datasets. For that, in this paper, we provide a dataset of various drones as well as a comparison of recognized object detection models on the proposed dataset including YOLO algorithms with their different versions, like, v3, v4, and v5 along with the Detectronv2. The experimental results of different models are provided along with a description of each method. The collected dataset can be found in https://drive.google.com/drive/folders/1EPOpqlF4vG7hp4MYnfAecVOsdQ2JwBEd?usp=share_link</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-16T18:56:46Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Kholoud AlDosari</name>
+    </author>
+    <author>
+      <name>AIbtisam Osman</name>
+    </author>
+    <author>
+      <name>Omar Elharrouss</name>
+    </author>
+    <author>
+      <name>Somaya AlMaadeed</name>
+    </author>
+    <author>
+      <name>Mohamed Zied Chaari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.12783v2</id>
+    <title>Set-theoretic Types for Erlang</title>
+    <updated>2023-06-13T09:37:50Z</updated>
+    <link href="https://arxiv.org/abs/2302.12783v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.12783v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erlang is a functional programming language with dynamic typing. The language offers great flexibility for destructing values through pattern matching and dynamic type tests. Erlang also comes with a type language supporting parametric polymorphism, equi-recursive types, as well as union and a limited form of intersection types. However, type signatures only serve as documentation, there is no check that a function body conforms to its signature. Set-theoretic types and semantic subtyping fit Erlang's feature set very well. They allow expressing nearly all constructs of its type language and provide means for statically checking type signatures. This article brings set-theoretic types to Erlang and demonstrates how existing Erlang code can be statically typechecked without or with only minor modifications to the code. Further, the article formalizes the main ingredients of the type system in a small core calculus, reports on an implementation of the system, and compares it with other static typecheckers for Erlang.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-24T17:53:05Z</published>
+    <arxiv:comment>14 pages, 9 figures, IFL 2022; latexmk -pdf to build</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <arxiv:journal_ref>IFL 2022: Proceedings of the 34th Symposium on Implementation and Application of Functional Languages Article No.: 4, Pages 1 - 1</arxiv:journal_ref>
+    <author>
+      <name>Albert Schimpf</name>
+    </author>
+    <author>
+      <name>Stefan Wehr</name>
+    </author>
+    <author>
+      <name>Annette Bieniusa</name>
+    </author>
+    <arxiv:doi>10.1145/3587216.3587220</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3587216.3587220" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.12326v3</id>
+    <title>On Clusters and Exceptional Sets in Types $\mathbb{A}$ and $\tilde{\mathbb{A}}$</title>
+    <updated>2023-06-10T19:44:44Z</updated>
+    <link href="https://arxiv.org/abs/2209.12326v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.12326v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we first study clusters in type $\tilde{\mathbb{A}}$ by collecting them into a finite number of infinite families given by Dehn twists of their corresponding triangulations, and show that these families are counted by the Catalan numbers. We also highlight the similarities and differences between the annuli diagrams used to study clusters and those used to study exceptional sets in type $\tilde{\mathbb{A}}$. We then focus on exceptional collections (sets) of modules over path algebras of quivers by first showing that the notion of relative projectivity in exceptional sets is well defined. We finish by counting the number of exceptional sets of representations of type $\mathbb{A}$ quivers with straight orientation and using this to count the number of families of exceptional sets of type $\tilde{\mathbb{A}}$ with straight orientation.</summary>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-25T21:56:04Z</published>
+    <arxiv:comment>35 pages, 11 figures, and 3 tables. Several examples have been added</arxiv:comment>
+    <arxiv:primary_category term="math.RT"/>
+    <author>
+      <name>Kiyoshi Igusa</name>
+    </author>
+    <author>
+      <name>Ray Maresca</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.03400v2</id>
+    <title>Quasi-bialgebras from set-theoretic type solutions of the Yang-Baxter equation</title>
+    <updated>2022-08-09T11:30:02Z</updated>
+    <link href="https://arxiv.org/abs/2203.03400v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.03400v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We examine classes of quantum algebras emerging from involutive, non-degenerate set-theoretic solutions of the Yang-Baxter equation and their q-analogues. After providing some universal results on quasi-bialgebras and admissible Drinfeld twists we show that the quantum algebras produced from set-theoretic solutions and their q-analogues are in fact quasi-triangular quasi-bialgebras. Specific illustrative examples compatible with our generic findings are worked out. In the q-deformed case of set-theoretic solutions we also construct admissible Drinfeld twists similar to the set-theoretic ones, subject to certain extra constraints dictated by the q-deformation. These findings greatly generalise recent relevant results on set theoretic solutions and their q-deformed analogues.</summary>
+    <category term="math.QA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-07T13:51:21Z</published>
+    <arxiv:comment>25 pages, LaTex. Minor typos corrected</arxiv:comment>
+    <arxiv:primary_category term="math.QA"/>
+    <arxiv:journal_ref>Lett. Math. Phys. 112, 78 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Anastasia Doikou</name>
+    </author>
+    <author>
+      <name>Alexandros Ghionis</name>
+    </author>
+    <author>
+      <name>Bart Vlaar</name>
+    </author>
+    <arxiv:doi>10.1007/s11005-022-01572-9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s11005-022-01572-9" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2009.07387v2</id>
+    <title>Functional sets with typed symbols : Mixed zonotopes and Polynotopes for hybrid nonlinear reachability and filtering</title>
+    <updated>2022-03-03T16:31:09Z</updated>
+    <link href="https://arxiv.org/abs/2009.07387v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2009.07387v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Verification and synthesis of Cyber-Physical Systems (CPS) are challenging and still raise numerous issues so far. In this paper, based on a new concept of mixed sets defined as function images of symbol type domains, a compositional approach combining eager and lazy evaluations is proposed. Syntax and semantics are explicitly distinguished. Both continuous (interval) and discrete (signed, boolean) symbol types are used to model dependencies through linear and polynomial functions, so leading to mixed zonotopic and polynotopic sets. Polynotopes extend sparse polynomial zonotopes with typed symbols. Polynotopes can both propagate a mixed encoding of intervals and describe the behavior of logic gates. A functional completeness result is given, as well as an inclusion method for elementary nonlinear and switching functions. A Polynotopic Kalman Filter (PKF) is then proposed as a hybrid nonlinear extension of Zonotopic Kalman Filters (ZKF). Bridges with a stochastic uncertainty paradigm are briefly outlined. Finally, several discrete, continuous and hybrid numerical examples including comparisons illustrate the effectiveness of the theoretical results.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-09-15T23:18:51Z</published>
+    <arxiv:comment>22 pages, 9 figures, 10 tables. Main updates: introduction, sections 2 and 3 (functional sets and polynotopes), section 7 (discrete, continuous and hybrid numerical examples)</arxiv:comment>
+    <arxiv:primary_category term="eess.SY"/>
+    <arxiv:journal_ref>Automatica 143 (2022) 110457</arxiv:journal_ref>
+    <author>
+      <name>Christophe Combastel</name>
+    </author>
+    <arxiv:doi>10.1016/j.automatica.2022.110457</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.automatica.2022.110457" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2008.13494v5</id>
+    <title>Set-theoretic type solutions of the braid equation</title>
+    <updated>2024-10-30T18:12:24Z</updated>
+    <link href="https://arxiv.org/abs/2008.13494v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2008.13494v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we begin the study of set-theoretic type solution of the braid equation. Our theory includes set-theoretical solutions as basic examples. We show that the relationships between set-theoretical solutions, q-cycle sets, q-braces, skew-braces, matched pairs of groups and invertible $1$-cocycles remain valid in our setting.</summary>
+    <category term="math.RA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-08-31T11:22:28Z</published>
+    <arxiv:comment>41 pages. We change the already published paper. In Theorem 5.17 we adapt Theorem 1 of [21] to the context of Hopf algebras. We rewrite part of sections 5 and 6, dropping in several places the requirement that the antipode S of H be bijective. In Subsection 6.2, we show that the category of Hopf skew braces is isomorphic to the category of Yetter-Drinfeld braces, recently introduced in [10]</arxiv:comment>
+    <arxiv:primary_category term="math.RA"/>
+    <arxiv:journal_ref>Journal of Algebra, Volume 644, 15 April 2024, Pages 461-525</arxiv:journal_ref>
+    <author>
+      <name>Jorge A. Guccione</name>
+    </author>
+    <author>
+      <name>Juan J. Guccione</name>
+    </author>
+    <author>
+      <name>Christian Valqui</name>
+    </author>
+    <arxiv:doi>10.1016/j.jalgebra.2024.01.016</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.jalgebra.2024.01.016" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.05512v2</id>
+    <title>MathZero, The Classification Problem, and Set-Theoretic Type Theory</title>
+    <updated>2020-05-18T16:30:57Z</updated>
+    <link href="https://arxiv.org/abs/2005.05512v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.05512v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AlphaZero learns to play go, chess and shogi at a superhuman level through self play given only the rules of the game. This raises the question of whether a similar thing could be done for mathematics -- a MathZero. MathZero would require a formal foundation and an objective. We propose the foundation of set-theoretic dependent type theory and an objective defined in terms of the classification problem -- the problem of classifying concept instances up to isomorphism. The natural numbers arise as the solution to the classification problem for finite sets. Here we generalize classical Bourbaki set-theoretic isomorphism to set-theoretic dependent type theory. To our knowledge we give the first isomorphism inference rules for set-theoretic dependent type theory with propositional set-theoretic equality. The presentation is intended to be accessible to mathematicians with no prior exposure to type theory.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-12T01:48:48Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>David McAllester</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2004.00200v1</id>
+    <title>On The Differences Between Song and Speech Emotion Recognition: Effect of Feature Sets, Feature Types, and Classifiers</title>
+    <updated>2020-04-01T02:16:38Z</updated>
+    <link href="https://arxiv.org/abs/2004.00200v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2004.00200v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we evaluate the different features sets, feature types, and classifiers on both song and speech emotion recognition. Three feature sets: GeMAPS, pyAudioAnalysis, and LibROSA; two feature types: low-level descriptors and high-level statistical functions; and four classifiers: multilayer perceptron, LSTM, GRU, and convolution neural networks are examined on both song and speech data with the same parameter values. The results show no remarkable difference between song and speech data using the same method. In addition, high-level statistical functions of acoustic features gained higher performance scores than low-level descriptors in this classification task. This result strengthens the previous finding on the regression task which reported the advantage use of high-level features.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-04-01T02:16:38Z</published>
+    <arxiv:comment>2 Figures, 2 Tables</arxiv:comment>
+    <arxiv:primary_category term="eess.AS"/>
+    <arxiv:journal_ref>2020 IEEE REGION 10 CONFERENCE (TENCON), 968-972</arxiv:journal_ref>
+    <author>
+      <name>Bagus Tris Atmaja</name>
+    </author>
+    <author>
+      <name>Masato Akagi</name>
+    </author>
+    <arxiv:doi>10.1109/TENCON50793.2020.9293852</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TENCON50793.2020.9293852" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.09493v2</id>
+    <title>Riesz distributions and Laplace transform in the Dunkl setting of type A</title>
+    <updated>2020-01-28T20:00:37Z</updated>
+    <link href="https://arxiv.org/abs/1905.09493v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.09493v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study Riesz distributions in the framework of rational Dunkl theory associated with root systems of type A. As an important tool, we employ a Laplace transform involving the associated Dunkl kernel, which essentially goes back to Macdonald, but was so far only established at a formal level. We give a rigorous treatment of this transform based on suitable estimates of the type A Dunkl kernel. Our main result is a precise analogue in the Dunkl setting of a well-known result by Gindikin, stating that a Riesz distribution on a symmetric cone is a positive measure if and only if its exponent is contained in the Wallach set. For Riesz distributions in the Dunkl setting, we obtain an analogous characterization in terms of a generalized Wallach set which depends on the multiplicity parameter on the root system.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-23T06:35:42Z</published>
+    <arxiv:comment>Revised version; some notations changed and Theorem 5.11 improved</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Margit Rösler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.03094v4</id>
+    <title>Convexity of tableau sets for type A Demazure characters (key polynomials), parabolic Catalan numbers</title>
+    <updated>2018-07-18T15:50:12Z</updated>
+    <link href="https://arxiv.org/abs/1706.03094v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.03094v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This is the first of three papers that develop structures which are counted by a "parabolic" generalization of Catalan numbers. Fix a subset R of {1,..,n-1}. Consider the ordered partitions of {1,..,n} whose block sizes are determined by R. These are the "inverses" of (parabolic) multipermutations whose multiplicities are determined by R. The standard forms of the ordered partitions are refered to as "R-permutations". The notion of 312-avoidance is extended from permutations to R-permutations. Let lambda be a partition of N such that the set of column lengths in its shape is R or R union {n}. Fix an R-permutation pi. The type A Demazure character (key polynomial) in x_1, .., x_n that is indexed by lambda and pi can be described as the sum of the weight monomials for some of the semistandard Young tableau of shape lambda that are used to describe the Schur function indexed by lambda. Descriptions of these "Demazure" tableaux developed by the authors in earlier papers are used to prove that the set of these tableaux is convex in Z^N if and only if pi is R-312-avoiding if and only if the tableau set is the entire principal ideal generated by the key of pi. These papers were inspired by results of Reiner and Shimozono and by Postnikov and Stanley concerning coincidences between Demazure characters and flagged Schur functions. This convexity result is used in the next paper to deepen those results from the level of polynomials to the level of tableau sets. The R-parabolic Catalan number is defined to be the number of R-312-avoiding permutations. These special R-permutations are reformulated as "R-rightmost clump deleting" chains of subsets of {1,..,n} and as "gapless R-tuples"; the latter n-tuples arise in multiple contexts in these papers.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-09T19:08:12Z</published>
+    <arxiv:comment>20 pp with 2 figs. Identical to v.3, except for the insertion of the publication data for the DMTCS journal (dates and volume/issue/number). This is one third of our "Parabolic Catalan numbers ..", arXiv:1612.06323v2</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>Discrete Mathematics &amp; Theoretical Computer Science, vol. 20 no. 2, Combinatorics (August 16, 2018) dmtcs:4158</arxiv:journal_ref>
+    <author>
+      <name>Robert A. Proctor</name>
+    </author>
+    <author>
+      <name>Matthew J. Willis</name>
+    </author>
+    <arxiv:doi>10.23638/DMTCS-20-2-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.23638/DMTCS-20-2-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1609.03455v2</id>
+    <title>Another New Foundation: A Theory with Combined Concepts from Set Theory, Type Theory and Leśniewski's Mereology</title>
+    <updated>2016-09-14T19:42:05Z</updated>
+    <link href="https://arxiv.org/abs/1609.03455v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1609.03455v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a new theory which encompasses concepts and ideas from set theory, type theory, and Leśniewski's mereology and describes its possibility as an alternative foundation for mathematics. In the introduction section I will introduce motives for development of the theory and some remarks on the methods of presentation. Axioms of the theory and their philosophical background and justification on the basis of intuitive view are discussed next. Discussed after are realizations of mathematical concepts such as $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, etc. Then this paper concludes with comparisons between the theory and ZFC and its mathematical limitations.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-09-12T15:50:28Z</published>
+    <arxiv:comment>This paper has been withdrawn by the author due to a critical inconsiscency (approval of Cantor's paradox) found in the theory introduced in this article</arxiv:comment>
+    <arxiv:primary_category term="math.LO"/>
+    <author>
+      <name>Jin Hoo Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1606.01106v2</id>
+    <title>Set-Theoretic Types for Polymorphic Variants</title>
+    <updated>2016-07-05T08:51:06Z</updated>
+    <link href="https://arxiv.org/abs/1606.01106v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1606.01106v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Polymorphic variants are a useful feature of the OCaml language whose current definition and implementation rely on kinding constraints to simulate a subtyping relation via unification. This yields an awkward formalization and results in a type system whose behaviour is in some cases unintuitive and/or unduly restrictive. In this work, we present an alternative formalization of poly-morphic variants, based on set-theoretic types and subtyping, that yields a cleaner and more streamlined system. Our formalization is more expressive than the current one (it types more programs while preserving type safety), it can internalize some meta-theoretic properties, and it removes some pathological cases of the current implementation resulting in a more intuitive and, thus, predictable type system. More generally, this work shows how to add full-fledged union types to functional languages of the ML family that usually rely on the Hindley-Milner type system. As an aside, our system also improves the theory of semantic subtyping, notably by proving completeness for the type reconstruction algorithm.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-06-03T14:34:55Z</published>
+    <arxiv:comment>ACM SIGPLAN International Conference on Functional Programming, Sep 2016, Nara, Japan. ICFP 16, 21st ACM SIGPLAN International Conference on Functional Programming, 2016</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Giuseppe Castagna</name>
+      <arxiv:affiliation>CNRS, IRIF</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tommaso Petrucciani</name>
+      <arxiv:affiliation>IRIF, DIBRIS</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kim Nguyen</name>
+      <arxiv:affiliation>LRI</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1145/2951913.2951928</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/2951913.2951928" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1601.06264v1</id>
+    <title>Algebraic sets of types A, B, and C coincide</title>
+    <updated>2016-01-23T11:53:20Z</updated>
+    <link href="https://arxiv.org/abs/1601.06264v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1601.06264v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is proved that the definition of an algebraic set of type ${\sf A}$ (a notion related to the multidimensional Hamburger moment problem) does not depend on the choice of a polynomial describing the algebraic set in question and that an algebraic set of type ${\sf B}$ is always of type ${\sf A}$. This answers in the affirmative two questions posed in 1992 by the second author. It is also shown that an algebraic set is of type ${\sf A}$ if and only if it is of type ${\sf C}$ (a notion linked to orthogonality of polynomials of several variables). This, in turn, enables us to answer three questions posed in 2005 by Cichoń, Stochel, and Szafraniec.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-01-23T11:53:20Z</published>
+    <arxiv:comment>The paper was written in December 2007 and not published anywhere else</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Torben Maack Bisgaard</name>
+    </author>
+    <author>
+      <name>Jan Stochel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1507.08080v2</id>
+    <title>An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings</title>
+    <updated>2016-08-12T18:20:24Z</updated>
+    <link href="https://arxiv.org/abs/1507.08080v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1507.08080v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $P$ be a set of $n$ labeled points in the plane. The radial system of $P$ describes, for each $p\in P$, the order in which a ray that rotates around $p$ encounters the points in $P \setminus \{p\}$. This notion is related to the order type of $P$, which describes the orientation (clockwise or counterclockwise) of every ordered triple in $P$. Given only the order type, the radial system is uniquely determined and can easily be obtained. The converse, however, is not true. Indeed, let $R$ be the radial system of $P$, and let $T(R)$ be the set of all order types with radial system $R$ (we define $T(R) = \emptyset$ for the case that $R$ is not a valid radial system). Aichholzer et al. (Reconstructing Point Set Order Types from Radial Orderings, in ISAAC 2014) show that $T(R)$ may contain up to $n-1$ order types. They also provide polynomial-time algorithms to compute $T(R)$ when only $R$ is given.
+  We describe a new algorithm for finding $T(R)$. The algorithm constructs the convex hulls of all possible point sets with the radial system $R$. After that, orientation queries on point triples can be answered in constant time. A representation of this set of convex hulls can be found in $O(n)$ queries to the radial system, using $O(n)$ additional processing time. This is optimal. Our results also generalize to abstract order types.</summary>
+    <category term="cs.CG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-07-29T09:50:06Z</published>
+    <arxiv:comment>23 pages, 11 figures; a preliminary version appeared at ISAAC 2015</arxiv:comment>
+    <arxiv:primary_category term="cs.CG"/>
+    <arxiv:journal_ref>International Journal of Computational Geometry and Applications (IJCGA), 27(1n2), 2017, pp. 57-83</arxiv:journal_ref>
+    <author>
+      <name>Oswin Aichholzer</name>
+    </author>
+    <author>
+      <name>Vincent Kusters</name>
+    </author>
+    <author>
+      <name>Wolfgang Mulzer</name>
+    </author>
+    <author>
+      <name>Alexander Pilz</name>
+    </author>
+    <author>
+      <name>Manuel Wettstein</name>
+    </author>
+    <arxiv:doi>10.1142/S0218195917600044</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1142/S0218195917600044" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1409.7851v1</id>
+    <title>Local set approximation: Mattila-Vuorinen type sets, Reifenberg type sets, and tangent sets</title>
+    <updated>2014-09-27T22:20:36Z</updated>
+    <link href="https://arxiv.org/abs/1409.7851v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1409.7851v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the interplay between the local and asymptotic geometry of a set $A \subseteq \mathbb{R}^n$ and the geometry of model sets $\mathcal{S} \subset \mathcal{P}(\mathbb{R}^n)$, which approximate $A$ locally uniformly on small scales. The framework for local set approximation developed in this paper unifies and extends ideas of Jones, Mattila and Vuorinen, Reifenberg, and Preiss. We indicate several applications of this framework to variational problems that arise in geometric measure theory and partial differential equations. For instance, we show that the singular part of the support of an $(n-1)$-dimensional asymptotically optimally doubling measure in $\mathbb{R}^n$ ($n\geq 4$) has upper Minkowski dimension at most $n-4$.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-09-27T22:20:36Z</published>
+    <arxiv:comment>52 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <arxiv:journal_ref>Forum Math. Sigma 3 (2015), e24, 63pp</arxiv:journal_ref>
+    <author>
+      <name>Matthew Badger</name>
+    </author>
+    <author>
+      <name>Stephen Lewis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0911.1286v2</id>
+    <title>Constructible representations and basic sets in type B</title>
+    <updated>2009-11-13T12:58:52Z</updated>
+    <link href="https://arxiv.org/abs/0911.1286v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0911.1286v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the parametrizations of simple modules provided by the theory of basic sets for all finite Weyl groups. In the case of type B, we show the existence of basic sets for the matrices of constructible representations. Then we study bijections between the various basic sets and show that they are controlled by the matrices of the constructible representations.</summary>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-11-06T16:03:14Z</published>
+    <arxiv:primary_category term="math.RT"/>
+    <author>
+      <name>Nicolas Jacon</name>
+      <arxiv:affiliation>LM-Besançon</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0601104v2</id>
+    <title>Canonical basic sets in type B</title>
+    <updated>2006-03-24T09:04:24Z</updated>
+    <link href="https://arxiv.org/abs/math/0601104v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0601104v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  More than 10 years ago, Dipper, James and Murphy developped the theory of Specht modules for Hecke algebras of type $B\_n$. More recently, using Lusztig's a-function, Geck and Rouquier showed how to obtain parametrisations of the irreducible representations of Hecke algebras (of any finite type) in terms of so-called canonical basic sets. For certain values of the parameters in type $B\_n$, combinatorial descriptions of these basic sets were found by Jacon, based on work of Ariki and Foda-Leclerc-Okado-Thibon-Welsh. Here, we consider the canonical basic sets for all the remaining choices of the parameters.</summary>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-01-05T18:53:37Z</published>
+    <arxiv:comment>23 pages, to appear in J. Algebra, minor changes</arxiv:comment>
+    <arxiv:primary_category term="math.RT"/>
+    <author>
+      <name>Meinolf Geck</name>
+      <arxiv:affiliation>ABE</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nicolas Jacon</name>
+      <arxiv:affiliation>LM-Besançon</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>

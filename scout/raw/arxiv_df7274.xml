@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/aaM3bVOA5SLH9UWvryJkt3v52U0</id>
+  <title>arXiv Query: search_query=all:"two-intersection sets"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-06T03:33:00Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22two-intersection+sets%22&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>8</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1611.01305v1</id>
+    <title>Conference matrices with maximum excess and two-intersection sets</title>
+    <updated>2016-11-04T10:16:28Z</updated>
+    <link href="https://arxiv.org/abs/1611.01305v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1611.01305v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A two-intersection set with parameters $(j;α,β)$ for a block design is a $j$-subset of the point set of the design, which intersects every block in $α$ or $β$ points. In this paper, we show the existence of a two-intersection set with parameters $(2m^2-m+1;m^2-m,m^2)$ for the block design obtained from translations of the set of nonzero squares in the finite field of order $q=4m^2+1$. As an application, we give a construction of conference matrices with maximum excess based on the two-intersection sets.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-11-04T10:16:28Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Koji Momihara</name>
+    </author>
+    <author>
+      <name>Sho Suda</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1406.6748v1</id>
+    <title>An enumeration of certain projective ternary two-weight codes and their relationship to the cubic Segre variety</title>
+    <updated>2014-06-26T02:06:22Z</updated>
+    <link href="https://arxiv.org/abs/1406.6748v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1406.6748v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We detail the enumeration of all two-intersection sets of the five-dimensional projective space over the field of order 3 that are invariant under an element of order 7, which include the examples of Hill (1973) and Gulliver (1996). Up to projective equivalence, there are 6635 such two-intersection sets.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-06-26T02:06:22Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Michael Martis</name>
+    </author>
+    <author>
+      <name>John Bamberg</name>
+    </author>
+    <author>
+      <name>Sylvia Morris</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1406.6526v2</id>
+    <title>Cameron-Liebler line classes with parameter $x=\frac{q^2-1}{2}$</title>
+    <updated>2015-02-10T04:01:10Z</updated>
+    <link href="https://arxiv.org/abs/1406.6526v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1406.6526v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we give an algebraic construction of a new infinite family of Cameron-Liebler line classes with parameter $x=\frac{q^2-1}{2}$ for $q\equiv 5$ or $9\pmod{12}$, which generalizes the examples found by Rodgers in \cite{rodgers} through a computer search. Furthermore, in the case where $q$ is an even power of $3$, we construct the first infinite family of affine two-intersection sets in $\mathrm{AG}(2,q)$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-06-25T11:25:33Z</published>
+    <arxiv:comment>22 pages, reviced version</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Tao Feng</name>
+    </author>
+    <author>
+      <name>Koji Momihara</name>
+    </author>
+    <author>
+      <name>Qing Xiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.13069v2</id>
+    <title>On subspace designs</title>
+    <updated>2023-11-14T15:11:27Z</updated>
+    <link href="https://arxiv.org/abs/2204.13069v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.13069v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Guruswami and Xing introduced subspace designs in 2013 to give the first construction of positive rate rank metric codes list-decodable beyond half the distance. In this paper we provide bounds involving the parameters of a subspace design, showing they are tight via explicit constructions. We point out a connection with sum-rank metric codes, dealing with optimal codes and minimal codes with respect to this metric. Applications to two-intersection sets with respect to hyperplanes, two-weight codes, cutting blocking sets and lossless dimension expanders are also provided.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-27T17:07:57Z</published>
+    <arxiv:primary_category term="cs.IT"/>
+    <arxiv:journal_ref>EMS Surveys in Mathematical Sciences, 2023</arxiv:journal_ref>
+    <author>
+      <name>Paolo Santonastaso</name>
+    </author>
+    <author>
+      <name>Ferdinando Zullo</name>
+    </author>
+    <arxiv:doi>10.4171/emss/77</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4171/emss/77" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.09123v1</id>
+    <title>A new infinite family of maximum $h$-scattered $\mathbb{F}_q$-subspaces of $V(m(h+1),q^n)$ and associated MRD codes</title>
+    <updated>2024-05-15T06:38:01Z</updated>
+    <link href="https://arxiv.org/abs/2405.09123v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.09123v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The exploration of linear subspaces, particularly scattered subspaces, has garnered considerable attention across diverse mathematical disciplines in recent years, notably within finite geometries and coding theory. Scattered subspaces play a pivotal role in analyzing various geometric structures such as blocking sets, two-intersection sets, complete arcs, caps in affine and projective spaces over finite fields and rank metric codes. This paper introduces a new infinite family of $h$-subspaces, along with their associated MRD codes. Additionally, it addresses the task of determining the generalized weights of these codes. Notably, we demonstrate that these MRD codes exhibit some larger generalized weights compared to those previously identified.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-15T06:38:01Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Daniele Bartoli</name>
+    </author>
+    <author>
+      <name>Alessandro Giannoni</name>
+    </author>
+    <author>
+      <name>Giuseppe Marino</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.16352v1</id>
+    <title>Cameron-Liebler line classes</title>
+    <updated>2020-06-29T20:17:26Z</updated>
+    <link href="https://arxiv.org/abs/2006.16352v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.16352v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>New examples of Cameron-Liebler line classes in $\mathrm{PG}(3,q)$ are given with parameter $\frac{1}{2}(q^2 -1)$. These examples have been constructed for many odd values of $q$ using a computer search, by forming a union of line orbits from a cyclic collineation group acting on the space. While there are many equivalent characterizations of these objects, perhaps the most significant is that a set of lines $\mathcal{L}$ in $\mathrm{PG}(3,q)$ is a Cameron-Liebler line class with parameter $x$ if and only if every spread $\mathcal{S}$ of the space shares precisely $x$ lines with $\mathcal{L}$. These objects are related to generalizations of symmetric tactical decompositions of $\mathrm{PG}(3,q)$, as well as to subgroups of $\mathrm{PΓL}(4,q)$ having equally many orbits on points and lines of $\mathrm{PG}(3,q)$. Furthermore, in some cases the line classes we construct are related to two-intersection sets in $\mathrm{AG}(2,q)$. Since there are very few known examples of these sets for $q$ odd, any new results in this direction are of particular interest.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-29T20:17:26Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>Des. Codes Cryptogr. 68 (2013), 33-37</arxiv:journal_ref>
+    <author>
+      <name>Morgan Rodgers</name>
+    </author>
+    <arxiv:doi>10.1007/s10623-011-9581-2</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10623-011-9581-2" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.03975v3</id>
+    <title>The classification of Boolean degree $1$ functions in high-dimensional finite vector spaces</title>
+    <updated>2024-05-26T05:40:33Z</updated>
+    <link href="https://arxiv.org/abs/2312.03975v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.03975v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We classify the Boolean degree $1$ functions of $k$-spaces in a vector space of dimension $n$ (also known as Cameron-Liebler classes) over the field with $q$ elements for $n \geq n_0(k, q)$. This also implies that two-intersecting sets with respect to $k$-spaces do not exist for $n \geq n_0(k, q)$. Our main ingredient is the Ramsey theory for geometric lattices.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-07T01:20:39Z</published>
+    <arxiv:comment>12 pages; version accepted by the AMS Proceedings</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Ferdinand Ihringer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1606.08354v1</id>
+    <title>Laminar Matroids</title>
+    <updated>2016-06-27T16:26:27Z</updated>
+    <link href="https://arxiv.org/abs/1606.08354v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1606.08354v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A laminar family is a collection $\mathscr{A}$ of subsets of a set $E$ such that, for any two intersecting sets, one is contained in the other. For a capacity function $c$ on $\mathscr{A}$, let $\mathscr{I}$ be $\{I:|I\cap A| \leq c(A)\text{ for all $A\in\mathscr{A}$}\}$. Then $\mathscr{I}$ is the collection of independent sets of a (laminar) matroid on $E$. We present a method of compacting laminar presentations, characterize the class of laminar matroids by their excluded minors, present a way to construct all laminar matroids using basic operations, and compare the class of laminar matroids to other well-known classes of matroids.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-06-27T16:26:27Z</published>
+    <arxiv:comment>17 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Tara Fife</name>
+    </author>
+    <author>
+      <name>James Oxley</name>
+    </author>
+  </entry>
+</feed>

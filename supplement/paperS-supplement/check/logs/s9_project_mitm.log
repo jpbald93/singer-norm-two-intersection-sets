@@ -1,0 +1,7 @@
+projected vectors: 12090
+3 is a multiplier of nu(l1) modulo 13 (up to translation): True
+orbits under k -> mk+t, m in {1,3,9}: 314
+
+real	0m13.913s
+user	0m13.131s
+sys	0m0.412s

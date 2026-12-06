@@ -1,0 +1,403 @@
+# CHANGE LOG
+
+## 1. What the author's v2 changed (from the author's `CHANGES.md`, 5 December 2026)
+
+*Corrections.* Corollary 1.4 was false as stated (trivial examples — the plane π₀ of type (1,p²+1) and
+the fixed point of type (0,1) — are fixed by g); it now excludes sets of type (m, m+p) and carries a
+sentence explaining the condition, and the abstract says "s an odd prime". Lemma 4.1 now also proves that
+a set of type (m,m+1) is a point or the complement of a point, and Theorem 1.2 uses that to exclude
+n−m=1. The converse in Theorem 1.2 now exhibits the Hermitian form directly instead of citing
+Cossidente–Ebert–Korchmáros, so the "strengthens CEK" claim is no longer circular. Lemma 4.2 (case c=1)
+gained the step that some line lies in S; §4's coefficient of ν(c)^{−1} became the coefficient of ν(c);
+Lemma 6.1 says "every translate" rather than "every line"; §5's first paragraph names the trivial sets.
+
+*New material.* Remark 4.3(4) and §7: exhaustive search for s=4 (48 H-invariant two-intersection sets:
+21 lines and their complements, 3 orbits of the index-3 Singer subgroup of type (3,7), 3 complements of
+type (10,14)), and the type (75,91) for s=16. Remark 3.1(4): B·B ≤ 2, the dual oval, and the even-s form.
+Remark 3.1(3): the identity with a=1 for s ∈ {2,3,4,5,7,8,9,11,16}. Remark 4.3(1): the 2-dimensional
+linear system and its comparison with [CEK01]. Remark 4.3(2): the 2^31 brute-force check for p=5.
+Proposition 1.5: the "Independent re-computation" paragraph, and the CaDiCaL sentence adjusted.
+
+*Minor.* Theorem 1.1's hypothesis a ∈ F*_{s³}/F*_s; [FMX16] volume and pages; [CEK01] added; section
+titles with mathematics use \texorpdfstring; date "Revised draft, 5 December 2026".
+
+*Supplement.* Code docstrings now use the paper's numbering; new `check/` folder (independent
+re-computation) with logs; README describes it; SHA256SUMS regenerated (63 files).
+
+## 2. What this run changed (house format, and two review corrections)
+
+**2a. The two corrections taken from the pre-review.**
+
+1. *Proof of the congruence (Theorem 2.5).* The v2 text derived T(a) ≡ |S| (mod p^f) from
+   N·T(a) ≡ |S|(s+1) (mod p^f) with the words "as N ≡ s+1 ≡ 1 (mod p)". That congruence modulo p does not
+   justify a division modulo p^f. The proof now says: by Lemma 2.6, p^j divides q = p^{2e}, so j ≤ 2e and
+   f = ⌈j/2⌉ ≤ e; hence s² ≡ 0 (mod p^f), N ≡ s+1 (mod p^f) and p ∤ N, so division by N is valid. The
+   conclusion is unchanged; only the justification was missing. (Reviewer P6, MINOR.)
+2. *The s=9 consequence (end of the proof of Proposition 2.11).* "73 ∤ 2" is the argument for q = p², not
+   for q = 81, where |Aut(F_81)| = 4; the sentence now reads "73 ∤ 4 = |Aut(F_81)|". The conclusion is
+   unchanged. (Reviewer P9, MINOR.)
+
+**2b. Presentation, house format.** The paper was rebuilt as `paper/PAPER.md` → `paper.tex` → PDF in the
+house preamble (11pt article, 1in, xelatex with Latin Modern, booktabs/longtable/fvextra/hyperref, no
+version token, date only). Sections were cut to the house spine — thirteen numbered sections from
+Introduction to Data, code and reproducibility, with Acknowledgements and use of AI unnumbered — the main
+statements were given names (Theorem 2.4 *the norm image of a line*, 2.5 *the congruence*, 2.8 *the
+classification*, Corollary 2.9, Lemma 2.10, Proposition 2.11) and numbered by LaTeX, the abstract was
+shortened to 238 words, and three sections were written for this build: *Verification* (what was checked,
+by whom, and what was not), *Prior art and what is new* (the gate's two lists in prose, with the priority
+sentence), and *Limits and open cases* (the solver-certificate limit, the finite range of the
+enumeration, and the search gaps). *What is not claimed* was added to the introduction.
+
+**2c. What was not changed.** The mathematics of the author's v2 is unchanged apart from 2a; the
+supplementary archive is included byte-identical (`supplement/SHA256SUMS` verifies, 63 files); no sentence
+claims formal verification, a Lean development or peer review; and the hand-check clause is absent
+because the author has not confirmed a hand check for this paper.
+
+## 3. What the second review round changed
+
+The fresh read (GPT-6.2) found a source the novelty gate had missed and eleven points in all; the
+dispositions are in `REVIEW_TRIAGE.md` §3b. What changed in the text:
+
+- **The identity's credit.** [FMX16, §4.1] already contains the group-ring identity
+  $g_{E,N}=-(sB-\Z_N)^2$ and the reading of the $0,1,2$ pattern through a conic, and the period of a class
+  is $s^2\nu(\ell_1)(a)-M$. The introduction, Remark 4.1(2) and the prior-art section now say so, and the
+  paper claims the norm interpretation, the conic $B^{[2]}$ with its external points counted twice, the
+  even-$s$ form and the consequences — not the identity itself. The gate is amended accordingly.
+- **The index-3 parameters** are no longer claimed as new: the types $(3,7)$, $(10,14)$ and $(75,91)$ are
+  parameters of [CD01]'s and Brouwer's known orbits; the exhaustive count for $s=4$ remains new.
+- **The order-7 and order-43 exclusions** of [Bal26] are described as recovered by new proofs, not as new
+  exclusions.
+- **Machine-verification wording.** "We verified Theorem 2.8 by exhaustive computation" became a numerical
+  check at three primes; "infeasible" became "CP-SAT/HiGHS report infeasible"; the verification section was
+  retitled "Verification of the computations" and rewritten to say what is a finite check and what is not.
+- **The projection.** The proof of Proposition 2.11 now says that the enumeration keeps the vectors
+  satisfying the full bound $224\le\ldots\le287$ for every translate, and that the congruences alone leave
+  more.
+- **Small corrections.** The even-$s$ remark now says the image of $\ell_1$ (not of every line) is $B+2Y$;
+  the tested values $s\in\{2,3,4,5,7,8,9,11,16\}$ are listed in the data section; the review paragraph no
+  longer claims a categorical guarantee about dispositions.
+
+## 4. The author's decisions (6 December 2026)
+
+The house-format text is set to the reframing of §3 — that the identity ν(ℓ)=a(2PG(2,s)−B·B) is
+[FMX16, §4.1]'s in Gauss-sum form, and that the paper claims the norm interpretation, the conic B^[2] with
+its external points counted twice, the even-s form and the consequences. He accepts that reframing as it
+stands, in his DM of 2026-12-06T19:00Z, message 15553597, "I accept your suggestions". That message is the only record of his assent relied on anywhere in this deposit; it
+also gives the other decisions the brief reserved to him:
+
+- **repository name:** `singer-norm-two-intersection-sets`;
+- **licence pair:** the house pair — CC BY 4.0 for the paper and the records, Apache 2.0 for the code;
+- **push:** authorised, once this review round (Opus 5.5, task #27) has been triaged and applied and the
+  records no longer attribute to him any acceptance that message does not cover;
+- **hand check:** *not* covered — it remains open, and no record here says he checked a numbered statement.
+
+## 5. Round 3: full-paper reviews, and the Lean tree (6 December 2026)
+
+This round ran two further reviews of the whole text, by Astra and by Opus 5.5, and applied the
+corrections. They were part of the pipeline's own review stage, not a request of the author's, and no
+formalisation of Theorems 1.1 and 1.3 was asked for at this point; the Lean work of §§6–17 was done later,
+on his successive instructions in the task thread ("Finish |H| next", "Start on Theorem 1.1", …). Astra
+reported and its three findings are applied below; Opus 5.5 did not report (two attempts, and the gap is
+recorded in `REVIEW_TRIAGE.md` §4).
+
+*Text changes made in this round.*
+
+1. The abstract and §1 now restrict the independent proof of [CEK00]'s characterisation to the planes
+   `PG(2,p^2)` with `p` prime. The necessity argument uses the prime-plane lemma; the Hermitian-form
+   argument in the proof of Theorem 1.2 gives the converse only, so the unrestricted sentence claimed
+   more than the paper proves. (Reported by Astra, MAJOR.)
+2. Lemma 1.6 (the dual set) now defines `F = S·ν(ℓ_1)^(-1)` in its statement; `F` was defined only in
+   §5, after the lemma. (Astra, MINOR.)
+3. §12 no longer asks whether every `H`-invariant two-intersection set is of the kinds listed for
+   `s = 4` and `s = 16`. At `s = 9` the subgroup of index `7` has an orbit of `73·13 = 949` points of
+   type `(4,13)`, which the section now states, with the computation projected to `Z_7`
+   (`b_0 = 4`, `b_1 = 1`, projections `(4,13,…,13)`) and the reference [DGM+08, Table 1], where the
+   parameters appear. The general question is now to classify all `H`-invariant two-intersection sets.
+   (Astra, MAJOR; the numbers were verified for this run against the author's `D81.pkl`, giving the two
+   values `4` and `13` on `949` points.)
+4. §1 and §12 now describe the Lean tree in `lean/`: what it formalises (part of the setup of §2),
+   what it does not (Theorems 1.1 and 1.3), and that no theorem of the paper is machine-checked. The
+   claim is scoped to the tree's coverage table.
+
+*The Lean tree.* `lean/` is a Lean 4 + Mathlib development, pinned at toolchain `v4.25.0` and Mathlib
+`1ccd71f8`, that formalises the units of `F_s`, `F_{s^2}`, `F_{s^3}` inside `F_{s^6}`, the norm
+`x ↦ x^(s^3+1)`, its constancy on `F_{s^2}`-cosets modulo `F_s`, the induced homomorphism `G → A` and
+its kernel `H`. It builds clean, its fourteen declarations use only `[propext, Classical.choice,
+Quot.sound]`, and five planted defects are rejected. It proves no theorem of the paper; `COVERAGE.md`
+records that statement by statement.
+
+## 6. Lean, stage 2 (6 December 2026)
+
+At the author's instruction the build continued past the setup. Added: `mem_fibre_iff`, the statement that
+the fibre of `ν` over the class of `x` is exactly the coset `x·H` — the second half of Lemma 1.5 — proved
+without any cardinality hypothesis, by the standard group argument (`ν z = ν x` iff `x⁻¹z ∈ ker`). The tree
+is now fifteen declarations; the gate, the axiom audit (all on `[propext, Classical.choice, Quot.sound]`)
+and the five-defect tamper test all pass unchanged, with zero warnings.
+
+What remains for Lemma 1.5 is the count `|H| = s²−s+1`, which needs `|F_{s^k}^*| = s^k−1` for `k = 1,2,3` —
+the fixed points of `x ↦ x^{s^k}` in `F_{s^6}` being the intermediate fields — and then the surjectivity of
+`ν`. That is the next piece; Theorems 1.1 and 1.3 are still not formalised, and the paper says so.
+
+## 7. Round 4: Opus 5.5's review (6 December 2026)
+
+Opus 5.5's report arrived after the round-3 hand-back (two earlier attempts had stalled; the third posted).
+Nine of its ten findings were applied or already fixed, one was rejected with the archive's logs as
+evidence; the row-by-row record is `REVIEW_TRIAGE.md` §6.
+
+*Text changes.* The abstract now qualifies "open for five decades" with the announced `q=9` exclusion, and
+its list of exceptions becomes `s = 4, 16, 25, 64`; §1.1 and §11 align their descriptions of [Bal26]; §1.2
+says "reported infeasible … no solver certificate is supplied" instead of stating infeasibility as fact and
+correctly names the second CP-SAT model; §1.3 and the acknowledgements start the hand-proved range at §3;
+Remark 6.1(3) is weakened to "give no contradiction"; Remark 6.1(4) and §12 record the index-3 examples at
+`s=25` and `s=64` and the three-valued cases at `s=7` and `s=13`; §9 describes the modular `p=5` search in
+`classify_H.py`; §10 says all 314 lift problems completed in the re-run.
+
+*The new mathematical content.* The `s=25` and `s=64` types were recomputed for this deposit from
+`D = 2A − B·B`, built with the paper's own trace construction in `GF(p^{3e})`, and checked against the
+congruence (`217 ≡ 7, 12 mod 5`; `1387 ≡ 19, 27 mod 8`), with `s=4` and `s=16` reproducing the known
+`(3,7)` and `(75,91)` as controls and `s=7`, `s=13` giving the three-valued `(13,16,21)` and `(49,57,64)`.
+
+## 8. Lean, stage 3: the cardinalities (6 December 2026)
+
+The `|H| = s²−s+1` step needed the number of `n`-th roots of unity in a finite field's unit group, which
+Mathlib does not have (only `IsCyclic.card_pow_eq_one_le`). Three declarations were added:
+
+* `card_pow_eq_one_eq_gcd` — in a cyclic group the solutions of `x^n = 1` number `gcd n |G|`, by counting
+  the elements of each order (`IsCyclic.card_orderOf_eq_totient`) and summing totients;
+* `card_roots` — the same for `E^*`, giving `gcd n (s^6−1)`;
+* `card_unitsPow` — `|F_{s^k}^*| = s^k−1` for `k | 6`, the three field cardinalities the count needs.
+
+The tree is now nineteen declarations, gate and tamper unchanged, all declarations on the three standard
+axioms. `|H|` itself is still open: what remains is the quotient-cardinality identity
+`|H| · |F_{s^2}^*| = |P|` for the preimage `P` of `F_s` under `ν` — i.e. `|P| = gcd((s³+1)(s−1), s^6−1)
+= (s³+1)(s−1)` and `(s²−1)(s²−s+1) = (s³+1)(s−1)` — together with surjectivity of `ν` onto `F_{s^3}^*`.
+
+## 9. Lean, stage 4: `|H| = s²−s+1` proved (6 December 2026)
+
+The count is done. Added to the tree: `P`, the preimage of `F_s^*` under the norm; `card_P`, which shows
+`|P| = gcd((s³+1)(s−1), s⁶−1) = (s³+1)(s−1)` by identifying `P` with the roots of `x^((s³+1)(s−1)) = 1`
+and applying the root count; `card_H_mul`, the first-isomorphism-theorem identity `|P| = |H|·|F_{s²}^*|`
+for the map `P → E^*/L^*`; and `card_H`, which cancels `s²−1` and proves `Nat.card H = s²−s+1` for
+`s ≥ 2`.
+
+**Lemma 1.5 is now formalised in full** — the induced homomorphism, its kernel `H`, the fibres, and the
+order of `H`. The tree is twenty-seven declarations, gate PASS, all on `[propext, Classical.choice,
+Quot.sound]`, tamper 5/5, one lint warning.
+
+Because a theorem is now machine-checked, the paper's wording changed: §1 and §10 say that Lemma 1.5 is
+proved in the Lean tree and that, apart from it, no theorem of the paper is machine-checked. The format
+gate still passes (the claim is scoped to the tree and points at `lean/COVERAGE.md`).
+
+## 10. Lean, stage 5: Lemma 1.6 (Singer's lemma) (6 December 2026)
+
+Josh picked "Start on Theorem 1.1" on the stage-4 hand-back. Theorem 1.1 itself needs general
+multiplicative-character Gauss sums and the Hasse–Davenport relation; Mathlib has neither. What can be
+built without them is the first analytic input of its proof, Lemma 1.6.
+
+Added to the tree, in a new file `lean/SingerNorm/Singer.lean`:
+
+- `tr3`, the relative trace `F_{s^6} → F_{s^2}` as `x + x^q + x^(q²)`, `q = p^(2e)`, with `tr3_add`;
+- `Kset`/`Kadd`, the subfield `F_{s^2}` as a set of fixed points and as an `AddSubgroup`, with
+  `add_mem_Kset`, `mul_mem_Kset`, `inv_mem_Kset`, `neg_mem_Kset`;
+- `card_Kset`, the count `|F_{s^2}| = p^{2e}`, obtained by splitting off `0` and applying the existing
+  `card_unitsPow` to the units;
+- `tr3_mem_Kset` and `tr3_mul` (`tr3 (c·x) = c·tr3 x` for `c` in the subfield);
+- `gauss`, and `singer_sum`.
+
+`singer_sum` is Lemma 1.6 in the representative form: for `χ` a nontrivial multiplicative character of
+`F_{s^6}` trivial on `F_{s^2}^*`, and `ψ` an additive character that factors through the trace and is
+nontrivial on `F_{s^2}`,
+
+  `∑_{x : tr3 x = 0} χ x  =  ((q−1)/q) · ∑_x χ x ψ x`.
+
+The proof is the paper's: orthogonality of `ψ` over the additive group of the subfield, the substitution
+`x ↦ c x`, and `χ(c) = 1` on the subfield. It does **not** cover the division by `q−1` that turns the
+element sum into the sum over the line `D = E^*/K^*`, nor the Hasse–Davenport relation (Lemma 1.7), nor
+the Fourier inversion; so Theorem 1.1 is still not formalised and the paper does not claim it.
+
+**What the paper now says.** §1 and §10 say that Lemma 1.5 is proved in the tree and that Lemma 1.6 is
+proved in the representative form in which Theorem 1.1's proof uses it, and that, apart from those two
+statements, nothing in the paper is machine-checked. The counts in §10 changed from twenty-seven to
+forty-seven declarations and from five to seven planted defects; the format gate still reports 0 fails.
+
+The tree is forty-seven declarations, gate PASS, all on `[propext, Classical.choice, Quot.sound]`, tamper
+7/7 (two new defects: a wrong trace exponent and a wrong normalising factor in `singer_sum`), ten
+unused-section-variable lint warnings in the new file and one in `Basic.lean`, no errors.
+
+## 11. Lean, Lemma 1.7: scoped, not proved (6 December 2026)
+
+Josh picked "Continue to Lemma 1.7". It is not formalised, and this entry records why rather than
+pretending otherwise.
+
+What Mathlib has at the pin: `gaussSum`, `gaussSum_mul`, `gaussSum_mul_gaussSum_eq_card` (so `|g|² = |R|`),
+`gaussSum_sq` for the quadratic character, and `quadraticChar_card_sqrts`. What it does not have is any
+relation between `g(χ∘N)` and `g(χ)` — `grep -r "Davenport\|Hasse" Mathlib/NumberTheory/` is empty — and
+no Jacobi sums at all.
+
+`records/LEAN_L17_SCOPE.md` gives the elementary proof of the `m = 2` case in full (the fibre count
+`#{x : Tr x = u, N x = t} = 1 − χ₂(u²−4t)`, the matching count for `g_K²` with `1 + χ₂`, and the sign that
+falls out), checked against a hand computation at `q = 3`, and decomposes it into four Lean lemmas. The
+blocker is the second: the tree works entirely inside `E` and never forms `K` as a field, so the quadratic
+extension model (`Subfield E`, `finrank = 2`, the criterion `δ^q = −δ ↔ δ ∉ K`) has to be built first.
+Estimated 400–600 lines, two sessions.
+
+The tree is unchanged: 47 declarations, gate PASS, tamper 7/7. The paper is unchanged, because its claim was
+already exactly right: Lemma 1.7 is not formalised and Theorem 1.1 is not machine-checked.
+
+## 12. Lean: the quadratic-extension model built (6 December 2026)
+
+Josh picked "Build the extension model". Built, cheaper than estimated: the `Algebra ↥Ksub E` route was
+avoided entirely, so the model is done inside `E` with the subfield as a `Subfield E`.
+
+New file `lean/SingerNorm/HasseDavenport.lean`:
+
+- `Ksub`, the fixed points of `x ↦ x ^ q` (`q = p ^ n`, `E = F_{q^2}`) as a `Subfield E`, with the
+  closure lemmas;
+- `pow_q_sq` (`x ^ (q^2) = x` in `E`);
+- `tr2 x = x + x ^ q` and `norm2 x = x ^ (q+1)`, both landing in `Ksub`, with `tr2_add`;
+- `count_in_Ksub`: for any finite field of odd characteristic, `#{y : y(u−y) = v} = 1 + χ₂(u² − 4v)`,
+  via the substitution `z = u − 2y` and Mathlib's `quadraticChar_card_sqrts`;
+- `count_in_K`, the same instantiated at `K = ↥Ksub`.
+
+That is the second of the four lemmas in `LEAN_L17_SCOPE.md`. What remains for Lemma 1.7 is the fibre
+count `#{x ∈ E : Tr x = u, N x = t} = 1 − χ₂(u² − 4t)` — which needs the fact that every element of `K`
+is a square in `E` — and then the assembly of the two sums.
+
+Tree 47 → 59 declarations, gate PASS on the three standard axioms, tamper 7/7 → 8/8 (a wrong norm
+exponent added). The paper's §10 counts changed to fifty-nine and eight; its claim about Lemma 1.7 is
+unchanged and still true. Note the narrowing: `count_in_Ksub` assumes odd characteristic, so a Hasse–
+Davenport built on it would cover odd `q` only.
+
+## 13. Lean: the `(Tr, N)` fibre count proved (6 December 2026)
+
+Josh picked "Prove the (Tr, N) fibre count" on the previous hand-back.
+
+Added to `lean/SingerNorm/HasseDavenport.lean`, all in odd characteristic:
+
+- `isSquare_of_mem_Ksub`: every element of `K = F_q` is a square in `E = F_{q^2}`, via
+  `c^((q²−1)/2) = (c^(q−1))^((q+1)/2) = 1` and Mathlib's `FiniteField.isSquare_iff`; with the exponent
+  arithmetic `half_sq_of_odd`, `q²/2 = (q+1)/2 · (q−1)` for odd `q`;
+- `frob_neg`, `odd_pow_of_ne_two`: the Frobenius commutes with negation, and `p^n` is odd;
+- `card_fibre`: `#{x ∈ E : Tr x = u, N x = t} = 1 − χ₂(u² − 4t)`. The proof bijects the fibre with
+  `{δ : E : δ² = u² − 4t, δ^q = −δ}` by `x ↦ 2x − u`, then counts that set: it is empty when the
+  discriminant is a nonzero square of `K` (`δ ∉ K` is impossible then), it is `{r, −r}` when the
+  discriminant is a nonsquare (`r ∉ K` forces `r^q = −r`), and it is `{0}` when the discriminant
+  vanishes. No `Algebra` tower, no `finrank`.
+
+That is the second of the two open lemmas in `LEAN_L17_SCOPE.md`; the only step of the `m = 2` proof
+still missing is the assembly (the trace-fibre decomposition of the Gauss sum, the product formula for
+`g_K²`, and the matching of the inner sums).
+
+Tree 59 → 64 declarations, gate PASS on the three standard axioms, tamper 8/8 → 11/11 (wrong sign, wrong
+discriminant, dropped hypothesis in the fibre count). The paper's §10 counts changed to sixty-four and
+eleven, and its account of Lemma 1.7 now names the model and both counts; its claim stays true: Lemma 1.7
+itself, and so Theorem 1.1, are not machine-checked, and the two counts assume odd characteristic while
+Lemma 1.7 holds for all `q`.
+
+## 14. Lean: the Hasse–Davenport assembly proved (6 December 2026)
+
+Josh picked "Formalise the 1.7 assembly" on the previous hand-back.
+
+`hasse_davenport_two` is now in `lean/SingerNorm/HasseDavenport.lean`: for every nontrivial
+multiplicative character `χ` of `K = F_q` and every additive character `ψ` of `K`, with `q` odd and
+`E = F_{q^2}`,
+
+`∑_{x ∈ E} 𝓧(N x) ψ(Tr x) = − (∑_{y ∈ K} χ(y) ψ(y))²`,
+
+which is Lemma 1.7 for `m = 2`, the case the proof of Theorem 1.1 uses. The proof follows the four-step
+plan in `LEAN_L17_SCOPE.md`, with three new supporting statements: `sum_comp_eq_sum_card_mul` (the
+level-set identity), `tr2_surj` (the trace hits every element of `K`, by `x = u/2`), and the two map
+definitions `normToK`, `trToK`. The sum over `E` is decomposed over the trace fibres
+(`Finset.sum_fiberwise`); the inner sum uses `card_fibre` and the level-set identity and reduces to
+`−∑_t χ₂(u²−4t) χ(t)`; the square `g_K²` is expanded with `Finset.sum_mul_sum`, reindexed by
+`y ↦ u = x + y`, and the inner sum reduced with `count_in_K` to `+∑_t χ₂(u²−4t) χ(t)`; the two match with
+opposite signs.
+
+Tree 64 → 70 declarations, gate PASS on the three standard axioms, tamper 11/11 → 14/14 (a dropped
+hypothesis in the assembly, the wrong sign, and a wrong weight in the level-set identity). The paper's
+§10 now says seventy declarations and fourteen defects, states that Lemma 1.7 is proved for `m = 2` over
+odd `q`, and names what is still missing for Theorem 1.1 — the `q−1` copies of the line, the Fourier
+inversion and the division by `q−1` — and the even case. Its claim stays true: Theorem 1.1 and
+Theorem 1.3 are not formalised.
+
+## 15. Theorem 1.1: scope, no Lean change (6 December 2026)
+
+Josh picked "Formalise Theorem 1.1". It is not one step, and this entry records why rather than
+pretending otherwise. New record `THEOREM_11_SCOPE.md` in the deposit.
+
+- The chain in the paper's proof was re-computed in the paper's own field model: the coefficient identity
+  `ν(ℓ₁) = 2A − B·B` holds at `s = 3` and `s = 5` on every class, and with the trace-canonical additive
+  character `ψ₁(x) = e^{2πi Tr(x)/p}` the four quantities `Σ_{x∈ℓ₁}χ(x)`, `g_E/s²`, `−g_K²/s²` and
+  `−ψ(B)²` agree at `s = 3, 5, 7`, with `|g_K|² = s³` and `|ψ(B)|² = s`. So the paper's arithmetic is
+  correct.
+- The check also pins down a point the paper leaves implicit: the chain is valid only when the additive
+  character is indexed by an element of `F_s` (the intersection of the two trace-compatible character
+  families, indexed by `F_{s²}` and `F_{s³}`). An index outside `F_s` gives a different value (`s = 3`,
+  index `324`). A Lean proof has to state the character choice.
+- Four pieces are missing, with estimates: (1) the Singer lemma at an arbitrary prime-power base — the
+  tree's `singer_sum` is stated for `|E| = p^{6e}`, so its base is a square and it cannot be instantiated
+  at the `K/F_s` level when the exponent of `s` is odd (one session, broad but mechanical); (2) the
+  trace-zero counts `#{x : Tr_{E/L}x = 0} = s⁴` and `#{y : Tr_{K/F}y = 0} = s²`, hence `|ℓ₁| = s²+1` and
+  `|B| = s+1` (one session); (3) Fourier inversion over `A = K^*/F_s^*` — Mathlib has no orthogonality or
+  inversion lemma for `MulChar`, so the dual group must be built (two or three sessions, the only new
+  mathematics); (4) the group-ring bookkeeping (cheap once 1–3 exist).
+
+No Lean file changed: the tree stays at 70 declarations, gate PASS, tamper 14/14. The paper is unchanged
+and its §10 claim stays exact — Theorem 1.1 is not machine-checked.
+
+## 16. Lean: the Singer lemma at an arbitrary prime-power base (6 December 2026)
+
+Josh picked "Generalise the Singer lemma" — item (1) of the Theorem 1.1 scope note.
+
+`Singer.lean` is re-parameterised: `tr3 p n x = x + x^(p^n) + x^(p^(2n))`, `Kset p n E` the fixed
+points of `x ↦ x ^ (p^n)`, `hcard : Nat.card E = p^(3n)`. So `singer_sum` now holds for `|E| = q³`
+with `q = p^n` **any** prime power, not only `q = p^{2e}`; the paper's own use (`E = F_{s⁶}`,
+`K = F_{s²}`, `n = 2e`) is the instance, and the second application Theorem 1.1 needs (`K = F_{s³}`
+over `F_s`, `q = s` with `s = p^{e₀}` and `e₀` odd) is now covered.
+
+The work was in `card_Kset`: the old proof counted the fixed points through `card_unitsPow` at `k = 2`
+of a sixth power, which needs `q` to be a square. The new proof takes the nonzero fixed points to be the
+`(q−1)`-th roots of unity in `E^*`, counts them by `card_pow_eq_one_eq_gcd` and `gcd(q−1, q³−1) = q−1`,
+and adds the zero. Everything else was exponent bookkeeping.
+
+Declaration count unchanged at 70 (same names, wider statements); gate PASS on the three standard
+axioms; tamper 15/15, with the Singer-specific defects re-aimed at the new parametrisation (`wrong
+trace exponent`, `wrong Singer factor`) and one new one (`wrong subfield size`). The paper's §10 now
+says the lemma holds for every prime power `q`, and `THEOREM_11_SCOPE.md` marks item (1) done.
+
+## 17. Lean: the trace-zero counts and the line (6 December 2026)
+
+Josh picked "Do the trace-zero counts" — item (2) of the Theorem 1.1 scope note.
+
+New file `Trace.lean`. The main theorem is `card_ker_tr3`: for a field `E` with `q³` elements, `q = p^n`,
+the relative trace `tr3 x = x + x^q + x^(q²)` has exactly `q²` zeros,
+
+  `Nat.card {x : E // tr3 x = 0} = q²`.
+
+The proof is additive Hilbert 90 in the form the scope note asked for, without the degenerate resolvent:
+
+- `tr3` is an additive homomorphism (`tr3Add`);
+- it is onto the subfield `F_q` (`tr3_surjective_on_Kset`): it lands in `F_q` (`tr3_mem_Kset`), it is
+  `F_q`-homogeneous (`tr3_mul`), and it is not identically zero, because `X + X^q + X^(q²)` has degree
+  `q² < q³` and so cannot vanish on all of `E` (`exists_tr3_ne_zero`, by
+  `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero'`) — this is the step that covers `p = 3`; the
+  usual `z = (2x + x^q)/3` is not used;
+- fixing `w` with `tr3 w = 1` (`exists_tr3_eq_one`), the map `ker tr3 × F_q → E`, `(k, a) ↦ k + a·w`, is
+  a bijection, so `|ker| · q = q³` and `|ker| = q²`.
+
+Consequences, all in the same file: the two instances of the paper, `card_trace_zero_E`
+(`E = F_{s⁶}`, `q = s²`, so `s⁴` zeros) and `card_trace_zero_K` (`E = F_{s³}`, `q = s`, so `s²` zeros);
+`card_traceZero_units`: the trace-zero units number `q² − 1` (the zero is the only non-unit in the
+trace-zero set); `card_traceZero_orbits`: the units of `F_q^*` act on them by multiplication
+(`traceZeroSmul`, and the `MulAction` instance `traceZeroMulAction`), the action is free, and Burnside's
+lemma gives `q + 1` orbits; and `card_line_E`, the same count at the paper's parameters, which is the
+line `ℓ₁` of `s² + 1` points. `card_unitsPow_cube` (the units of `F_q` number `q − 1`) and `two_le_pow`
+are the two counting lemmas the proof needs.
+
+Declaration count 70 → 87; gate PASS, all on `[propext, Classical.choice, Quot.sound]`; tamper 20/20,
+with five new defects aimed at this file (`dropped hypothesis (trace-zero count)`, `wrong trace-zero
+count`, `wrong count (l1 level)`, `wrong orbit count`, `trivial action`). The paper's §10 now states the
+trace-zero count and the `s² + 1` points of the line, and it no longer lists the identification of the
+trace-zero set with `s² − 1` copies of the line among the missing pieces: what remains of the passage to
+Theorem 1.1 is the Fourier inversion and the division by `|K^*| = q − 1`. `THEOREM_11_SCOPE.md` marks
+item (2) done and `COVERAGE.md` carries the new rows.

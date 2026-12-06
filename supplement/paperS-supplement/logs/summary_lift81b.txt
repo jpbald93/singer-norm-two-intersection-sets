@@ -1,0 +1,4 @@
+classes recorded: 314; missing: []
+final statuses: {'INFEASIBLE': 314}
+time per class (s): median 0.19, max 651.7, under 10 s: 284, total 1.03 h
+classes run more than once: {193: [('UNKNOWN', 120.0), ('INFEASIBLE', 183.63)], 213: [('UNKNOWN', 120.0), ('INFEASIBLE', 424.95)], 233: [('UNKNOWN', 119.89), ('INFEASIBLE', 467.36)]}

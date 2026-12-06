@@ -1,0 +1,17 @@
+{"multiplier": 10}
+{"classes": 314, "quotient_line_values": [2, 5, 8]}
+{"idx": 299, "status": "INFEASIBLE", "t": 0.22}
+{"idx": 300, "status": "INFEASIBLE", "t": 0.09}
+{"idx": 301, "status": "INFEASIBLE", "t": 0.19}
+{"idx": 302, "status": "INFEASIBLE", "t": 1.62}
+{"idx": 303, "status": "INFEASIBLE", "t": 67.12}
+{"idx": 304, "status": "INFEASIBLE", "t": 17.45}
+{"idx": 305, "status": "INFEASIBLE", "t": 0.56}
+{"idx": 306, "status": "INFEASIBLE", "t": 17.72}
+{"idx": 307, "status": "INFEASIBLE", "t": 171.2}
+{"idx": 308, "status": "INFEASIBLE", "t": 55.93}
+{"idx": 309, "status": "INFEASIBLE", "t": 168.9}
+{"idx": 310, "status": "INFEASIBLE", "t": 19.56}
+{"idx": 311, "status": "INFEASIBLE", "t": 2.7}
+{"idx": 312, "status": "INFEASIBLE", "t": 255.41}
+{"idx": 313, "status": "INFEASIBLE", "t": 651.7}

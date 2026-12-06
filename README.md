@@ -1,0 +1,78 @@
+# Norms of lines and two-intersection sets invariant under the Singer subgroup of order q − √q + 1
+
+Josh Bald, independent researcher, Ontario, Canada — 6 December 2026.
+
+This repository is the deposit of one run of the paper pipeline on the second version (v2, 5 December
+2026) of the paper. It contains the paper in the house format, every record the run produced, the
+reviewers' raw reports, the literature search's raw responses, and the author's supplementary archive
+unmodified.
+
+## Layout
+
+| path | what it is |
+|---|---|
+| `paper/PAPER.md` | the working source of the paper (markdown, the artifact of record for the text) |
+| `paper/paper.tex` | the typeset source, generated from `PAPER.md` by `paper/build_singer.py` |
+| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 15 pages |
+| `paper/build_singer.py` | PAPER.md → paper.tex (pandoc + post-processing + thebibliography) |
+| `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
+| `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
+| `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
+| `REVIEW_TRIAGE.md` | the reviewers' findings over three rounds, one row each, every row dispositioned |
+| `lean/` | the Lean 4 tree: the setup of §2, Lemma 1.5, Lemma 1.6, Lemma 1.7 for `m = 2` over odd `q` (model, both counts, the relation), and the trace-zero counts with the line `ℓ₁` (`Trace.lean`); Theorems 1.1 and 1.3 are not proved; `lean/COVERAGE.md` is the statement sheet |
+| `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
+| `reviews/raw_*.md` | the reviewers' reports, verbatim |
+| `scout/raw/` | the raw API responses, one file per query |
+| `VERIFICATION.md` | what was run, what was re-run for this deposit, and what was not |
+| `CHANGE_LOG.md` | what v2 changed (the author's list), and what this run changed in the house format |
+| `PIN.md` | the pins: archive hash, toolchain, file hashes of the paper build |
+| `RECEIPT.txt` | sha256 of the files this run produced, as a receipt |
+| `FORMAT_CHECK.log` | the format gate's last run, 0 fails |
+| `liftlogs/` | the re-run of the 314 HiGHS lift problems, four batches, and the unital control |
+| `supplement/` | the author's supplementary archive, unmodified (63 files, `SHA256SUMS` verifies) |
+| `LICENSE-paper.md` | CC BY 4.0 (paper and records) |
+| `LICENSE-code.md` | Apache 2.0 (code) |
+| `Paper-Singer-deposit.zip` | this deposit, self-verifying: unpack it and run `sha256sum -c SHA256SUMS` |
+
+## Build and check
+
+```
+cd paper
+python3 build_singer.py          # PAPER.md -> paper.tex
+xelatex paper.tex && xelatex paper.tex
+python3 check_paper_format.py    # the format gate; exits 1 on any FAIL
+```
+
+`build_singer.py` needs pandoc 3 and xelatex with Latin Modern and DejaVu Sans Mono.
+
+## Deposit
+
+`Paper-Singer-deposit.zip` sits at the root of the repository, in the same commit as the tag, and is
+also a release asset. It contains every file listed above except itself, and `SHA256SUMS` inside lists
+all of them; `sha256sum -c SHA256SUMS` from the archive's own unpack verifies the lot.
+
+## Status
+
+The theorems are proved by hand; the computer is used for enumeration and infeasibility searches, and a
+partial Lean tree (under `lean/`) checks part of the arithmetic. Section 10 of the paper states exactly
+what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form, Lemma 1.7 for `m = 2`
+over odd `q` (both fibre counts and the relation itself), and the trace-zero counts with the `s^2 + 1`
+points of the line — and that Theorem 1.1 and Theorem 1.3 are not formalised. The paper claims no formal
+verification and no peer review; the three-model reading it reports is an automated pre-review.
+Publishing (Zenodo, a DOI, a journal) is the author's step.
+
+## The author's decisions
+
+These are his, recorded from his DM message of 2026-12-06T19:00Z (`I accept your suggestions`, id
+15553597); that message is the only record of his assent relied on here.
+
+1. **The reframing** — accepted as it stands: the identity in group-ring form and the conic reading are
+   attributed to [FMX16, §4.1], and the paper claims the norm interpretation, the conic `B^[2]` with its
+   external points counted twice, the even-`s` form and the consequences.
+2. **The repository name** — `singer-norm-two-intersection-sets`.
+3. **The licence pair** — the house pair: `LICENSE-paper.md` CC BY 4.0 (paper and records),
+   `LICENSE-code.md` Apache 2.0 (code).
+4. **The push** — authorised, after the Opus 5.5 round is triaged and applied.
+
+**Still open: the hand check.** No record here says he checked any numbered statement, and none may say so
+until he says it himself. The question is put to him in the hand-back.

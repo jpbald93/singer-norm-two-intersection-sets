@@ -1,0 +1,9 @@
+s=  2: |l1|=5, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; multiplicity-1 points = B: True, |Y|=1 = s(s-1)/2: True, Y = points on no line yB: True
+s=  3: |l1|=10, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; C oval: True, |Ext|=6, |Int|=3, B.B = C+2Ext: True, nu = C+2Int: True
+s=  4: |l1|=17, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; multiplicity-1 points = B: True, |Y|=6 = s(s-1)/2: True, Y = points on no line yB: True
+s=  5: |l1|=26, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; C oval: True, |Ext|=15, |Int|=10, B.B = C+2Ext: True, nu = C+2Int: True
+s=  7: |l1|=50, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; C oval: True, |Ext|=28, |Int|=21, B.B = C+2Ext: True, nu = C+2Int: True
+s=  8: |l1|=65, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; multiplicity-1 points = B: True, |Y|=28 = s(s-1)/2: True, Y = points on no line yB: True
+s=  9: |l1|=82, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; C oval: True, |Ext|=45, |Int|=36, B.B = C+2Ext: True, nu = C+2Int: True
+s= 11: |l1|=122, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; C oval: True, |Ext|=66, |Int|=55, B.B = C+2Ext: True, nu = C+2Int: True
+s= 16: |l1|=257, nu(l1) = 2A - B.B exactly: True, multiplicities [0, 1, 2]; multiplicity-1 points = B: True, |Y|=120 = s(s-1)/2: True, Y = points on no line yB: True

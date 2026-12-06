@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/8bGxu5Awpgv9k/+Bfsmm02NuEOU</id>
+  <title>arXiv Query: search_query=all:"difference set" AND all:"Singer" AND all:"norm"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-06T03:33:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22difference+set%22+AND+(all:%22Singer%22+AND+all:%22norm%22)&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1908.05591v1</id>
+    <title>Singer difference sets and the projective norm graph</title>
+    <updated>2019-08-15T15:39:20Z</updated>
+    <link href="https://arxiv.org/abs/1908.05591v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1908.05591v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We demonstrate a close connection between the classic planar Singer difference sets and certain norm equation systems arising from projective norm graphs. This, on the one hand leads to a novel description of planar Singer difference sets as a subset $\mathcal{H}$ of $\mathcal{N}$, the group of elements of norm 1 in the field extension $\mathbb{F}_{q^3}/\mathbb{F}_q$. $\mathcal{H}$ is given as the solution set of a simple polynomial equation, and we obtain an explicit formula expressing each non-identity element of $\mathcal{N}$ as a product $B\cdot C^{-1}$ with $B, C\in \mathcal{H}$. The description and the definitions naturally carry over to the nonplanar and the infinite setting. On the other hand, relying heavily on the difference set properties, we also complete the proof that the projective norm graph $\text{NG}(q,4)$ does contain the complete bipartite graph $K_{4,6}$ for every prime power $q \geq 5$. This complements the property, known for more than two decades, that projective norm graphs do not contain $K_{4,7}$ (and hence provide tight lower bounds for the Turán number $ex(n,K_{4,7})$).</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-08-15T15:39:20Z</published>
+    <arxiv:comment>25 pages + 1 page Appendix</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Tamás Mészáros</name>
+    </author>
+    <author>
+      <name>Lajos Rónyai</name>
+    </author>
+    <author>
+      <name>Tibor Szabó</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1503.05858v2</id>
+    <title>Merit factors of polynomials derived from difference sets</title>
+    <updated>2016-02-11T14:20:01Z</updated>
+    <link href="https://arxiv.org/abs/1503.05858v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1503.05858v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The problem of constructing polynomials with all coefficients $1$ or $-1$ and large merit factor (equivalently with small $L^4$ norm on the unit circle) arises naturally in complex analysis, condensed matter physics, and digital communications engineering. Most known constructions arise (sometimes in a subtle way) from difference sets, in particular from Paley and Singer difference sets. We consider the asymptotic merit factor of polynomials constructed from other difference sets, providing the first essentially new examples since 1991. In particular we prove a general theorem on the asymptotic merit factor of polynomials arising from cyclotomy, which includes results on Hall and Paley difference sets as special cases. In addition, we establish the asymptotic merit factor of polynomials derived from Gordon-Mills-Welch difference sets and Sidelnikov almost difference sets, proving two recent conjectures.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-03-19T17:59:13Z</published>
+    <arxiv:comment>22 pages, this revision contains a more general version of Thm. 2.1</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Christian Günther</name>
+    </author>
+    <author>
+      <name>Kai-Uwe Schmidt</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1509.05333v1</id>
+    <title>Achieving the orthoplex bound and constructing weighted complex projective 2-designs with Singer sets</title>
+    <updated>2015-09-17T17:01:20Z</updated>
+    <link href="https://arxiv.org/abs/1509.05333v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1509.05333v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Equiangular tight frames are examples of Grassmannian line packings for a Hilbert space. More specifically, according to a bound by Welch, they are minimizers for the maximal magnitude occurring among the inner products of all pairs of vectors in a unit-norm frame. This paper is dedicated to packings in the regime in which the number of frame vectors precludes the existence of equiangular frames. The orthoplex bound then serves as an alternative to infer a geometric structure of optimal designs. We construct frames of unit-norm vectors in $K$-dimensional complex Hilbert spaces that achieve the orthoplex bound. When $K-1$ is a prime power, we obtain a tight frame with $K^2+1$ vectors and when $K$ is a prime power, with $K^2+K-1$ vectors. In addition, we show that these frames form weighted complex projective 2-designs that are useful additions to maximal equiangular tight frames and maximal sets of mutually unbiased bases in quantum state tomography. Our construction is based on Singer's family of difference sets and the related concept of relative difference sets.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-09-17T17:01:20Z</published>
+    <arxiv:comment>13 pages, LateX</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Bernhard G. Bodmann</name>
+    </author>
+    <author>
+      <name>John Haas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.17160v4</id>
+    <title>A Half-Constant Upper Bound for Chowla's Cosine Problem</title>
+    <updated>2026-12-02T15:37:26Z</updated>
+    <link href="https://arxiv.org/abs/2610.17160v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.17160v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let lambda(n) denote the infimum of -min_x sum_{a in A} cos(ax) over all sets A of n positive integers. While the classical Sidon-difference construction yields lambda(n) &lt;= (1 + o(1))sqrt(n/2), we construct sets achieving a leading constant of 1/2: lambda(n) &lt;= (1/2)sqrt(n) + O(n^(1/4)sqrt(log n)), establishing limsup_{n-&gt;infinity} lambda(n)/sqrt(n) &lt;= 1/2. This construction combines a two-sided Sidon square identity, a Singer difference set, a Fejer-kernel majorant, a parity-biased deletion, and an exact-cardinality probabilistic selection. We also provide an L^4 criterion and a multiplicity bound constraining any construction with a smaller leading constant. In the opposite direction, we incorporate the L^1 norm into Bedert's boundary estimate with an explicit constant, yielding two lower bounds for f_A(x) = sum_{a in A} cos(ax): (1) -min f_A &gt;= cn^(1/4) for every n-element set A subset of [1, Cn]; and (2) (-min f_A)^3 ||f_A||_1^2 &gt;= cn for every n-element set A subset of N. The second bound recovers the 1/5 exponent of Bedert and Shankar and improves it whenever ||f_A||_1 is small relative to -min f_A. Numerical values of the construction are reported up to |A| = 25,440.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T17:37:17Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Bryan Bu</name>
+    </author>
+    <author>
+      <name>Fayzan Khan</name>
+    </author>
+    <author>
+      <name>Hyunjun Yi</name>
+    </author>
+    <author>
+      <name>Jeremy Barreto</name>
+    </author>
+    <author>
+      <name>Atharv Jha</name>
+    </author>
+    <author>
+      <name>Ishaan Chandupatla</name>
+    </author>
+    <author>
+      <name>Madhav Nagpal</name>
+    </author>
+  </entry>
+</feed>

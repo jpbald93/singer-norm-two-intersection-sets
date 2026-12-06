@@ -1,0 +1,17 @@
+# RECEIPT
+
+sha256 of the files this run produced, in the order of the run. The archive's own SHA256SUMS,
+inside Paper-Singer-deposit.zip, covers every file of the deposit.
+
+e456e227ab5ad0d763a35c8dfdcebbaedf1319b138741adc72d1a173da3682a0  records/GATE.md
+aec4e1e8d402c742753ff878a60aa6685b3a2d463b0825d99cb12ec95ff98f66  records/SCOUT.md
+0546f87c5930a52bb69bc3f820cdc50543cf8781ec6564a4f3f60efc6efa6205  records/REVIEW_TRIAGE.md
+5b846d35937e57742e77f4a8160a366d7dc340180babea38f0d35bd81cb0156b  records/VERIFICATION.md
+b7b1848b6cbefe775b68e94aa1094ded4e96beccce54134b3f1086f17134336a  records/CHANGE_LOG.md
+cc34a7bc0f1fa6a37616b72f533876ca0b923687ae49e1b3a744e2614123a28a  records/PIN.md
+12cb088fce2cb59f3b3769de3389e0c1085dd824ae7716360e881db8b0303b2c  records/FORMAT_CHECK.log
+c4d1133643c8535ec628e923651f79620448b5fc8eb4c765e21d03b72bd7e795  records/rerun_norm_identity.log
+a69a4c9e1749bf5b00e575d94a47f561d7a9edb8d95d4516aa80a86542a56d0e  records/rerun_classify_all.log
+86ec9bbf8a85e75dadfe46be57e7c52d7c7318c5ceb647e684a65b0127426009  paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf
+c9aa7d8583f2b10cc4f9c082a096dea646b6bd8b672bdee0179715d22cdf2e29  paper/PAPER.md
+be6fa7c016e1152bd5ddb93fe8fb9b5f1df9b2bcb071668ab5ab0772910d3836  paper/paper.tex

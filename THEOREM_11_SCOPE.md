@@ -1,0 +1,86 @@
+# Theorem 1.1: what Lean would need, and what blocks it today
+
+*Scope note, 6 December 2026. Nothing here is formalised beyond what the tree already had. This note
+exists because "Formalise Theorem 1.1" cannot be done in one step, and the reasons are specific.*
+
+## The statement and the proof as written
+
+Theorem 1.1: for every line $\ell$ of $\PG(2,s^2)$ there is $a\in\F_{s^3}^*/\F_s^*$ with
+$\nu(\ell)=a(2\PG(2,s)-B\cdot B)$ in $\Z[\F_{s^3}^*/\F_s^*]$.
+
+The proof has four steps:
+
+1. reduce to the line $\ell_1=\{x\in E^*/L^*:\Tr_{E/L}(x)=0\}$, $E=\F_{s^6}$, $L=\F_{s^2}$, since
+   $\nu(c\ell_1)=\nu(c)\nu(\ell_1)$;
+2. check both sides have augmentation $s^2+1=2(s^2+s+1)-(s+1)^2$;
+3. for every nontrivial character $\psi$ of $A=K^*/F^*$, $K=\F_{s^3}$, show
+   $\psi(\nu(\ell_1))=\sum_{x\in\ell_1}\chi(x)=g_E(\psi\circ N)/s^2=-g_K(\psi)^2/s^2=-\psi(B)^2=\psi(2A-B\cdot B)$
+   by Lemmas 1.6 and 1.7 (with $m=2$);
+4. Fourier inversion on $\Z[A]$.
+
+## What the tree already proves
+
+`SingerNorm.singer_sum` — Lemma 1.6 in the representative form, i.e. step 3's first equality, but stated
+for $|E|=p^{6e}$ with $K=\F_{p^{2e}}$, so its **base field is a square of a prime power**.
+`SingerNorm.hasse_davenport_two` — Lemma 1.7 for $m=2$ and odd $q$, i.e. step 3's second equality.
+`SingerNorm.nuBar`, `mem_fibre_iff`, `card_H` — the map $\nu$ and its kernel.
+
+## A numerical check of the whole chain (and of the theorem)
+
+Both were re-computed here, in the field model of the paper, for $s=3,5,7$.
+
+* The coefficient identity $\nu(\ell_1)=2A-B\cdot B$ holds exactly at $s=3$ and $s=5$ (all classes).
+* With the trace-canonical additive character $\psi_1(x)=e^{2\pi i\Tr_{E/\F_p}(x)/p}$,
+  $S=\sum_{x\in\ell_1}\chi(x)$, $g_E/s^2$, $-g_K^2/s^2$ and $-\psi(B)^2$ agree to machine precision at
+  $s=3,5,7$; and $|g_K|^2=s^3$, $|\psi(B)|^2=s$ as they must be.
+
+**The subtlety this exposes.** The three Gauss sums in step 3 live over three different fields
+($E$, $K$, and the line in $A$), and each needs an additive character. The chain is only valid when the
+additive character is indexed by an element of $\F_s$: the characters of $E$ that factor through
+$\Tr_{E/L}$ are those with index in $L=\F_{s^2}$, the characters of $K$ are those with index in $K=\F_{s^3}$,
+and the two sets meet in $\F_s$. With index $1$ the chain holds (checked); with an index outside $\F_s$ it
+does not (checked: at $s=3$ the index $324$ gives a different value). So the paper's chain is correct for
+the trace-canonical character, and a Lean proof has to say so — the paper's sentence is true but does not
+name the character.
+
+## The four things a Lean proof needs
+
+1. ~~**The Singer lemma at an arbitrary prime-power base.**~~ **DONE, 6 December.** `singer_sum` is now
+   stated for $|E|=q^3$ with $K=\F_q$, $q=p^n$ arbitrary, so it applies at both levels of Theorem 1.1.
+   The re-parametrisation touched the whole of `Singer.lean`; the only real work was `card_Kset`, which
+   now counts the fixed points through the $(q-1)$-th roots of unity in $E^*$ and the gcd, instead of the
+   `card_unitsPow` argument that needed a sixth power.
+2. ~~**The trace-zero counts.**~~ **DONE, 6 December.** In `lean/SingerNorm/Trace.lean`:
+   `card_ker_tr3` proves that for a field with $q^3$ elements ($q=p^n$) the trace $x+x^q+x^{q^2}$ has
+   exactly $q^2$ zeros, and the two instances are named: `card_trace_zero_E` ($E=\F_{s^6}$, $q=s^2$,
+   so $s^4$ zeros over $L=\F_{s^2}$) and `card_trace_zero_K` ($K=\F_{s^3}$, $q=s$, so $s^2$ zeros over
+   $\F_s$). The route is the additive Hilbert 90 the note asked for, in a form that does not degenerate
+   at $p=3$: the trace is additive, lands in $\F_q$ and is $\F_q$-homogeneous, so it is onto $\F_q$
+   as soon as it is not identically zero — and it is not, because $X+X^q+X^{q^2}$ has degree $q^2<q^3$
+   and cannot vanish on all of $E$ (`exists_tr3_ne_zero`; the usual resolvent $z=(2x+x^q)/3$ is not
+   used). Fixing $w$ with $\tr3 w=1$ gives a bijection $\ker\tr3\times\F_q\to E$, $(k,a)\mapsto
+   k+a\,w$, hence $|\ker|=q^2$. The "$q-1$ copies of the line" is then proved too: the trace-zero
+   units number $q^2-1$ (`card_traceZero_units`), the units of $\F_q^*$ act on them freely by
+   multiplication (`traceZeroSmul`, `traceZeroMulAction`), Burnside's lemma gives $q+1$ orbits
+   (`card_traceZero_orbits`), and `card_line_E` reads that at $q=s^2$ as the line $\ell_1$ of $s^2+1$
+   points. So both $\#\ell_1=s^2+1$ and $\#B=s+1$ are consequences of proved theorems, not missing
+   pieces.
+3. **Fourier inversion over $A=K^*/\F_s^*$.** This is the real obstruction. Mathlib has no orthogonality
+   or inversion lemma for `MulChar` (`grep orthogonality` in `Mathlib/NumberTheory` and
+   `Mathlib/Algebra/Group` returns nothing), so the character group's size and its isomorphism with $A$
+   — or the cyclic-case substitute, "$A$ is cyclic and its characters are the powers of a primitive one"
+   — has to be built. **Two or three sessions**, and the only piece here that is new mathematics
+   rather than bookkeeping.
+4. **The group-ring bookkeeping.** $\nu(c\ell_1)=\nu(c)\nu(\ell_1)$, the augmentation identity
+   $2|A|-(s+1)^2=s^2+1$, and the convolution $B\cdot B$ as a function on $A$. Cheap once (1)–(3) exist,
+   and it needs a group-ring type for $A$ (Mathlib's `MonoidAlgebra` suffices).
+
+## Verdict
+
+Theorem 1.1 is **not** formalised, and cannot be in one step. Two of the four pieces are now in the tree:
+(1) and (2). What remains is (3), the Fourier inversion over $A=K^*/\F_s^*$, which is the only new
+mathematics in the list — Mathlib has no orthogonality or inversion lemma for `MulChar`, so the dual
+group must be built, two or three sessions — and (4), the group-ring bookkeeping, cheap once (3) exists.
+The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked. What is now
+known, and was not before, is exactly where the difficulty sits, that the chain's arithmetic is correct,
+and that every counting statement the chain needs is proved.

@@ -1,0 +1,5 @@
+{"multiplier": 10}
+{"classes": 314, "quotient_line_values": [2, 5, 8]}
+{"idx": 193, "status": "INFEASIBLE", "t": 183.63}
+{"idx": 213, "status": "INFEASIBLE", "t": 424.95}
+{"idx": 233, "status": "INFEASIBLE", "t": 467.36}

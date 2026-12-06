@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/EsR1bgKXHekvUKJut/6GZfHph64</id>
+  <title>arXiv Query: search_query=all:"Hermitian unital"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-06T03:33:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Hermitian+unital%22&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>18</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2201.02701v1</id>
+    <title>Finite subunitals of the Hermitian unitals</title>
+    <updated>2022-01-07T22:46:01Z</updated>
+    <link href="https://arxiv.org/abs/2201.02701v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.02701v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Every finite subunital of any generalized hermitian unital is itself a hermitian unital; the embedding is given by an embedding of quadratic field extensions. In particular, a generalized hermitian unital with a finite subunital is a hermitian one (i.e., it originates from a separable field extension).</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-07T22:46:01Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Theo Grundhöfer</name>
+    </author>
+    <author>
+      <name>Markus J. Stroppel</name>
+    </author>
+    <author>
+      <name>Hendrik Van Maldeghem</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1611.02741v1</id>
+    <title>Quadratic Weighted Geometric Mean in Hermitian Unital Banach Star-Algebras</title>
+    <updated>2016-11-03T00:29:42Z</updated>
+    <link href="https://arxiv.org/abs/1611.02741v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1611.02741v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we introduce the quadratic weighted geometric mean for invertible elements x, y in a Hermitian unital Banach star-algebra and provide some inequalities for this mean under various assumptions for the elements involved.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-11-03T00:29:42Z</published>
+    <arxiv:comment>15 pages</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Silvestru Sever Dragomir</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1702.01297v1</id>
+    <title>A Search for Spreads of Hermitian Unitals</title>
+    <updated>2017-02-04T14:39:13Z</updated>
+    <link href="https://arxiv.org/abs/1702.01297v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.01297v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A spread of a Hermitian unital in PG(2,q^2) is a set of q^2+q+1 pairwise disjoint blocks that partition the points of the unital. In this paper, we discuss the results of an exhaustive computer search for spreads of Hermitian unitals of small orders, namely the Hermitian unitals in PG(2,16), PG(2,25) and PG(2,49).</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-04T14:39:13Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Jeremy M. Dover</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1612.05685v1</id>
+    <title>Reverses and Refinements of Jensen's Inequality for Positive Linear Functionals on Hermitian Unital Banach *-Algebras</title>
+    <updated>2016-12-17T00:18:29Z</updated>
+    <link href="https://arxiv.org/abs/1612.05685v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1612.05685v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We establish in this paper some inequalities for analytic and convex functions on an open interval and positive normalized functionals defined on a Hermitian unital Banach *-algebra. Reverses and refinements of Jensen's and Slater's type inequalities are provided. Some examples for particular convex functions of interest are given as well.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-12-17T00:18:29Z</published>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Silvestru Sever Dragomir</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.08605v1</id>
+    <title>Unitals without O'Nan configurations are classical if they admit all translations</title>
+    <updated>2024-10-11T08:01:13Z</updated>
+    <link href="https://arxiv.org/abs/2410.08605v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.08605v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove the statement in the title: if a (finite) unital admits all translations and contains no O'Nan configurations then the unital is classical, i.e., isomorphic to the Hermitian unital of the same order.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-11T08:01:13Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Markus Johannes Stroppel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.09081v3</id>
+    <title>A unital in the generalized hexagon of order two, and an exceptional isomorphism between finite groups of Lie type</title>
+    <updated>2025-09-28T17:05:23Z</updated>
+    <link href="https://arxiv.org/abs/2412.09081v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.09081v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct a model of the Hermitian unital of order 3 (obtained from the non-degenerate hermitian form in three variables over the field of order 9) inside the octonion algebra over the field of order 2. This construction is invariant under the automorphism group of that algebra, and explains the known isomorphism from the finite group of exceptional Lie type onto the group of semi-similitudes of the hermitian form.</summary>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-12T09:05:33Z</published>
+    <arxiv:comment>18 pages, 1 figure. Version 2 has updated references</arxiv:comment>
+    <arxiv:primary_category term="math.GR"/>
+    <author>
+      <name>Markus J. Stroppel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.1820v1</id>
+    <title>The sizes of the intersection of two unitals in PG$(2,q^2)$</title>
+    <updated>2011-07-09T21:48:40Z</updated>
+    <link href="https://arxiv.org/abs/1107.1820v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1107.1820v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the size of the intersection of a Hermitian variety in $\PG(n,q^2)$, and any set satisfying an $r$-dimensional-subspace intersection property, is congruent to 1 modulo a power of $p$. In particular, in the case where $n=2$, if the two sets are a Hermitian unital and any other unital, the size of the intersection is congruent to 1 modulo $\sqrt q$ or modulo $\sqrt{pq}$. If the second unital is a Buekenhout-Metz unital, we show that the size is congruent to 1 modulo $q$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-07-09T21:48:40Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>David B. Chandler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.09068v1</id>
+    <title>Improved bounds for the minimum degree of minimal multicolor Ramsey graphs</title>
+    <updated>2025-10-10T07:15:36Z</updated>
+    <link href="https://arxiv.org/abs/2510.09068v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.09068v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We provide two novel constructions of $r$ edge-disjoint $K_{k+1}$-free graphs on the same vertex set, each of which has the property that every small induced subgraph contains a complete graph on $k$ vertices. The main novelty of our argument is the combination of an algebraic and a probabilistic coloring scheme, which utilizes the beneficial algebraic and combinatorial properties of the Hermitian unital. These constructions improve on a number of upper bounds on the smallest possible minimum degree of minimal $r$-color Ramsey graphs for the clique $K_{k+1}$ when $r\geq c\frac{k}{\log^2 k}$ and $k$ is large enough.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-10T07:15:36Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Yamaan Attwa</name>
+    </author>
+    <author>
+      <name>Sam Mattheus</name>
+    </author>
+    <author>
+      <name>Tibor Szabó</name>
+    </author>
+    <author>
+      <name>Jacques Verstraete</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1503.06923v1</id>
+    <title>Unitary graphs and classification of a family of symmetric graphs with complete quotients</title>
+    <updated>2015-03-24T06:00:40Z</updated>
+    <link href="https://arxiv.org/abs/1503.06923v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1503.06923v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A finite graph $Γ$ is called $G$-symmetric if $G$ is a group of automorphisms of $Γ$ which is transitive on the set of ordered pairs of adjacent vertices of $Γ$. We study a family of symmetric graphs, called the unitary graphs, whose vertices are flags of the Hermitian unital and whose adjacency relations are determined by certain elements of the underlying finite fields. Such graphs admit the unitary groups as groups of automorphisms, and they play a significant role in the classification of a family of symmetric graphs with complete quotients such that an associated incidence structure is a doubly point-transitive linear space. We give this classification in the paper and also investigate combinatorial properties of the unitary graphs.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-03-24T06:00:40Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>J. Algebraic Combinatorics 38 (2013), 745-765</arxiv:journal_ref>
+    <author>
+      <name>Massimo Giulietti</name>
+    </author>
+    <author>
+      <name>Stefano Marcugini</name>
+    </author>
+    <author>
+      <name>Fernanda Pambianco</name>
+    </author>
+    <author>
+      <name>Sanming Zhou</name>
+    </author>
+    <arxiv:doi>10.1007/s10801-012-0422-9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10801-012-0422-9" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04412v1</id>
+    <title>Small Ramsey numbers in Lean</title>
+    <updated>2026-12-01T16:52:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.04412v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04412v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a Lean 4 development, built on Mathlib, that proves the small two-colour Ramsey numbers $R(3,3)=6$, $R(3,4)=9$, $R(3,5)=14$, $R(4,4)=18$ and $R(3,3,3)=17$ from the definition, together with $R(3,6)=18$, which to our knowledge had not been formalized before - its upper bound is proved without any computer search, by a variant of Cariolaro's argument. We formalize the Graver-Yackel edge-counting method, which yields 131 non-trivial minimum-edge bounds for triangle-free graphs automatically, show that counting alone cannot prove $R(3,7) \le 23$, and formalize Graver and Yackel's proof of $R(3,7)=23$ except for its two long parts, which enter as explicit hypotheses. For lower bounds, a clique search with a machine-checked soundness proof lets the Lean kernel, using only Lean's three standard axioms, check seven published witness graphs on up to 58 vertices; compiled evaluation checks eleven more, on up to 173 vertices, including recent graphs found by AlphaEvolve. Finally, we record a series of inexpensive experiments aimed at improving published lower bounds, from sweeps of Cayley graphs to random geometric and Hermitian unital graphs. Although none succeeded, we report their scale and limits so that they need not be repeated blindly. All code and data are public.</summary>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T16:52:51Z</published>
+    <arxiv:comment>18 pages, 3 tables. Lean code and data: https://github.com/mayankkejriwal/small-ramsey-lean</arxiv:comment>
+    <arxiv:primary_category term="cs.DM"/>
+    <author>
+      <name>Mayank Kejriwal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.19879v1</id>
+    <title>Large point-line matchings and small Nikodym sets</title>
+    <updated>2026-01-27T18:45:09Z</updated>
+    <link href="https://arxiv.org/abs/2601.19879v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.19879v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For any integer $d \geq 2$ and prime power $q$, we construct unexpectedly large induced matchings in the point-line incidence graph of $\mathbb{F}_{q}^{d}$ by leveraging a new connection with the Furstenberg-Sárközy problem from arithmetic combinatorics. In particular, we significantly improve the previously well-known baselines when $q$ is prime, showing that $\mathbb{F}_{q}^{2}$ contains matchings of size $q^{1.233}$ and $\mathbb{F}_{q}^{d}$ contains matchings of size $q^{d-o_{d}(1)}$.
+  These results and their proofs have several applications. First, we also obtain new constructions for finite field Nikodym sets in dimension $d \geq 2$, improving recent results of Tao by polynomial factors. For example, when $q$ is prime, we show the existence of Nikodym sets in $\mathbb{F}_q^d$ of size $q^d - q^{d - o_d(1)}$. Second, we construct a new minimal blocking set in $\mathrm{PG}(2,q)$, solving a longstanding problem in finite geometry. Third, we obtain new constructions for the minimal distance problem (in $\mathbb{R}^{2}$ and also in higher dimensions), improving a recent result of Logunov-Zakharov.
+  We also obtain analogous results for general finite fields with large characteristics. In particular, in one of our constructions we introduce a new special set of points inside the norm hypersurface in $\mathbb{F}_{q}^{d}$, which directly generalizes the classical Hermitian unital and which may be of independent interest for applications.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-27T18:45:09Z</published>
+    <arxiv:comment>45 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Zach Hunter</name>
+    </author>
+    <author>
+      <name>Cosmin Pohoata</name>
+    </author>
+    <author>
+      <name>Jacques Verstraete</name>
+    </author>
+    <author>
+      <name>Shengtong Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.08573v1</id>
+    <title>An isomorphism of unitals, and an isomorphism of classical groups</title>
+    <updated>2023-04-17T19:30:26Z</updated>
+    <link href="https://arxiv.org/abs/2304.08573v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.08573v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An isomorphism between two hermitian unitals is proved, and used to treat isomorphisms of classical groups that are related to the isomorphism between certain simple real Lie algebras of types A and D (and rank 3).</summary>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-17T19:30:26Z</published>
+    <arxiv:primary_category term="math.GR"/>
+    <author>
+      <name>Markus Johannes Stroppel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1503.06920v1</id>
+    <title>Unitary graphs</title>
+    <updated>2015-03-24T05:52:41Z</updated>
+    <link href="https://arxiv.org/abs/1503.06920v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1503.06920v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Unitary graphs are arc-transitive graphs with vertices the flags of Hermitian unitals and edges defined by certain elements of the underlying finite fields. They played a significant role in a recent classification of a class of arc-transitive graphs that admit an automorphism group acting imprimitively on the vertices. In this paper we prove that all unitary graphs are connected of diameter two and girth three. Based on this we obtain, for any prime power $q &gt; 2$, a lower bound of order $O(Δ^{5/3})$ on the maximum number of vertices in an arc-transitive graph of degree $Δ= q(q^2-1)$ and diameter two.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-03-24T05:52:41Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>J. Graph Theory 75 (2014), 37-47</arxiv:journal_ref>
+    <author>
+      <name>Sanming Zhou</name>
+    </author>
+    <arxiv:doi>10.1002/jgt.21721</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1002/jgt.21721" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.11693v2</id>
+    <title>Confluence Graphs of Unitals</title>
+    <updated>2025-08-28T15:45:12Z</updated>
+    <link href="https://arxiv.org/abs/2311.11693v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.11693v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the cliques of maximal size in the confluence graph of an arbitrary unital of order $q&gt;2$ have size $q^2$, and that these cliques are the pencils of all blocks through a given point. This solves the Erdős-Ko-Rado problem for all unitals. We also determine all maximal cliques of the confluence graph of the Hermitian unitals. As an application, we show that the confluence graph of an arbitrary unital unambiguously determines the unital. Along the way, we show that each linear space with $q^2$ points such that the sizes of both point rows and line pencils are bounded above by $q+1$ embeds in a projective plane of order $q$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-20T11:45:08Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Theo Grundhöfer</name>
+    </author>
+    <author>
+      <name>Markus J. Stroppel</name>
+    </author>
+    <author>
+      <name>Hendrik Van Maldeghem</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.09049v3</id>
+    <title>Generalized Lindblad Master Equation for Measurement-Induced Phase Transition</title>
+    <updated>2023-01-01T03:42:12Z</updated>
+    <link href="https://arxiv.org/abs/2204.09049v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.09049v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The measurement-induced phase transition (MIPT) occurs when the system is evolving under unitary evolution together with local measurements followed by post-selection. We propose a generalized version of the Lindblad master equation as a continuous equation, to describe the dynamics of second Rényi entropy in the MIPT. This generalized Lindblad equation explicitly takes into account the post-selection in the MIPT, which is realized as the Einstein-Podolsky-Rosen (EPR) state projection in the equation. Also, this generalized Lindblad equation preserves the Hermitian, unit trace, and positive definiteness of the density matrix. We further use the hard-core Bose-Hubbard model as a concrete example to numerically confirm that our generalized Lindblad equation is applicable to describing the MIPT.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-17T13:41:13Z</published>
+    <arxiv:comment>11 pages, 3 figures, and appendix 8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Yi-Neng Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.08546v1</id>
+    <title>Flag-transitive block designs and unitary groups</title>
+    <updated>2019-09-17T14:56:15Z</updated>
+    <link href="https://arxiv.org/abs/1909.08546v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.08546v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this article, we study $2$-designs with $\gcd(r, λ)=1$ admitting a flag-transitive automorphism group. The automorphism groups of these designs are point-primitive of almost simple or affine type. We determine all pairs $(\mathcal{D}, G)$, where $\mathcal{D}$ is a $2$-design with $\gcd(r, λ)=1$ and $G$ is a flag-transitive almost simple automorphism group of $\mathcal{D}$ whose socle is $X=\mathrm{PSU}(n, q)$ with $(n, q)\neq (3, 2)$ and prove that such a design belongs to one of the two infinite families of Hermitian unitals and Witt-Bose-Shrikhande spaces, or it is isomorphic to a design with parameters $(6, 3, 2)$, $(7, 3, 1)$, $(8, 4, 3)$, $(10, 6, 5)$, $(11, 5, 2)$ or $(28, 7, 2)$.</summary>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-17T14:56:15Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:1904.10518</arxiv:comment>
+    <arxiv:primary_category term="math.GR"/>
+    <author>
+      <name>Seyed Hassan Alavi</name>
+    </author>
+    <author>
+      <name>Mohsen Bayat</name>
+    </author>
+    <author>
+      <name>Ashraf Daneshkhah</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.14942v4</id>
+    <title>Some remarks on Folkman graphs for triangles</title>
+    <updated>2026-06-18T16:43:33Z</updated>
+    <link href="https://arxiv.org/abs/2506.14942v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.14942v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Folkman's theorem asserts the existence of graphs $G$ which are $K_4$-free, but which have the property that every two-coloring of $E(G)$ contains a monochromatic triangle. The quantitative aspects of $f(2,3,4)$, the least $n$ such that there exists an $n$-vertex graph with both properties above, are notoriously difficult; a series of improvements over the span of two decades witnessed the solution to two \$100 Erdős problems, and the current record due to Lange, Radziszowski, and Xu now stands at $f(2,3,4) \leq 786$,with another \$100 problem of Graham asking for a proof that $f(2,3,4) &lt; 100$.
+  In this paper, we study Folkman-like properties of a sequence $H_q$ of finite geometric graphs constructed using Hermitian unitals in projective planes and present some evidence that the graph $H_3$, which has 63 vertices, might contain a Folkman graph as a proper subgraph. More precisely, we first prove that for all prime powers $q \geq 3$, there exists a system $\mathscr{T}_q$ of triangles in $H_q$ such that no four span a $K_4$ in $H_q$, but every two-coloring of $E(H_q)$ induces a monochromatic triangle in $\mathscr{T}_q$. We then show that a certain random alteration of $H_q$ which destroys all of its $K_4$'s will, for large $q$, maintain the Ramsey property with high probability.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-17T19:47:32Z</published>
+    <arxiv:comment>17 pages, two figures; v4 includes a new author and a discussion of a number of computational experiments performed on the graph $H_3$</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Eion Mulrenin</name>
+    </author>
+    <author>
+      <name>Steven Van Overberghe</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39119v2</id>
+    <title>Complete parameterization and parameter-space topology of discrete Wigner representations on $d \times d$ phase space</title>
+    <updated>2026-10-03T10:43:32Z</updated>
+    <link href="https://arxiv.org/abs/2609.39119v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39119v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Toroidal discrete Wigner functions (DWFs) for finite-dimensional systems are non-unique. We completely parameterize and topologically classify the labeled single-qudit ${d\times d}$ representations whose phase-point operators are Hermitian, unit-trace, Hilbert--Schmidt orthogonal, and Weyl--Heisenberg covariant, determining the independent parameter freedom in every dimension. Our previously established stencil theorem expresses this family as descents of a doubled ${2d\times2d}$ parent Wigner representation. Here, we solve its projected-stencil admissibility conditions explicitly to obtain the full parameter space of this family. In the symplectic-Fourier representation, admissibility fixes the modulus, leaving phase data on a ${d\times d}$ base cell satisfying a parity-dependent twisted-oddness relation. This gives the parameter space ${(S^1)^{(d^2-1)/2}}$ for odd ${d}$ and ${(S^1)^{(d^2-4)/2}\times\mathbb{Z}_{2}^{3}}$ for even ${d}$. Canonical horizontal and vertical marginals reduce these spaces to ${(S^1)^{(d-1)^2/2}}$ and ${(S^1)^{d\,(d-2)/2}\times\mathbb{Z}_{2}}$, respectively. The same phase data parameterize validity-preserving rephasings of the doubled Weyl--Heisenberg displacement operators. Requiring these operators to have order dividing the Hilbert-space dimension ${d}$ replaces each ${S^1}$ factor by a discrete ${\mathbb{Z}_{d}}$ factor. The associated symplectic-Fourier characteristic functions encode the same operator information, with pointwise magnitudes independent of the valid stencil convention and hence providing convention-independent information about the represented operator within this family. This classification separates the freedom intrinsic to DWF validity from that selected by marginal and displacement-algebra requirements and makes explicit the structural distinction between odd and even dimensions.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T06:55:43Z</published>
+    <arxiv:comment>(v2) Revised abstract, introduction and discussion for clearer scope, literature context and statement of contributions; clarified author contributions. 21 pages, 6 figures. (v1) 21 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Lucky K. Antonopoulos</name>
+    </author>
+    <author>
+      <name>Nicolas C. Menicucci</name>
+    </author>
+  </entry>
+</feed>

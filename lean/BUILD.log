@@ -1,0 +1,123 @@
+⚠ [3016/3021] Built SingerNorm.Basic (4.4s)
+warning: SingerNorm/Basic.lean:305:0: automatically included section variable(s) unused in theorem `SingerNorm.card_H_mul`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3017/3021] Built SingerNorm.Singer (5.1s)
+warning: SingerNorm/Singer.lean:45:0: automatically included section variable(s) unused in theorem `SingerNorm.mem_Kset`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:54:0: automatically included section variable(s) unused in theorem `SingerNorm.add_pow_q`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:59:0: automatically included section variable(s) unused in theorem `SingerNorm.add_pow_q2`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:64:29: This simp argument is unused:
+  add_pow_q2
+
+Hint: Omit it from the simp argument list.
+  simp only [tr3, add_pow_q,̵ ̵a̵d̵d̵_̵p̵o̵w̵_̵q̵2̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SingerNorm/Singer.lean:67:0: automatically included section variable(s) unused in theorem `SingerNorm.tr3_zero`:
+  [Fintype E]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:73:0: automatically included section variable(s) unused in theorem `SingerNorm.zero_mem_Kset`:
+  [Fintype E]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:78:0: automatically included section variable(s) unused in theorem `SingerNorm.one_mem_Kset`:
+  [Fact (Nat.Prime p)]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:86:0: automatically included section variable(s) unused in theorem `SingerNorm.mul_mem_Kset`:
+  [Fact (Nat.Prime p)]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:91:0: automatically included section variable(s) unused in theorem `SingerNorm.inv_mem_Kset`:
+  [Fact (Nat.Prime p)]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Singer.lean:138:0: automatically included section variable(s) unused in theorem `SingerNorm.tr3_mul`:
+  [Fintype E]
+  [Fact (Nat.Prime p)]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fact (Nat.Prime p)] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3018/3021] Built SingerNorm.HasseDavenport (6.8s)
+warning: SingerNorm/HasseDavenport.lean:76:0: automatically included section variable(s) unused in theorem `SingerNorm.mem_Ksub`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/HasseDavenport.lean:79:0: automatically included section variable(s) unused in theorem `SingerNorm.pow_q_sq`:
+  [Fact (Nat.Prime p)]
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/HasseDavenport.lean:90:0: automatically included section variable(s) unused in theorem `SingerNorm.tr2_add`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/HasseDavenport.lean:118:0: automatically included section variable(s) unused in theorem `SingerNorm.two_ne_zero_of_odd`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3019/3021] Built SingerNorm.Trace (5.6s)
+warning: SingerNorm/Trace.lean:60:0: automatically included section variable(s) unused in theorem `SingerNorm.two_le_pow`:
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Trace.lean:266:0: automatically included section variable(s) unused in theorem `SingerNorm.card_unitsPow_cube`:
+  [CharP E p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharP E p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SingerNorm/Trace.lean:396:0: automatically included section variable(s) unused in theorem `SingerNorm.card_line_E`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3020/3021] Built SingerNorm (2.0s)
+Build completed successfully (3021 jobs).

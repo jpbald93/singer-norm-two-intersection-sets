@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fBs3F39fFW+yhhlH05o8KDkweqg</id>
+  <title>arXiv Query: search_query=all:"three-valued Gauss periods"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-06T03:33:05Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22three-valued+Gauss+periods%22&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1705.07623v1</id>
+    <title>Construction of strongly regular Cayley graphs based on three-valued Gauss periods</title>
+    <updated>2017-05-22T09:18:03Z</updated>
+    <link href="https://arxiv.org/abs/1705.07623v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.07623v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we give a construction of strongly regular Cayley graphs on the additive groups of finite fields based on three-valued Gauss periods. As consequences, we obtain two infinite families and one sporadic example of new strongly regular Cayley graphs. This construction can be viewed as a generalization of that of strongly regular Cayley graphs obtained in \cite{BLMX}.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-22T09:18:03Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Koji Momihara</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1409.8350v2</id>
+    <title>Three-valued Gauss periods, circulant weighing matrices and association schemes</title>
+    <updated>2015-12-11T04:26:13Z</updated>
+    <link href="https://arxiv.org/abs/1409.8350v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1409.8350v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Gauss periods taking exactly two values are closely related to two-weight irreducible cyclic codes and strongly regular Cayley graphs. They have been extensively studied in the work of Schmidt and White and others. In this paper, we consider the question of when Gauss periods take exactly three rational values. We obtain numerical necessary conditions for Gauss periods to take exactly three rational values. We show that in certain cases, the necessary conditions obtained are also sufficient. We give numerous examples where the Gauss periods take exactly three vlaues. Furthermore, we discuss connections between three-valued Gauss periods and combinatorial structures such as circulant weighing matrices and 3-class association schemes.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-09-29T23:31:50Z</published>
+    <arxiv:comment>18 pages; the revised version</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Tao Feng</name>
+    </author>
+    <author>
+      <name>Koji Momihara</name>
+    </author>
+    <author>
+      <name>Qing Xiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.10959v2</id>
+    <title>Cyclic arcs of Singer type and strongly regular Cayley graphs over finite fields</title>
+    <updated>2021-12-19T09:34:16Z</updated>
+    <link href="https://arxiv.org/abs/2110.10959v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.10959v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In \cite{M18}, the first author gave a construction of strongly regular Cayley graphs on the additive group of finite fields by using three-valued Gauss periods. In particular, together with the result in \cite{BLMX}, it was shown that there exists a strongly regular Cayley graph with negative Latin square type parameters $(q^6,r(q^3+1),-q^3+r^2+3r,r^2+r)$, where $r=M(q^2-1)/2$, in the following cases: (i) $M=1$ and $q\equiv 3\,(\mod{4})$; (ii) $M=3$ and $q\equiv 7\,(\mod{24})$; and (iii) $M=7$ and $q\equiv 11,51\,(\mod{56})$. The existence of strongly regular Cayley graphs with the above parameters for odd $M&gt;7$ was left open. In this paper, we prove that if there is an $h$, $1\le h\le M-1$, such that $M\,|\,(h^2+h+1)$ and the order of $2$ in $({\bf Z}/M{\bf Z})^\times$ is odd,then there exist infinitely many primes $q$ such that strongly regular Cayley graphs with the aforementioned parameters exist.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-21T08:11:38Z</published>
+    <arxiv:comment>Published in Finite Fields and Their Applications</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Koji Momihara</name>
+    </author>
+    <author>
+      <name>Qing Xiang</name>
+    </author>
+  </entry>
+</feed>

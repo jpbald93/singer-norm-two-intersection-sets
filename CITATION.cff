@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Norms of lines and two-intersection sets invariant under the Singer subgroup of order q - sqrt(q) + 1"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-06
+license: CC-BY-4.0
+type: software
+abstract: >-
+  The deposit of a paper on the norm image of a line of PG(2,s^2), the H-invariant two-intersection
+  sets, and the exclusion of collineations of order s^2-s+1 for sets of type (m,m+s) in PG(3,s^2),
+  with the records of its novelty gate, its three-model pre-review and its computations.

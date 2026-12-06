@@ -1,0 +1,6 @@
+p=2: 14 two-intersection unions of H-orbits; classification: {'line': 7, 'co-line': 7}
+   sizes/types: [(3, (1, 3)), (4, (2, 4))]
+p=3: 26 two-intersection unions of H-orbits; classification: {"line'": 13, "co-line'": 13}
+   sizes/types: [(4, (1, 4)), (9, (6, 9))]
+p=5: 62 two-intersection unions of H-orbits; classification: {"co-line'": 31, "line'": 31}
+   sizes/types: [(6, (1, 6)), (25, (20, 25))]

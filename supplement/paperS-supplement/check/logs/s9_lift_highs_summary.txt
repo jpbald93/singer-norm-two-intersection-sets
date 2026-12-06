@@ -1,0 +1,5 @@
+HiGHS lifts, first model, 600 s limit, one thread per class
+classes: 314 (all indices 0..313 present: True)
+status: {'Infeasible': 314}
+median 2.62 s, maximum 379.87 s, under 10 s: 282, total 1.11 CPU hours
+slowest: [{'idx': 274, 'status': 'Infeasible', 't': 379.87}, {'idx': 235, 'status': 'Infeasible', 't': 199.5}, {'idx': 307, 'status': 'Infeasible', 't': 186.26}, {'idx': 303, 'status': 'Infeasible', 't': 181.31}, {'idx': 286, 'status': 'Infeasible', 't': 178.18}]
