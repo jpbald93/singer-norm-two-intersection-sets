@@ -5,3 +5,4 @@ import SingerNorm.Trace
 import SingerNorm.Fourier
 import SingerNorm.Instantiation
 import SingerNorm.Coefficients
+import SingerNorm.GaussIdentity

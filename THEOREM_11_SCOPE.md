@@ -89,18 +89,38 @@ name the character.
    class lie in the same `F_s^*`-orbit), computes `|K^*/F_s^*| = (s³−1)/(s−1) = s²+s+1` (`card_quotient`), and
    reads off the augmentation `2(s²+s+1) − (s+1)² = s²+1` (`sum_twoAminusBB_lineB`). `sum_normImage` gives the
    left-hand side the same augmentation — the coefficients of `ν(S)` sum to `|S|`, at `S = ℓ₁` to `s²+1`. What is
-   not group-ring bookkeeping is left: the analytic identity `ψ(ν(ℓ₁)) = −ψ(B)²`, that is the division by
-   `|K^*| = q−1` in the two applications of Lemma 1.6, and the transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to
-   `Z[K^*/F_s^*]`.
+   not group-ring bookkeeping: what is left of the analytic identity is the identification of the two
+   characters, see item (5).
 
 ## Verdict
 
-Theorem 1.1 is **not** formalised, and cannot be in one step. All four pieces are now in the tree: (1), (2),
-the inversion and its instantiation in (3), and the coefficient side in (4). What remains is the single step that
-joins them, the analytic identity $\psi(\nu(\ell_1))=-\psi(B)^2$ — the division by $|K^*|=q-1$ in the two
-applications of Lemma 1.6 — together with the transport of $\nu(\ell_1)$ from $\Z[E^*/F_s^*]$, where the tree
-computes it, to $\Z[K^*/F_s^*]$, where the identity lives. The paper's §10 claim is unaffected and stays exact:
-Theorem 1.1 is not machine-checked. What is now known, and was not before, is exactly where the difficulty sits,
-that the chain's arithmetic is correct, that every counting statement the chain needs is proved, that the Fourier
-inversion is a theorem, and that $2A-B\cdot B$ is a theorem with the augmentation and the character values the
-proof requires.
+5. ~~**The Gauss sums of the chain.**~~ **DONE, 6 December, in `GaussIdentity.lean`.** Three pieces. The
+   division by `q − 1`: `sum_traceZero_eq_card_mul` shows that a function on the trace-zero units that is
+   constant on the orbits of `F_q^*` sums to `q − 1` times its sum over the `q + 1` classes (`card_orbit`,
+   `smul_eq_self_imp_one`: the action is free, so every orbit has `q − 1` elements), and
+   `sum_traceZero_indicator` identifies the sum over the trace-zero elements with the sum over the units.
+   With those, `sum_orbits_eq_gauss_div` is Lemma 1.6 with the division: the sum over the line of a
+   nontrivial character trivial on `F_q^*` is `g/q`. Second, the field the second application needs:
+   `card_Ksub_cubic` proves that `K = F_{s^3}` inside `E = F_{s^6}` has exactly `s^3` elements (its units are
+   the `F_s`-fixed units of `E`, counted by `card_unitsPow`). Third, the two instantiations and the
+   assembly: `sum_line_E` reads the sum over `ℓ₁` as `g_E/s²`, `sum_line_K` the sum over `B` as `g_K/s`, and
+   `line_sum_identity` puts them together with Lemma 1.7's `g_E = −g_K²`: once the character of `E^*` is the
+   character of `K^*` composed with the norm, the additive characters are matched through the trace, and the
+   triviality hypotheses hold, the two line sums satisfy `∑_{ℓ₁} χ = −(∑_B ψ)²`.
+
+   What is *not* done is exactly that identification of the characters — the transport `χ_E = χ_K ∘ N` with
+   its triviality on `F_{s²}^*`, and the choice of additive character indexed in `F_s` that the three Gauss
+   sums of the chain need — and the transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`. Those are
+   hypotheses of `line_sum_identity`, and they are character-theoretic bookkeeping, not Gauss sums.
+
+   **Verdict (rewritten).** Theorem 1.1 is **not** formalised. All five pieces are now in the tree: the
+   Singer and Hasse--Davenport lemmas, the counting step, the inversion and its instantiation, the
+   character of the norm image, the coefficient side, and the Gauss sums of the chain with the assembled
+   identity. What remains is the identification of the two characters — `χ_E = χ_K ∘ N`, trivial on
+   `F_{s²}^*`, with additive characters indexed in `F_s` — and the transport of `ν(ℓ₁)` from
+   `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not
+   machine-checked. What is now known, and was not before, is exactly where the difficulty sits, that the
+   chain's arithmetic is correct, that every counting statement and every Gauss sum the chain needs is proved,
+   that the Fourier inversion is a theorem, that `2A − B·B` is a theorem with the augmentation and the
+   character values the proof requires, and that the identity of the two line sums follows from the
+   character transport alone.

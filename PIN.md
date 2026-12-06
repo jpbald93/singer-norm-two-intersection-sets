@@ -41,9 +41,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `1983d7a46aaf2a3cdcf8ed94bf1906d18cd6bf502b76ecd0dbfc3cc5c7a46df9` |
-| typeset source | `paper/paper.tex`, sha256 `0d16ed9a8e1a3aba8a74f67dd1c1cc04c2315fd21c1afcab36bfb72506b41905` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 189889 bytes, sha256 `45f3b8d19d42d65df2793970cf12c66dc097ec1bb920830824cae6dc60c98726` |
+| source | `paper/PAPER.md`, sha256 `092867d837a0a744465c810d3405551cdccd6d2cc03597497d9589a9b74d1438` |
+| typeset source | `paper/paper.tex`, sha256 `0a58f6321309b0d32d0b1888d31ef939c9e338655542615bdddcc1898c5a715e` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 191460 bytes, sha256 `a7c09cbb5b32c549003cfcd4e1e706de87b27a103f884662266b21e8069ceb1e` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

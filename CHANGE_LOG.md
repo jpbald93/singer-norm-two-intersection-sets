@@ -500,3 +500,30 @@ wrong count for the line). `THEOREM_11_SCOPE.md` item (4) is closed and its verd
 gains two rows and a new "Named gap" paragraph; the paper's §10 says the coefficient side is in the tree and
 names what is left — the analytic identity `ψ(ν(ℓ₁)) = −ψ(B)²`, i.e. the division by `|K^*| = q − 1`, and the
 transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`.
+
+## 22. Lean: the Gauss sums of the chain (6 December 2026)
+
+The user's pick on the task's hand-back: *Build the Gauss-sum identity*.
+
+New file `GaussIdentity.lean`:
+
+- `smul_eq_self_imp_one`, `card_orbit`: the action of `F_q^*` on the trace-zero units is free, so every orbit
+  has `q − 1` elements;
+- `sum_traceZero_eq_card_mul`: **the division by `q − 1`** — a function on the trace-zero units that is
+  constant on the orbits sums to `q − 1` times its sum over the `q + 1` classes of the line;
+- `sum_traceZero_indicator`: the sum over the trace-zero elements is the sum over the trace-zero units;
+- `sum_orbits_eq_gauss_div`: **Lemma 1.6 with the division** — for a field with `q³` elements, a nontrivial
+  character trivial on `F_q^*` sums over the line to `g/q`;
+- `pow_three`, `ksubUnitsEquiv`, `card_Ksub_cubic`: **`K = F_{s^3}` inside `E = F_{s^6}` has exactly `s³`
+  elements** — its units are the `F_s`-fixed units of `E`, counted by `card_unitsPow`, and the field is that
+  plus zero;
+- `sum_line_E`, `sum_line_K`: the two line sums, `g_E/s²` and `g_K/s`, at the paper's parameters;
+- `line_sum_identity`: **the assembled identity** — given a character of `E^*` that is a character of `K^*`
+  composed with the norm, additive characters matched through the trace, and Hasse–Davenport's `g_E = −g_K²`,
+  the two line sums satisfy `∑_{ℓ₁} χ = −(∑_B ψ)²`.
+
+Declaration count 111 → 122; build 3234 jobs; gate PASS (all 122 on the three standard axioms); tamper
+27/27 → 28/28 with one new defect (`wrong fixed-field size`). `COVERAGE.md` gains two rows and a rewritten
+"Named gap"; `THEOREM_11_SCOPE.md` closes item (5) and rewrites the verdict — what remains is the character
+transport (`χ_E = χ_K ∘ N`, trivial on `F_{s²}^*`, additive characters indexed in `F_s`) and the transport of
+`ν(ℓ₁)` into `Z[K^*/F_s^*]`, not any Gauss sum. The paper's §10 says the same in its own words.
