@@ -74,8 +74,11 @@ name the character.
    proves, for a finite abelian group $A$, that two integer-valued functions with the same character sums at
    every nontrivial character and the same augmentation are equal (`eq_of_fourier_eq_int`), through
    `sum_char_eq_zero` (the $\psi\ne1$ trick), `sum_char_one`, and a double sum that collapses the kernel.
-   What is *not* done is the instantiation at $A=K^*/\F_s^*$: the identification of $\psi(\nu(\ell_1))$ with
-   the character sum over the trace-zero set, and the division by $|K^*|=q-1$.
+   **The instantiation is done too** (`Instantiation.lean`): `fourier_at_A` is the inversion at
+   $A=E^*/\F_s^*$; `char_sum_fibre` says that for any homomorphism $\varphi:G\to A$ the weighted sum of the
+   fibre-count function is the sum of $\psi\circ\varphi$ over the set; and `char_sum_normImage` reads that at
+   $\varphi=\bar\nu$, i.e. $\psi(\nu(\ell_1))=\sum_{x\in\ell_1}\chi(x)$ with $\chi=\psi\circ N$. What is *not*
+   done is the coefficient side — $2A-B\cdot B$ as a function on $A$ — and the division by $|K^*|=q-1$.
 4. **The group-ring bookkeeping.** $\nu(c\ell_1)=\nu(c)\nu(\ell_1)$, the augmentation identity
    $2|A|-(s+1)^2=s^2+1$, and the convolution $B\cdot B$ as a function on $A$. Cheap once the instantiation
    above and (1)–(3) exist, and it needs a group-ring type for $A$ (Mathlib's `MonoidAlgebra` suffices).
@@ -83,9 +86,8 @@ name the character.
 ## Verdict
 
 Theorem 1.1 is **not** formalised, and cannot be in one step. Three of the four pieces are now in the tree:
-(1), (2), and the inversion lemma of (3). What remains is (3)'s instantiation at $A=K^*/\F_s^*$ — the
-character-sum identification and the division by $q-1$ — and (4), the group-ring bookkeeping, cheap once
-that is done. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked.
+(1), (2), and the inversion lemma of (3). What remains is the coefficient side of (4) — $2A-B\cdot B$ as a function on $A$ — and the division by
+$q-1$. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked.
 What is now known, and was not before, is exactly where the difficulty sits, that the chain's arithmetic
 is correct, that every counting statement the chain needs is proved, and that the Fourier inversion is a
 theorem too.

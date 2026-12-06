@@ -19,7 +19,7 @@ unmodified.
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
 | `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
 | `REVIEW_TRIAGE.md` | the reviewers' findings over three rounds, one row each, every row dispositioned |
-| `lean/` | the Lean 4 tree: the setup of §2, Lemma 1.5, Lemma 1.6, Lemma 1.7 for `m = 2` over odd `q` (model, both counts, the relation), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), and the Fourier inversion for a finite abelian group (`Fourier.lean`); Theorems 1.1 and 1.3 are not proved; `lean/COVERAGE.md` is the statement sheet |
+| `lean/` | the Lean 4 tree: the setup of §2, Lemma 1.5, Lemma 1.6, Lemma 1.7 for `m = 2` over odd `q` (model, both counts, the relation), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion for a finite abelian group (`Fourier.lean`), and its instantiation at `A` with the character of the norm image (`Instantiation.lean`); Theorems 1.1 and 1.3 are not proved; `lean/COVERAGE.md` is the statement sheet |
 | `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
 | `reviews/raw_*.md` | the reviewers' reports, verbatim |
 | `scout/raw/` | the raw API responses, one file per query |
@@ -57,7 +57,7 @@ The theorems are proved by hand; the computer is used for enumeration and infeas
 partial Lean tree (under `lean/`) checks part of the arithmetic. Section 10 of the paper states exactly
 what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form, Lemma 1.7 for `m = 2`
 over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
-points of the line, and the Fourier inversion — and that Theorem 1.1 and Theorem 1.3 are not formalised. The paper claims no formal
+points of the line, the Fourier inversion and its instantiation at `A` — and that Theorem 1.1 and Theorem 1.3 are not formalised. The paper claims no formal
 verification and no peer review; the three-model reading it reports is an automated pre-review.
 Publishing (Zenodo, a DOI, a journal) is the author's step.
 

@@ -439,3 +439,28 @@ defects (`wrong total (Fourier)`, `wrong orthogonality point`). The paper's §10
 inversion is a theorem of the tree, while the identification of `ψ(ν(ℓ₁))` with the trace-zero character
 sum and the division by `|K^*| = q − 1` are not formalised. `THEOREM_11_SCOPE.md` marks the lemma done and
 leaves the instantiation open; `COVERAGE.md` carries the new row.
+
+## 20. Lean: the inversion instantiated at `A` (6 December 2026)
+
+Josh picked "Instantiate the inversion at A" on the hand-back of task #19.
+
+New file `Instantiation.lean`:
+
+- `char_sum_fibre`: for any homomorphism `φ : G →* A`, any finite set `S ⊂ G` and any weight `ψ : A → ℂ`
+  (in particular any character), the weighted sum of the fibre-count function of `S` is `∑_{g ∈ S} ψ (φ g)`
+  — the character of a multiset image is the sum over the set;
+- `normImage`: the coefficient function of `ν(ℓ)` in `ℤ[A]` (the multiplicity of each class);
+- `char_sum_normImage`: `∑_a (normImage (νℓ) a) ψ a = ∑_{g ∈ ℓ} ψ (ν̄ g)`, the step
+  `ψ(ν(ℓ₁)) = ∑_{x∈ℓ₁} χ(x)` with `χ = ψ ∘ N`;
+- `fourier_at_A`: `eq_of_fourier_eq_int` at `A = E^*/F_s^*`.
+
+Two implementation notes for whoever continues. The concrete quotient types make the *application* of the
+abstract `char_sum_fibre` at `ν̄` overflow Lean's default heartbeat budget (it did not close at 4M either), so
+`char_sum_normImage` is proved directly at the concrete types; the generic statement is still there and is
+what future work should use. And `set_option maxHeartbeats` is a forbidden token in this tree's gate, so the
+proof had to be reorganised rather than budgeted.
+
+Declaration count 94 → 98; build 3232 jobs; gate PASS; tamper 24/24 with two new defects (`wrong fibre set`,
+`wrong augmentation`). The paper's §10 now says the inversion, its instantiation at `A` and the
+character-of-the-image identity are in the tree, and names what is left: the coefficient side `2A − B·B` and
+the division by `|K^*| = q − 1`.
