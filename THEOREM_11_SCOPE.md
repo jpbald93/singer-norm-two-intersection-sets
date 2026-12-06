@@ -113,12 +113,16 @@ name the character.
    sums of the chain need — and the transport of `ν(ℓ₁)` from `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`. Those are
    hypotheses of `line_sum_identity`, and they are character-theoretic bookkeeping, not Gauss sums.
 
-   **Verdict (rewritten).** Theorem 1.1 is **not** formalised. All five pieces are now in the tree: the
-   Singer and Hasse--Davenport lemmas, the counting step, the inversion and its instantiation, the
-   character of the norm image, the coefficient side, and the Gauss sums of the chain with the assembled
-   identity. What remains is the identification of the two characters — `χ_E = χ_K ∘ N`, trivial on
-   `F_{s²}^*`, with additive characters indexed in `F_s` — and the transport of `ν(ℓ₁)` from
-   `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not
+   **Verdict (rewritten again, 6 December, after the character transport).** The character transport is
+   now in the tree, in `Transport.lean`, and it was not bookkeeping: writing Singer's lemma with the
+   additive character only "factoring through the trace" left a hypothesis — `ψ (tr3 x) = ψ x` — that is
+   unsatisfiable in odd characteristic, so the lemma was vacuous there. It is now stated with the
+   character of the subfield composed with the trace (`FactorsThroughTrace`), which is what the proof
+   uses and what the paper's sentence says, and the transport builds `χ_E = χ_K ∘ N` (nontrivial by the
+   surjectivity of the norm, trivial on `F_{s²}^*`), `ψ_E = ψ ∘ Tr_{E/K}` with its matching through the
+   trace chain, and `g_E = −g_K²` by Lemma 1.7 at `E/K`; `line_sum_identity_transport` then gives
+   `∑_{ℓ₁}χ = −(∑_Bψ)²` with no character hypotheses. What remains is the transport of `ν(ℓ₁)` from
+   `Z[E^*/F_s^*]`, where the tree computes it, to `Z[K^*/F_s^*]`, where the identity lives. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not
    machine-checked. What is now known, and was not before, is exactly where the difficulty sits, that the
    chain's arithmetic is correct, that every counting statement and every Gauss sum the chain needs is proved,
    that the Fourier inversion is a theorem, that `2A − B·B` is a theorem with the augmentation and the

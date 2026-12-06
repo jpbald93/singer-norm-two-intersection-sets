@@ -1,7 +1,7 @@
 # PIN
 
 **Paper.** "Norms of lines and two-intersection sets invariant under the Singer subgroup of order
-q − √q + 1", Josh Bald, 6 December 2026, house format, 15 pages.
+q − √q + 1", Josh Bald, 6 December 2026, house format, 16 pages.
 
 **A Lean tree, partial.** `lean/` is a Lean 4 + Mathlib tree pinned at toolchain `v4.25.0` and Mathlib
 `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33`; it formalises the setup of §2, proves Lemma 1.5 in full,
@@ -16,8 +16,15 @@ of the norm image of a set is the character sum over the set — the step psi(nu
 and, since 6 December, the coefficient side of the identity: B.B and 2A - B.B as coefficient functions on a
 finite abelian group, their augmentations |B|^2 and 2|A| - |B|^2, their character sums psi(B)^2 and
 -psi(B)^2, the statement that those two invariants determine 2A - B.B, the line B of PG(2,s) at K = F_{s^3}
-with its s+1 points, and the augmentation 2(s^2+s+1) - (s+1)^2 = s^2+1 of the paper's element. What is left
-is the analytic identity psi(nu(l_1)) = -psi(B)^2 and the transport of nu(l_1) into Z[K*/F_s*]. It proves
+with its s+1 points, and the augmentation 2(s^2+s+1) - (s+1)^2 = s^2+1 of the paper's element. Since the
+same day it also proves the character transport (Transport.lean): chi_E = chi_K o N as a multiplicative
+character of E, nontrivial because the norm is onto K and trivial on F_{s^2}^*, psi_E = psi o Tr_{E/K}, the
+matching of the additive characters through the trace chain Tr_{K/F}(Tr_{E/K} x) = Tr_{B/F}(Tr_{E/B} x), and
+g_E = -g_K^2 at the quadratic extension E/K, so that line_sum_identity_transport gives the line-sum identity
+with no character hypotheses left. (In the course of that, the hypothesis of Singer's lemma was corrected:
+the equation psi (tr3 x) = psi x is not "psi factors through the trace" and made the lemma vacuous in odd
+characteristic; it is now the character of the subfield composed with the trace, which is what the proof
+uses and what the paper's sentence says.) What is left is the transport of nu(l_1) into Z[K*/F_s*]. It proves
 nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
@@ -41,9 +48,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `092867d837a0a744465c810d3405551cdccd6d2cc03597497d9589a9b74d1438` |
-| typeset source | `paper/paper.tex`, sha256 `0a58f6321309b0d32d0b1888d31ef939c9e338655542615bdddcc1898c5a715e` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 191460 bytes, sha256 `a7c09cbb5b32c549003cfcd4e1e706de87b27a103f884662266b21e8069ceb1e` |
+| source | `paper/PAPER.md`, sha256 `0f91a9dca638308052498cae4b96455fcc2bce38e860dab99e4fe9506905263a` |
+| typeset source | `paper/paper.tex`, sha256 `b5c1ff6dfebe26cd029b3f55bb82c78282bfeb9487be3447b52e27223ca761e6` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 192679 bytes, sha256 `c5704f0ab16eeeab41401996bee33ddae16c1b9b8a5f7744e03f72cfd7a27177` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

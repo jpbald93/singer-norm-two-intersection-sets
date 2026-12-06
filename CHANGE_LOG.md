@@ -527,3 +527,43 @@ Declaration count 111 → 122; build 3234 jobs; gate PASS (all 122 on the three 
 "Named gap"; `THEOREM_11_SCOPE.md` closes item (5) and rewrites the verdict — what remains is the character
 transport (`χ_E = χ_K ∘ N`, trivial on `F_{s²}^*`, additive characters indexed in `F_s`) and the transport of
 `ν(ℓ₁)` into `Z[K^*/F_s^*]`, not any Gauss sum. The paper's §10 says the same in its own words.
+
+## 23. Lean: the character transport, and the Singer-lemma hypothesis it exposed (6 December 2026)
+
+The user's pick on the task's hand-back: *Build the character transport*.
+
+The transport could not be built on the statement of Singer's lemma as it stood: its hypothesis
+`ψ (tr3 x) = ψ x` is not "ψ factors through the relative trace" but the stronger equation
+`ψ = ψ ∘ tr3`, and for odd `p` it forces `ψ` to be trivial on the subfield — so both `singer_sum` and every
+statement downstream of it were **vacuous in odd characteristic**. The hypothesis is now the one the proof
+uses and the paper's sentence states: `FactorsThroughTrace hcard ψ` is the existence of a character `ψ_q` of
+the subfield `F_q` with `ψ x = ψ_q (tr3 x)` for every `x`. `singer_sum` is reproved on that hypothesis (the
+orthogonality step now uses `ψ_q`, not `ψ`), and `sum_orbits_eq_gauss_div`, `sum_line_E`, `sum_line_K` and
+`line_sum_identity` carry it through.
+
+New file `Transport.lean` (24 declarations):
+
+- `normE`, `trE`, `normE_mul`, `trE_add`, `normE_mem`, `trE_mem`, `pow_card_six`: the norm `x ↦ x^{s^3+1}` and
+  the trace `x ↦ x + x^{s^3}` of `E = F_{s^6}` over `K = F_{s^3}`, both landing in `K`;
+- `chiTransport`: **the transported multiplicative character** `χ_E = χ_K ∘ N` as a `MulChar E ℂ`;
+- `normE_surjective`: **the norm is onto `K`**, from `FiniteField.norm_surjective` through `Algebra.norm`
+  of the subfield and `(q²−1)/(q−1) = q+1`;
+- `chiTransport_ne_one`, `chiTransport_trivial`: `χ_E ≠ 1` when `χ_K ≠ 1`, and `χ_E c = 1` for
+  `c ∈ F_{s²}^*` because `N c = c^{s+1} ∈ F_s^*`;
+- `psiTransport`: **the transported additive character** `ψ_E = ψ ∘ Tr_{E/K}` as an `AddChar E ℂ`;
+- `trAbs`, `tr3_trE_eq_trAbs`, `tr3_B_eq_trAbs`, `tr_chain`: the trace chain
+  `Tr_{K/F}(Tr_{E/K} x) = Tr_{B/F}(Tr_{E/B} x)`, the identity that matches the additive characters of the two
+  Singer applications;
+- `tr2_mem_Kset_m`, `Kset_three_of_mem`, `tr2K`, `tr2K_mem`, `psiB`, `psiTransport_factors`: **the additive
+  character factors at the `B` level** — from `ψ_q` on `F_s` one gets `ψ_B` on `B = F_{s²}`, and
+  `ψ_E x = ψ_B (tr3 x)`;
+- `gauss_transport`: **Hasse–Davenport at `E/K`**, `g_E(χ_E, ψ_E) = −(g_K(χ, ψ))²`;
+- `line_sum_identity_transport`: **the line-sum identity with no character hypotheses left** — from a
+  nontrivial `χ` of `K^*` trivial on `F_s^*` and a nontrivial `ψ` of `K` that is a character of `F_s`
+  composed with the trace, `∑_{ℓ₁} χ_E = −(∑_B χ)²`, over odd `p`.
+
+Declaration count 122 → 151; build 3235 jobs; gate PASS (all 151 on the three standard axioms); tamper
+28/28 unchanged. `COVERAGE.md` gains the character-transport row and the assembled-identity row becomes
+"FULL up to the group-ring transport"; `THEOREM_11_SCOPE.md` and `VERIFICATION.md` say the same. The paper's
+§10 now names `Transport.lean` and states that what remains is the transport of `ν(ℓ₁)` from
+`Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`; the paper is 16 pages. Release `v1.9.0`.

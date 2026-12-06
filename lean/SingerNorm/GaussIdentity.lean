@@ -197,15 +197,14 @@ theorem sum_traceZero_indicator (χ : MulChar F ℂ) :
 the trace-zero line is `g_F(χ,ψ)/q`. -/
 theorem sum_orbits_eq_gauss_div (hcard : Nat.card F = p ^ (3 * n))
     (χ : MulChar F ℂ) (ψ : AddChar F ℂ)
-    (hψfac : ∀ y : F, ψ (tr3 p n y) = ψ y)
-    (hψK : ∃ d ∈ Kset p n F, ψ d ≠ 1)
+    (hψ : FactorsThroughTrace (p := p) (n := n) (E := F) hcard ψ)
     (hχ : χ ≠ 1)
     (hχK : ∀ c ∈ Kset p n F, c ≠ 0 → χ c = 1) :
     ∑ q : MulAction.orbitRel.Quotient ↥(unitsPow (E := F) p n) (TraceZeroUnits p n F),
         χ ((Quotient.out q : TraceZeroUnits p n F).1 : F)
       = gauss χ ψ / ((p ^ n : ℕ) : ℂ) := by
   classical
-  have hsing := singer_sum (p := p) (n := n) (E := F) hcard χ ψ hψfac hψK hχ hχK
+  have hsing := singer_sum (p := p) (n := n) (E := F) hcard χ ψ hψ hχ hχK
   -- the singer sum is over the trace-zero elements
   rw [sum_traceZero_indicator (p := p) (n := n) (F := F) χ] at hsing
   -- the division by `q - 1`
@@ -249,8 +248,8 @@ variable {E : Type*} [Field E] [Fintype E] [DecidableEq E] {p m : ℕ} [Fact p.P
 character of `K^*`, trivial on `F_s^*`, over the `s + 1` classes of the line `B` is `g_K/s`. -/
 theorem sum_line_K (hcard : Nat.card E = p ^ (6 * m))
     (χ : MulChar ↥(Ksub p (3 * m) E) ℂ) (ψ : AddChar ↥(Ksub p (3 * m) E) ℂ)
-    (hψfac : ∀ y : ↥(Ksub p (3 * m) E), ψ (tr3 p m y) = ψ y)
-    (hψK : ∃ d ∈ Kset p m ↥(Ksub p (3 * m) E), ψ d ≠ 1)
+    (hψ : FactorsThroughTrace (p := p) (n := m) (E := ↥(Ksub p (3 * m) E))
+      (card_Ksub_cubic hcard) ψ)
     (hχ : χ ≠ 1)
     (hχK : ∀ c ∈ Kset p m ↥(Ksub p (3 * m) E), c ≠ 0 → χ c = 1) :
     ∑ q : MulAction.orbitRel.Quotient
@@ -258,14 +257,14 @@ theorem sum_line_K (hcard : Nat.card E = p ^ (6 * m))
         (TraceZeroUnits p m ↥(Ksub p (3 * m) E)),
         χ ((Quotient.out q : TraceZeroUnits p m ↥(Ksub p (3 * m) E)).1 : ↥(Ksub p (3 * m) E))
       = gauss χ ψ / ((p ^ m : ℕ) : ℂ) :=
-  sum_orbits_eq_gauss_div (card_Ksub_cubic hcard) χ ψ hψfac hψK hχ hχK
+  sum_orbits_eq_gauss_div (card_Ksub_cubic hcard) χ ψ hψ hχ hχK
 
 /-- **The `ℓ₁` level.**  The sum of a nontrivial character of `E^*`, trivial on `F_{s^2}^*`, over the
 `s^2 + 1` classes of the line `ℓ₁` is `g_E/s^2`. -/
 theorem sum_line_E (hcard : Nat.card E = p ^ (6 * m))
     (χ : MulChar E ℂ) (ψ : AddChar E ℂ)
-    (hψfac : ∀ y : E, ψ (tr3 p (2 * m) y) = ψ y)
-    (hψK : ∃ d ∈ Kset p (2 * m) E, ψ d ≠ 1)
+    (hψ : FactorsThroughTrace (p := p) (n := 2 * m) (E := E)
+      (by rw [hcard]; congr 1; ring) ψ)
     (hχ : χ ≠ 1)
     (hχK : ∀ c ∈ Kset p (2 * m) E, c ≠ 0 → χ c = 1) :
     ∑ q : MulAction.orbitRel.Quotient ↥(unitsPow (E := E) p (2 * m))
@@ -273,7 +272,7 @@ theorem sum_line_E (hcard : Nat.card E = p ^ (6 * m))
         χ ((Quotient.out q : TraceZeroUnits p (2 * m) E).1 : E)
       = gauss χ ψ / ((p ^ (2 * m) : ℕ) : ℂ) := by
   have hc : Nat.card E = p ^ (3 * (2 * m)) := by rw [hcard]; congr 1; ring
-  exact sum_orbits_eq_gauss_div hc χ ψ hψfac hψK hχ hχK
+  exact sum_orbits_eq_gauss_div hc χ ψ hψ hχ hχK
 
 /-- **The identity of the proof of Theorem 1.1, assembled.**  The sum over the line `ℓ₁` of a
 character of `E^*` equals minus the square of the sum over the line `B` of a character of `K^*`,
@@ -282,12 +281,12 @@ once the two are the two ends of the Gauss-sum chain: the two divisions by `q �
 theorem line_sum_identity (hcard : Nat.card E = p ^ (6 * m))
     (χE : MulChar E ℂ) (ψE : AddChar E ℂ)
     (χ : MulChar ↥(Ksub p (3 * m) E) ℂ) (ψ : AddChar ↥(Ksub p (3 * m) E) ℂ)
-    (hψfacE : ∀ y : E, ψE (tr3 p (2 * m) y) = ψE y)
-    (hψKE : ∃ d ∈ Kset p (2 * m) E, ψE d ≠ 1)
+    (hψE : FactorsThroughTrace (p := p) (n := 2 * m) (E := E)
+      (by rw [hcard]; congr 1; ring) ψE)
     (hχE : χE ≠ 1)
     (hχKE : ∀ c ∈ Kset p (2 * m) E, c ≠ 0 → χE c = 1)
-    (hψfac : ∀ y : ↥(Ksub p (3 * m) E), ψ (tr3 p m y) = ψ y)
-    (hψK : ∃ d ∈ Kset p m ↥(Ksub p (3 * m) E), ψ d ≠ 1)
+    (hψ : FactorsThroughTrace (p := p) (n := m) (E := ↥(Ksub p (3 * m) E))
+      (card_Ksub_cubic hcard) ψ)
     (hχ : χ ≠ 1)
     (hχK : ∀ c ∈ Kset p m ↥(Ksub p (3 * m) E), c ≠ 0 → χ c = 1)
     (hdh : gauss χE ψE = - (gauss χ ψ) ^ 2) :
@@ -299,8 +298,8 @@ theorem line_sum_identity (hcard : Nat.card E = p ^ (6 * m))
           (TraceZeroUnits p m ↥(Ksub p (3 * m) E)),
           χ ((Quotient.out q : TraceZeroUnits p m ↥(Ksub p (3 * m) E)).1
             : ↥(Ksub p (3 * m) E))) ^ 2 := by
-  have hE := sum_line_E (p := p) (m := m) (E := E) hcard χE ψE hψfacE hψKE hχE hχKE
-  have hK := sum_line_K (p := p) (m := m) (E := E) hcard χ ψ hψfac hψK hχ hχK
+  have hE := sum_line_E (p := p) (m := m) (E := E) hcard χE ψE hψE hχE hχKE
+  have hK := sum_line_K (p := p) (m := m) (E := E) hcard χ ψ hψ hχ hχK
   rw [hE, hK, hdh]
   have hs : ((p ^ m : ℕ) : ℂ) ≠ 0 := by
     have hp : 0 < p ^ m := pow_pos (Fact.out : Nat.Prime p).pos m
