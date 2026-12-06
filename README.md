@@ -73,7 +73,7 @@ These are his, recorded from his DM message of 2026-12-06T19:00Z (`I accept your
 3. **The licence pair** — the house pair: `LICENSE-paper.md` CC BY 4.0 (paper and records),
    `LICENSE-code.md` Apache 2.0 (code).
 4. **The push** — made: the deposit is public at
-   https://github.com/jpbald93/singer-norm-two-intersection-sets (tag `v1.8.1`), with
+   https://github.com/jpbald93/singer-norm-two-intersection-sets, with
    `Paper-Singer-deposit.zip` at the repository root in the same commit as the tag, and verified from a
    fresh public clone (see `VERIFICATION.md` §9).
 

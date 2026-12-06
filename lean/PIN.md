@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public, tag `v1.8.1`; `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
+| repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
 | build | `lake build SingerNorm` from an empty `SingerNorm` build: **3021 jobs, exit 0** (`BUILD.log`) |
