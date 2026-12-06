@@ -5,9 +5,9 @@ ok       reference count — 20
 reported page count — 15
 ok       title length — 100 characters
 ok       no claim of formal verification — negated occurrences only
-ok       no claim of peer review — 2 mention(s), all negated
-ok       hand-check clause absent (author has not confirmed) — absent
-ok       AI paragraph present — 111 words
+ok       no claim of peer review — 3 mention(s), all negated
+ok       hand-check clause present (author confirmed 2026-12-06T19:58Z) — present
+ok       AI paragraph present — 151 words
 ok       no \PH placeholders
 ok       no unresolved references in the PDF
 ok       no missing glyphs in the log

@@ -155,8 +155,9 @@ consequences, and attributes the identity in group-ring form and the conic readi
 in his DM of 2026-12-06T19:00Z, message 15553597, "I accept your suggestions". That message is the only record of his assent to anything in this deposit. His other
 decisions, given in the same message: the repository is `singer-norm-two-intersection-sets`; the licence
 pair is the house pair, CC BY 4.0 for the paper and Apache 2.0 for the code; a push is authorised, after
-this review round is triaged and applied. The hand check is **not** covered by that message and remains
-open --- no record here says he checked any numbered statement.
+this review round is triaged and applied. The hand check was **not** covered by that message; he confirmed it
+separately, in his DM message of 2026-12-06T19:58Z, id 15561382, and the paper's Acknowledgements now carry
+the clause at exactly that strength (`CHANGE_LOG.md` §18).
 
 ## Amendment after round 3 (2026-12-06)
 

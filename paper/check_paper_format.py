@@ -48,10 +48,10 @@ pr = [m.start() for m in re.finditer(r"peer[- ]review", md)]
 overclaim = [i for i in pr if "not " not in md[max(0,i-30):i] and "never" not in md[max(0,i-40):i]]
 row("no claim of peer review", "FAIL" if overclaim else "ok", f"{len(pr)} mention(s), all negated" if pr else "none")
 
-# the hand-check clause: absent, and nothing claims it
+# the hand-check clause: present at the strength the author confirmed (DM 2026-12-06T19:58Z, id 15561382)
 hc = re.search(r"checked each numbered statement", tex, re.I)
-row("hand-check clause absent (author has not confirmed)", "ok" if not hc else "FAIL",
-    "absent" if not hc else "present")
+row("hand-check clause present (author confirmed 2026-12-06T19:58Z)", "ok" if hc else "FAIL",
+    "present" if hc else "absent")
 
 ai = re.search(r"\\section\*\{Acknowledgements and use of AI\}(.*?)\\section|\\section\*\{Acknowledgements and use of AI\}(.*?)\\begin\{thebibliography\}", tex, re.S)
 body_ai = (ai.group(1) or ai.group(2)) if ai else ""

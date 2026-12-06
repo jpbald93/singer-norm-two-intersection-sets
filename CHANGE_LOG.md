@@ -89,7 +89,7 @@ also gives the other decisions the brief reserved to him:
 - **licence pair:** the house pair — CC BY 4.0 for the paper and the records, Apache 2.0 for the code;
 - **push:** authorised, once this review round (Opus 5.5, task #27) has been triaged and applied and the
   records no longer attribute to him any acceptance that message does not cover;
-- **hand check:** *not* covered — it remains open, and no record here says he checked a numbered statement.
+- **hand check:** *not* covered by that message — it was open then; he confirmed it later (id 15561382, §18).
 
 ## 5. Round 3: full-paper reviews, and the Lean tree (6 December 2026)
 
@@ -401,3 +401,15 @@ trace-zero count and the `s² + 1` points of the line, and it no longer lists th
 trace-zero set with `s² − 1` copies of the line among the missing pieces: what remains of the passage to
 Theorem 1.1 is the Fourier inversion and the division by `|K^*| = q − 1`. `THEOREM_11_SCOPE.md` marks
 item (2) done and `COVERAGE.md` carries the new rows.
+
+## 18. The hand-check clause (6 December 2026)
+
+The author confirms the hand check: his DM message of 2026-12-06T19:58Z, id 15561382, "Can you add that I hand checked the statements", he states that he has checked the numbered statements
+by hand. In response the Acknowledgements and use of AI paragraph gains one sentence, at exactly that
+strength and no more — "The author has checked each numbered statement of the paper by hand against the
+proof given for it; he did not run the verification layers, did not write or check the Lean development,
+and this is not a peer review." The AI-assistance wording of that paragraph is unchanged, and the paper's
+"No part of this paper is formally verified" sentence stays as it was. The format gate's hand-check row is
+flipped from "absent" to "present", keyed to this confirmation. No other text changed; the deposit is
+rebuilt so that the PDF, `SHA256SUMS` and this record agree in one commit, and the release tag moves on
+(`v1.8.5`), because `v1.8.4` was already pushed.

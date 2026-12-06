@@ -332,7 +332,7 @@ The supplementary archive is the author's original tree, unmodified. It holds `c
 
 ## Acknowledgements and use of AI
 
-A large-language-model AI assistant was used to write the checking scripts, to run the prior-art searches, the numerical checks and the recomputation, and to draft and revise this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper and takes responsibility for all content. No part of this paper is formally verified: the theorems of Sections 3 to 7 are proved by hand, the order-$73$ exclusion of Section 8 ends in a solver-reported infeasibility with no independent certificate, and Section 10 says what was re-run and what was not.
+A large-language-model AI assistant was used to write the checking scripts, to run the prior-art searches, the numerical checks and the recomputation, and to draft and revise this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper and takes responsibility for all content. The author has checked each numbered statement of the paper by hand against the proof given for it; he did not run the verification layers, did not write or check the Lean development, and this is not a peer review. No part of this paper is formally verified: the theorems of Sections 3 to 7 are proved by hand, the order-$73$ exclusion of Section 8 ends in a solver-reported infeasibility with no independent certificate, and Section 10 says what was re-run and what was not.
 
 ## References
 

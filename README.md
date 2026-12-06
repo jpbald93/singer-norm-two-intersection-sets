@@ -77,5 +77,7 @@ These are his, recorded from his DM message of 2026-12-06T19:00Z (`I accept your
    `Paper-Singer-deposit.zip` at the repository root in the same commit as the tag, and verified from a
    fresh public clone (see `VERIFICATION.md` §9).
 
-**Still open: the hand check.** No record here says he checked any numbered statement, and none may say so
-until he says it himself. The question is put to him in the hand-back.
+**The hand check — confirmed.** In his DM message of 2026-12-06T19:58Z (id 15561382) he states that he has
+checked the numbered statements by hand, and the paper's Acknowledgements carry that at exactly that
+strength: he did not run the verification layers, did not write or check the Lean development, and it is
+not a peer review.

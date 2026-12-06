@@ -56,7 +56,9 @@ ones, not the ones the paper's CP-SAT run used.
    (m,m+s). Those papers were read at title level only, and one of them containing such an example would
    defeat the motivation of Corollary 2.9 and the paper's "open for five decades".
 3. Any statement about the correctness of the CP-SAT runs beyond what the archive logs report.
-4. The hand check. It is the author's own gate and the paper does not claim it.
+4. The hand check. It is the author's own gate. He confirmed it in his DM message of 2026-12-06T19:58Z
+   (id 15561382), and the paper's Acknowledgements now say so at exactly that strength and no more; the
+   layers, the Lean tree and peer review are excluded in the same sentence.
 
 ## 5. The format gate
 
@@ -122,4 +124,4 @@ the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag
 `a17b264`, which carries `Paper-Singer-deposit.zip` and `DEPOSIT_ZIP.sha256` at the repository root, and
 was verified from a **fresh clone of the public URL made without any credential**: cloning at `v1.8.0`
 gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`; unpacking the archive gives
-147 files and `sha256sum -c SHA256SUMS` reports every one OK. This archive's tree differs from `v1.8.0` only in the records (`VERIFICATION.md`, `PIN.md`, `README.md`, `CITATION.cff`, `CHANGE_LOG.md`, `REVIEW_TRIAGE.md`); its deposit zip sits at the repository root, in the same commit as the tag of record.
+147 files and `sha256sum -c SHA256SUMS` reports every one OK. This archive's tree differs from `v1.8.0` in the records and, since the hand-check clause was added on his confirmation (2026-12-06T19:58Z, id 15561382; `CHANGE_LOG.md` §18), in `paper/PAPER.md`, `paper/paper.tex`, the paper PDF and the format gate's hand-check row; its deposit zip sits at the repository root, in the same commit as the tag of record.
