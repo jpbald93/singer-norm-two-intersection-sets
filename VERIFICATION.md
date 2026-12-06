@@ -84,17 +84,6 @@ sha256sum -c SHA256SUMS                # 127 files, 0 failures
 The archive holds 128 files (127 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
 it is `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`.
 
-## 9. The public repository, and the fresh-clone verification
-
-The deposit is published at **https://github.com/jpbald93/singer-norm-two-intersection-sets** (public;
-the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag `v1.8.0` is commit
-`a17b264`, which carries `Paper-Singer-deposit.zip` and `DEPOSIT_ZIP.sha256` at the repository root, and
-was verified from a **fresh clone of the public URL made without any credential**: cloning at `v1.8.0`
-gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`; unpacking the archive gives
-147 files and `sha256sum -c SHA256SUMS` reports every one OK. This archive is `v1.8.1`, whose tree differs
-from `v1.8.0` only in this record and in `PIN.md`: the deposit zip is rebuilt at the root of the same
-commit as the `v1.8.1` tag.
-
 ## 7. The Lean tree (added in round 3)
 
 A Lean 4 development with Mathlib sits in `lean/` of the deposit. It is **partial**: it formalises the
@@ -125,3 +114,12 @@ cosets `S` of the index-3 subgroup. Controls: `s = 4` gives `(3,7)` and `s = 16`
 the paper. Results: `s = 25` gives `(192,217)` with line numbers `{7,12}`, `s = 64` gives `(1323,1387)` with
 `{19,27}`, `s = 7` gives `(13,16,21)` and `s = 13` `(49,57,64)`. The two-valued cases satisfy the congruence
 of Theorem 2.5.
+
+## 9. The public repository, and the fresh-clone verification
+
+The deposit is published at **https://github.com/jpbald93/singer-norm-two-intersection-sets** (public;
+the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag `v1.8.0` is commit
+`a17b264`, which carries `Paper-Singer-deposit.zip` and `DEPOSIT_ZIP.sha256` at the repository root, and
+was verified from a **fresh clone of the public URL made without any credential**: cloning at `v1.8.0`
+gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`; unpacking the archive gives
+147 files and `sha256sum -c SHA256SUMS` reports every one OK. This archive's tree differs from `v1.8.0` only in the records (`VERIFICATION.md`, `PIN.md`, `README.md`, `CITATION.cff`, `CHANGE_LOG.md`, `REVIEW_TRIAGE.md`); its deposit zip sits at the repository root, in the same commit as the tag of record.
