@@ -2,18 +2,20 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3021 jobs, exit 0
-axioms        87 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3231 jobs, exit 0
+axioms        94 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        20/20 rejected, tree restored byte-identical
-warnings      17 (unused-section-variable lint; 15 pre-existing, 2 in Trace.lean)
+tamper        22/22 rejected, tree restored byte-identical
+warnings      18 (unused-section-variable lint; 15 pre-existing, 2 in Trace.lean, 1 in Fourier.lean)
 scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any prime power base; Lemma 1.7
               for m = 2 over odd q (model, both fibre counts, g_E = -g_K^2); the trace-zero counts
-              (q^2 zeros, the trace-zero units and the q+1 classes of the line); Theorem 1.1 not
+              (q^2 zeros, the trace-zero units and the q+1 classes of the line); the Fourier inversion for
+              a finite abelian group; Theorem 1.1 not
               formalised beyond that counting step, see COVERAGE.md and THEOREM_11_SCOPE.md
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        e13e93a844a9f9da8853c4ac81813bd2ff88a2b4d4c15d5c991e0e788432d045  SingerNorm/Singer.lean
 sha256        9cd45946525583c0872e7672c23f4d0d9b675b7fd66cfce33d6db01e32bb4901  SingerNorm/HasseDavenport.lean
 sha256        d2b219c402bddc409595bce7bb344316bf53317f3a0bf601509618946efe006c  SingerNorm/Trace.lean
-sha256        da237f0b9b968a2d6cea495ab423804a69f429fd75fc7e917e7cb87d87de3224  gate.sh
-sha256        0e564f1ad9788507bb472a340b94e01ac6293cfbb1e10b8b5385b7b953fbf969  tests/tamper.sh
+sha256        2346c7fca337b81ae71edde0e7396cb032c2842e11a12ac89a51c8a1f75a9373  SingerNorm/Fourier.lean
+sha256        0e2f267c4ca59530ce9001910e5d0cde639acd45b98f851392870ecfa6c08e37  gate.sh
+sha256        3617e37ab5abc4f390dd48906d0edcf948bb5119b97a8fe3de85ad19fd4d5862  tests/tamper.sh

@@ -65,22 +65,27 @@ name the character.
    (`card_traceZero_orbits`), and `card_line_E` reads that at $q=s^2$ as the line $\ell_1$ of $s^2+1$
    points. So both $\#\ell_1=s^2+1$ and $\#B=s+1$ are consequences of proved theorems, not missing
    pieces.
-3. **Fourier inversion over $A=K^*/\F_s^*$.** This is the real obstruction. Mathlib has no orthogonality
-   or inversion lemma for `MulChar` (`grep orthogonality` in `Mathlib/NumberTheory` and
-   `Mathlib/Algebra/Group` returns nothing), so the character group's size and its isomorphism with $A$
-   — or the cyclic-case substitute, "$A$ is cyclic and its characters are the powers of a primitive one"
-   — has to be built. **Two or three sessions**, and the only piece here that is new mathematics
-   rather than bookkeeping.
+3. ~~**Fourier inversion over $A=K^*/\F_s^*$.**~~ **DONE, 6 December, in the abstract form.** The note's estimate
+   was wrong about Mathlib, and the correction belongs in the record: Mathlib *does* have the machinery —
+   `MulChar.sum_eq_zero_of_ne_one` (the first orthogonality), the duality file `MulChar/Duality.lean`
+   (finiteness of the character group, `exists_apply_ne_one_of_hasEnoughRootsOfUnity`, and the count
+   `Nat.card (MulChar A ℂ) = Nat.card A`) and `DirichletCharacter/Orthogonality.lean`, which proves the
+   second orthogonality for `ZMod n`. So the work was not building a dual group: `lean/SingerNorm/Fourier.lean`
+   proves, for a finite abelian group $A$, that two integer-valued functions with the same character sums at
+   every nontrivial character and the same augmentation are equal (`eq_of_fourier_eq_int`), through
+   `sum_char_eq_zero` (the $\psi\ne1$ trick), `sum_char_one`, and a double sum that collapses the kernel.
+   What is *not* done is the instantiation at $A=K^*/\F_s^*$: the identification of $\psi(\nu(\ell_1))$ with
+   the character sum over the trace-zero set, and the division by $|K^*|=q-1$.
 4. **The group-ring bookkeeping.** $\nu(c\ell_1)=\nu(c)\nu(\ell_1)$, the augmentation identity
-   $2|A|-(s+1)^2=s^2+1$, and the convolution $B\cdot B$ as a function on $A$. Cheap once (1)–(3) exist,
-   and it needs a group-ring type for $A$ (Mathlib's `MonoidAlgebra` suffices).
+   $2|A|-(s+1)^2=s^2+1$, and the convolution $B\cdot B$ as a function on $A$. Cheap once the instantiation
+   above and (1)–(3) exist, and it needs a group-ring type for $A$ (Mathlib's `MonoidAlgebra` suffices).
 
 ## Verdict
 
-Theorem 1.1 is **not** formalised, and cannot be in one step. Two of the four pieces are now in the tree:
-(1) and (2). What remains is (3), the Fourier inversion over $A=K^*/\F_s^*$, which is the only new
-mathematics in the list — Mathlib has no orthogonality or inversion lemma for `MulChar`, so the dual
-group must be built, two or three sessions — and (4), the group-ring bookkeeping, cheap once (3) exists.
-The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked. What is now
-known, and was not before, is exactly where the difficulty sits, that the chain's arithmetic is correct,
-and that every counting statement the chain needs is proved.
+Theorem 1.1 is **not** formalised, and cannot be in one step. Three of the four pieces are now in the tree:
+(1), (2), and the inversion lemma of (3). What remains is (3)'s instantiation at $A=K^*/\F_s^*$ — the
+character-sum identification and the division by $q-1$ — and (4), the group-ring bookkeeping, cheap once
+that is done. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not machine-checked.
+What is now known, and was not before, is exactly where the difficulty sits, that the chain's arithmetic
+is correct, that every counting statement the chain needs is proved, and that the Fourier inversion is a
+theorem too.

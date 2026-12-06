@@ -9,7 +9,9 @@ Lemma 1.6 in the representative form for every prime power in the base, Lemma 1.
 m = 2 over odd characteristic (the quadratic-extension model, both fibre counts, and the relation
 itself), and the counting step of Theorem 1.1 (the trace has exactly q^2 zeros, so s^4 over L = F_{s^2}
 and s^2 over F_s; the trace-zero units number q^2 - 1 and form q + 1 classes modulo F_q^*, the line of
-s^2 + 1 points). It proves nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
+s^2 + 1 points), and the Fourier inversion on a finite abelian group in the form the proof of Theorem 1.1
+uses (two integer-valued functions with the same character sums at every nontrivial character and the same
+augmentation are equal). It proves nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
 to the tree only in part (gate, axiom audit, tamper, unused-variable check, name anchors). The pins below
@@ -32,9 +34,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `5260f3836b81b838f3395430daa88666659c5a0a943e2dc4c38760dcd76c5383` |
-| typeset source | `paper/paper.tex`, sha256 `1b53ad5de71093de178d8b1c9725cbdcb271f73d6b610e98030dadab4574edb5` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 188042 bytes, sha256 `5ec9e93a3f1097c0cc33182d0a6e2b54ce1b41945e67bc33346f0ce5397c0759` |
+| source | `paper/PAPER.md`, sha256 `ceea4ac0f2c0d76af2fed6f50a515148ae2619b7f4a9a6683b3bddafbbd15866` |
+| typeset source | `paper/paper.tex`, sha256 `29a690f0bff0502259659b03a5af4a47cffb183fafc3088b0d6c5ec999ca1ac3` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 188366 bytes, sha256 `da35bad58335020eb86a213172ce2d28a07e94264fa282f10577cab37934b3a6` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

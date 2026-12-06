@@ -413,3 +413,29 @@ and this is not a peer review." The AI-assistance wording of that paragraph is u
 flipped from "absent" to "present", keyed to this confirmation. No other text changed; the deposit is
 rebuilt so that the PDF, `SHA256SUMS` and this record agree in one commit, and the release tag moves on
 (`v1.8.5`), because `v1.8.4` was already pushed.
+
+## 19. Lean: the Fourier inversion (6 December 2026)
+
+Josh picked "Start the Fourier inversion" on the hand-back of task #19 — item (3) of the Theorem 1.1
+scope note.
+
+New file `Fourier.lean`, and the scope note's estimate was wrong about Mathlib in a way the record now
+corrects: Mathlib has `MulChar.sum_eq_zero_of_ne_one` (first orthogonality), the duality file (finite
+character group, `exists_apply_ne_one_of_hasEnoughRootsOfUnity`, `Nat.card (MulChar A ℂ) = Nat.card A`)
+and a second orthogonality for `ZMod n` in `DirichletCharacter/Orthogonality.lean`. So the inversion is
+three lemmas on top of that, not a dual-group construction:
+
+- `sum_char_eq_zero`: for `a ≠ 1`, `∑ χ, χ a = 0`, by multiplying by a character that does not vanish at
+  `a` and using that left multiplication permutes the character group;
+- `sum_char_one`: the sum at `a = 1` is `Nat.card A`, with `card_mulChar`;
+- `eq_zero_of_fourier`: a complex-valued function whose character sums all vanish is zero — the double sum
+  `∑ a, f a * ∑ χ, χ (a * b⁻¹)` is `0` when summed over characters and `f b * |A|` when summed over `a`;
+- `eq_of_fourier_eq` and `eq_of_fourier_eq_int`: two integer-valued functions with the same character sums
+  at every nontrivial character and the same augmentation are equal — the form the proof of Theorem 1.1
+  uses ("two elements of `ℤ[A]` with the same character values are equal").
+
+Declaration count 87 → 94; build 3231 jobs; gate PASS on the standard axioms; tamper 22/22 with two new
+defects (`wrong total (Fourier)`, `wrong orthogonality point`). The paper's §10 now says exactly that: the
+inversion is a theorem of the tree, while the identification of `ψ(ν(ℓ₁))` with the trace-zero character
+sum and the division by `|K^*| = q − 1` are not formalised. `THEOREM_11_SCOPE.md` marks the lemma done and
+leaves the instantiation open; `COVERAGE.md` carries the new row.

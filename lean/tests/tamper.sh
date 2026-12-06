@@ -7,20 +7,24 @@ SRC=SingerNorm/Basic.lean
 SRC2=SingerNorm/Singer.lean
 SRC3=SingerNorm/HasseDavenport.lean
 SRC4=SingerNorm/Trace.lean
+SRC5=SingerNorm/Fourier.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
 cp "$SRC4" /tmp/tamper_orig4.lean
+cp "$SRC5" /tmp/tamper_orig5.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
 before4=$(sha256sum "$SRC4" | cut -d' ' -f1)
+before5=$(sha256sum "$SRC5" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
   cp /tmp/tamper_orig2.lean "$SRC2"
   cp /tmp/tamper_orig3.lean "$SRC3"
   cp /tmp/tamper_orig4.lean "$SRC4"
+  cp /tmp/tamper_orig5.lean "$SRC5"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -58,6 +62,10 @@ try "wrong sign (assembly)" "$SRC3" 's/= - (∑ y : ↥(Ksub p n E), χ y \* ψ 
 try "wrong subfield size" "$SRC2" 's/Nat.card (Kset p n E) = p \^ n := by/Nat.card (Kset p n E) = p ^ (n + 1) := by/'
 # 15. a wrong weight in the level-set identity
 try "wrong weight (level-set)" "$SRC3" 's/((s.filter (fun a => g a = b)).card : ℂ) \* w b := by/((s.filter (fun a => g a = b)).card : ℂ) * w b * w b := by/'
+# 21. a wrong total in the Fourier comparison
+try "wrong total (Fourier)" "$SRC5" 's/    (h1 : ∑ a, f a = ∑ a, g a) : f = g := by/    (h1 : ∑ a, f a = 2 * ∑ a, g a) : f = g := by/'
+# 22. the second orthogonality stated for a = 1
+try "wrong orthogonality point" "$SRC5" 's/theorem sum_char_eq_zero {a : A} (ha : a ≠ 1)/theorem sum_char_eq_zero {a : A} (ha : a ≠ a)/'
 # 16. a dropped hypothesis in the trace-zero count
 try "dropped hypothesis (trace-zero count)" "$SRC4" 's/^theorem card_ker_tr3 (hcard : Nat.card E = p \^ (3 \* n)) :/theorem card_ker_tr3 :/'
 # 17. a wrong trace-zero count
@@ -72,10 +80,12 @@ cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
 cp /tmp/tamper_orig4.lean "$SRC4"
+cp /tmp/tamper_orig5.lean "$SRC5"
 after=$(sha256sum "$SRC" | cut -d' ' -f1)
 after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
 after4=$(sha256sum "$SRC4" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after5=$(sha256sum "$SRC5" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]
