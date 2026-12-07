@@ -801,3 +801,60 @@ explicit binder of a structure-dependent type (`(p : PP.Point)`) trips the unuse
 implicit; (c) `Nat.cast_sub` must be applied before `push_cast` or `push_cast` consumes the subtraction;
 (d) re-opening a namespace whose name is also a structure's name (`namespace Plane` after `structure Plane`)
 breaks resolution — keep one block.
+
+## 31. The handover's four open items (7 December 2026)
+
+Picked up from `SINGER_HANDOVER.md`. No Lean declaration was added or changed in this round; the tree is
+exactly the one of §30 (224 declarations, gate PASS, tamper 48/48).
+
+**Item 1, the `[Bal26]` numbering — wrong, and corrected.** Checked against the paper itself (its public
+repository, `v1.0.1`, which is what the entry now cites). The two locators were both wrong, and by more
+than the digit: `[Bal26, Proposition 8.1]` is **Proposition 13** and `[Bal26, Remark 8.2]` is **Remark 14**,
+and both sit in Section 6, not Section 8. The content of the claims was right: order 7 is excluded at `q=9`
+(Corollary 23) and at `q=25` (Proposition 13), order 43 at `q=49` (Remark 14). The bibliography entry also
+carried the title of the pre-publication draft; it now gives the published title, version and URL:
+*Symmetries of two-intersection sets with respect to lines in `PG(3,q)`, `q` an odd square: general
+restrictions, the case `q=25`, and a check for `q=9`*, v1.0.1, 2026.
+
+**Item 2, Zenodo — still open.** The DOI has not been sent back, so `CITATION.cff` still has no DOI field
+and the README does not cite a version. The file is ready for a one-line addition when the DOI arrives;
+nothing else in the deposit depends on it.
+
+**Item 3, the Lean remainder — assessed, not closed.** With §23–§30 the passage from Lemma 1.7 to the group
+ring is complete, so the one item `LEAN_L17_SCOPE.md` still leaves open is the **even-`q` case of Lemma 1.7**
+(the odd proof uses `1 ± χ₂`, and in characteristic 2 every element is a square). The fourth update of that
+note now gives the missing statements and the Lean obligations: the absolute trace of `K = F_q` over `F_2`,
+the Artin–Schreier identification `{d²+d} = ker Tr`, the two fibre counts and the assembly. Both counts and
+the relation were checked numerically at `q = 4, 8, 16` (every `u`, `v`, `t`; nontrivial `χ`, nontrivial
+`ψ`), so nothing mathematical blocks it; what blocks it is that Mathlib at the pin has neither an
+Artin–Schreier lemma nor a finite-field absolute trace, so it is a session of work (est. 300–500 lines),
+not a step. The tree and the paper's §10 sentence — `m = 2` over odd `q` only — remain exact.
+
+**Item 4, everything else the reading turned up — four record-level defects, all fixed.** (a) §10 still
+said "nothing here is formalised: there is no proof-assistant development for this paper, none is claimed",
+which contradicted the fourteen lines above it, the abstract, §1.3 and the deposit's `lean/` tree. (b) §1.3
+said only Lemma 2.6 and Lemma 2.2 were in the tree and that "apart from these two statements, nothing in
+this paper is machine-checked", which has been false since §23; the §10 closing sentence omitted Theorem 2.4
+and Lemma 2.1 for the same reason. Both now list what `lean/COVERAGE.md` records. (c) The machine-checking
+paragraph of §10 attributed Lemma 2.1's content — the induced homomorphism, its kernel, the fibres,
+`|H| = s²−s+1` — to Lemma 2.6; the reference is now `lem:nu`. (d) `\Q` was never defined in the paper
+build, so xelatex dropped it and the published PDF printed "the full ring of integers of (ζ_N)"; the macro
+is now in `build_singer.py`'s preamble and the sentence reads `Q(ζ_N)`. The format gate passed in both
+states, because it looks for missing glyphs, not undefined control sequences.
+
+**Records brought up to date.** `VERIFICATION.md` §§1–6 and 9 were written before the Lean tree existed and
+still said "no Lean development", 15 pages, 127 files, tag `v1.8.8`, hand-check clause absent, AI paragraph
+of 97 words; they now describe the tree, 17 pages, 158 files, `v1.16.0`/`v1.17.0` and the confirmed hand
+check. `README.md`'s layout table said 15 pages and "Theorems 1.1 and 1.3 are not proved". `RECEIPT.txt`
+carried a `records/` prefix for files that live at the root. And the records' draft numbering (Theorem 1.1,
+Theorem 1.3, Lemmas 1.4–1.7) is now mapped to the printed numbers (Theorem 2.4, Theorem 2.5, Lemmas 2.6,
+2.1, 2.2, 2.3) in `lean/COVERAGE.md` and `README.md`.
+
+Paper 17 pages, format gate 0 fails; PDF `3b6189f9…`, `paper.tex` `36d91e07…`, `PAPER.md` `73c020d9…`.
+Release `v1.17.0`.
+
+Lessons: (a) a citation checked against a *draft* title and a *draft* numbering passes every internal
+consistency check and is still wrong — check locators against the published artefact; (b) a silent
+`Undefined control sequence` in nonstopmode deletes mathematics from a PDF while the missing-glyph check
+stays green — the log has to be grepped for errors, not only for glyphs; (c) a record that says "no Lean
+development" inside a deposit that ships one is the failure mode of an appended `§7`.

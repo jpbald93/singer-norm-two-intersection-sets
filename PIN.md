@@ -73,11 +73,11 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `d3e9ac19137a4000faf234c01f6fa3c4f56803fc68c49e2eb4c148d149667e2d` |
-| typeset source | `paper/paper.tex`, sha256 `5ff40125a850db8a99ae82b631512b68748069f6adc1307e8ec550e147fbf277` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 202129 bytes, sha256 `ad7aa8efd80018cf8feb59d489c2d6003cf3c9debefd88d15efab3267d480322` |
-| build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
-| format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
+| source | `paper/PAPER.md`, sha256 `73c020d9dee05e39cb5a0203f40be401b0d48aae302fb1b29c10522640e18dba` |
+| typeset source | `paper/paper.tex`, sha256 `36d91e073ea146391804a74800abb72786be5d5ab042f5e8bd821fd6369065ac` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 17 pages, 203298 bytes, sha256 `3b6189f99ae4de5acc590b562988eb8904e9dcf2aae601b825c4e0140afeb19b` |
+| build script | `paper/build_singer.py`, sha256 `5490f4c48ecf5bb7cedb2e94ac45a5273a33660cd7047ccda75023903a177a35` |
+| format gate | `paper/check_paper_format.py`, sha256 `426715f95e968d89d862397c58afc8d0d582188deb070db38f4efd23c8df26cd` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
 | pandoc | pandoc 3.1.3 |
 | python | Python 3.12.3 |

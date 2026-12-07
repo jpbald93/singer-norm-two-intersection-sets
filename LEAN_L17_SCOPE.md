@@ -149,3 +149,51 @@ So all four lemmas of the table above are now proved, and the `m = 2` case of Le
 odd `q`. What remains for Theorem 1.1 is not this lemma but the passage from it to the group ring: the
 identification of the trace-zero set with `q−1` copies of the line, the Fourier inversion, and the division
 by `|K*| = q−1`. The even case remains open. Tree 70 declarations, gate PASS, tamper 14/14.
+
+## Update, fourth session: the passage is done; the even case is what is left
+
+Everything the third update listed as remaining for Theorem 1.1 is now in the tree: `sum_orbits_eq_gauss_div`
+carries the division by `q−1`, `Trace.lean` and `GaussIdentity.lean` the trace-zero counts and the line,
+`Fourier.lean` and `Instantiation.lean` the inversion and the character of the norm image, `TransportLine.lean`
+and `TransportGeneral.lean` the transport to `K^*/F_s^*` and the general line. So the one item of this note
+that is still open is **the even case**: Lemma 1.7 for `m = 2` over `q = 2^n`. The paper's Lemma 1.7 is
+stated for every `q`, and Theorem 1.1's even-`s` form is one of the paper's claims, so this is the only
+statement of §2 whose machine coverage stops short of the paper.
+
+**Why the odd proof does not carry over.** Both counts use `1 ± χ₂`, and in characteristic 2 every element of a
+finite field is a square, so `χ₂ ≡ 1` and the formulas are false (at `u ≠ 0` the count is not `1 − χ₂`). The
+quadratic character has to be replaced by the *additive* character of the absolute trace of `K = F_q` over
+`F_2`.
+
+**The statements, checked numerically (not in Lean).** For `K = F_q ⊂ E = F_{q^2}`, `q = 2^n`, `u, v, t ∈ K`,
+with `Tr_{K/F_2}(z) = z + z² + … + z^(2^(n−1))`:
+
+```
+#{y ∈ K : y(u−y) = v}                 = 1                       if u = 0
+                                      = 2   if u ≠ 0 and Tr_{K/F_2}(v/u²) = 0
+                                      = 0   otherwise
+#{x ∈ E : Tr_{E/K} x = u, N_{E/K} x = t} = 1                   if u = 0
+                                      = 2   if u ≠ 0 and Tr_{K/F_2}(t/u²) = 1
+                                      = 0   otherwise
+```
+
+Both were checked at `q = 4, 8, 16` in the field model of the paper (every `u`, every `v`, every `t`), and
+the relation `∑_{x∈E} χ(N x) ψ(Tr x) = −(∑_{y∈K} χ(y) ψ(y))²` was checked at the same three fields for a
+nontrivial `χ` of each `K^*` and `ψ(y) = (−1)^{Tr_{K/F_2}(y)}`. The mechanism mirrors the odd case: the
+fibre over `u ≠ 0` is a coset `x₀ + K`, `N(x₀ + c) = N x₀ + c·u + c²`, and with `c = u d` the fibre's norms
+are `s₀ + u²(d² + d)`; the set `{d² + d}` is the kernel of the absolute trace, each value taken twice, and
+`s₀/u²` lies in the *other* coset (`Tr(s₀/u²) = 1`), which is the sign.
+
+**What a Lean proof needs, and what blocks it today.**
+
+| # | lemma | what it needs | cost |
+|---|---|---|---|
+| 1 | `atr`, `atr_mem`, `atr_quadratic` | `z ↦ ∑_{i<n} z^(2^i)` on `Ksub`, with `atr z ∈ {0,1}` and `atr(z²+z) = 0` for `z ∈ Ksub` | small |
+| 2 | `artin_schreier_image` | `{d²+d : d ∈ Ksub} = {z : atr z = 0}`: the image is a subgroup with kernel `{0,1}`, so of size `q/2`, and the trace-zero set has size `q/2`; **Mathlib at the pin has neither `ArtinSchreier` nor a finite-field absolute trace** | **the hard one** |
+| 3 | `card_fibre_even` | the two counts above, via `N(x₀+c)` and the scaling `c = u d` | moderate |
+| 4 | `hasse_davenport_two_even` | the existing decomposition (`tr2_surj`, `sum_comp_eq_sum_card_mul`, the `g_K²` expansion) with lemma 3 in place of `card_fibre` | moderate |
+
+Estimate 300–500 lines, dominated by (2); the rest is a variation of code already in `HasseDavenport.lean`
+and `Singer.lean`. **Nothing mathematical blocks it** — the route above is complete and checked — but it is
+a session of work rather than a step, and the missing library lemma (2) has to be built from scratch.
+Until it is done, the tree's and the paper's statement — `m = 2` over odd `q` only — is exact.

@@ -1,10 +1,12 @@
 # VERIFICATION — what was run, what was re-run, and what was not
 
-This paper has **no Lean development** and makes no formalisation claim. The fifteen-layer Lean battery
-of the series therefore does not apply: there is no tree to pin, no gate to run, no axiom audit, no
-statement sheet and no layer 13/14/15. Nothing in this record or in the paper says otherwise. What was
-verified instead is the mathematics by reading, the literature by search, and every number by re-running
-the archive's own programs.
+This paper has a **partial Lean development**, described in §7, and makes no claim of full formal
+verification. The fifteen-layer Lean battery of the series therefore does not apply: layers 4–15
+presuppose a tree that proves the paper's numbered statements, and this one proves the statements §7
+lists and no others. Nothing in this record or in the paper says that a theorem of the paper is
+machine-checked when it is not. What was verified is the mathematics by reading, the literature by
+search, every number by re-running the archive's own programs, and the part of the Lean tree that §7
+describes, by its own gate and axiom audit.
 
 ## 1. The record of the run
 
@@ -12,9 +14,9 @@ the archive's own programs.
 |---|---|---|
 | 1 novelty gate | `GATE.md`, `SCOUT.md` | 22 rows: 12 `NONE-FOUND`, 4 `EXISTS-PARTIAL` with a named gap, 6 `EXISTS-FULL` (all lemmas or results the paper does not claim); decision `REFRAME` |
 | 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
-| 3 formalisation | — | not applicable: no Lean development exists for this paper and none was written |
-| 4 battery | — | not applicable for the same reason |
-| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 15 pages, 13 numbered sections, 249-word abstract, 20 references, 0 format fails |
+| 3 formalisation | `lean/`, `lean/COVERAGE.md`, `lean/PIN.md` | a partial tree: 224 declarations, gate PASS, no `sorry`, three standard axioms; §7 says statement by statement what it proves |
+| 4 battery | `lean/gate.sh`, `lean/tests/tamper.sh` | the parts that apply to a partial tree: gate, axiom audit, forbidden-token scan, 48 planted defects rejected; layers 4–15 not applied (no tree for the paper's statements) |
+| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 17 pages, 13 numbered sections, 249-word abstract, 20 references, 0 format fails |
 | 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
 | 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
 
@@ -63,27 +65,28 @@ ones, not the ones the paper's CP-SAT run used.
 ## 5. The format gate
 
 `paper/check_paper_format.py` is the reimplementation of the lost `check_paper_format.py` (spec gap G1),
-adapted for a paper with no Lean tree: the Lean-anchor and pin checks are replaced by a check that the
-paper claims no machine or formal verification anywhere, and the hand-check clause is required to be
-**absent** until the author confirms it. Its last run (`FORMAT_CHECK.log`) reports 13 rows, 0 fails:
-no version token, abstract 249 words, 13 numbered sections, 20 references, 15 pages, title 100
-characters, no claim of formal verification, no claim of peer review, hand-check clause absent, AI
-paragraph present (97 words), no placeholders, no unresolved references, no missing glyphs.
+adapted for a paper with a partial Lean tree: it keeps the house checks and the "the paper claims no
+machine or formal verification" check, and it requires the hand-check clause to be **present**, at the
+strength the author confirmed (2026-12-06T19:58Z, id 15561382). Its last run (`FORMAT_CHECK.log`) reports
+14 rows, 0 fails: no version token, abstract 249 words, 13 numbered sections, 20 references, 17 pages,
+title 100 characters, no claim of formal verification, no claim of peer review, hand-check clause present,
+AI paragraph present (151 words), no placeholders, no unresolved references, no missing glyphs, and no
+`Undefined control sequence` in the log — the last row was added in this round, because xelatex in
+nonstopmode skips an undefined macro and prints the PDF without it, which is how §10's `\Q` went missing.
 
 ## 6. The deposit, verified the way a reader would
 
-From a fresh clone of the repository at its latest tag (`v1.0.1`, the commit that records the author's
-acceptance of the reframing; `v1.0.0` is the deposit as first handed back and `v1.0.1` adds only records):
+From a fresh clone of the previous tag of record (`v1.16.0`, commit `af25e96`):
 
 ```
 git clone <repo> fresh && cd fresh
 sha256sum -c DEPOSIT_ZIP.sha256        # Paper-Singer-deposit.zip: OK
 mkdir unpack && cd unpack
 unzip -q ../Paper-Singer-deposit.zip
-sha256sum -c SHA256SUMS                # 127 files, 0 failures
+sha256sum -c SHA256SUMS                # 158 files, 0 failures
 ```
 
-The archive holds 128 files (127 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
+The archive holds 159 files (158 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
 it is `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`.
 
 ## 7. The Lean tree (added in round 3)
@@ -120,14 +123,12 @@ of Theorem 2.5.
 ## 9. The public repository, and the fresh-clone verification
 
 The deposit is published at **https://github.com/jpbald93/singer-norm-two-intersection-sets** (public;
-the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag `v1.8.8` is commit `b090dfe`, which carries `Paper-Singer-deposit.zip` and `DEPOSIT_ZIP.sha256` at
-the repository root, and was verified from a **fresh clone of the public URL made without any credential**:
-cloning at `v1.8.8` gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`; unpacking
-the archive gives 150 files and `sha256sum -c SHA256SUMS` reports every one OK. This archive's tree differs
-from `v1.8.8` in the records (`COVERAGE.md`, `THEOREM_11_SCOPE.md`, `CHANGE_LOG.md`, `VERIFICATION.md`,
-`PIN.md`, `RECEIPT.txt`) and in `lean/` — the new file `lean/SingerNorm/GaussIdentity.lean`, the extended
-`gate.sh` and `lean/tests/tamper.sh`, and the regenerated `lean/PIN.md`, `lean/RECEIPT.txt`, `lean/AXIOMS.log`
-and `lean/BUILD.log` — and in `paper/PAPER.md`, `paper/paper.tex` and the paper PDF, whose §10 now names the
-Gauss sums and the assembled identity among the theorems of the tree.
-Its deposit zip sits at the repository root, in the same
-commit as the tag of record.
+the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag `v1.16.0` is commit
+`af25e96`, which carries `Paper-Singer-deposit.zip` and `DEPOSIT_ZIP.sha256` at the repository root, and
+was verified from a **fresh clone of the public URL made without any credential**: cloning at `v1.16.0`
+gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`, and unpacking the archive
+gives 159 files with all 158 entries of `SHA256SUMS` OK. The tag of this deposit is `v1.17.0`: it adds the
+round of 7 December recorded in `CHANGE_LOG.md` §31 — the two `[Bal26]` locators and that entry's
+bibliography, the coverage sentences of §1.3 and §10, the definition of `\Q` that the paper build had
+been silently dropping, and the stale sections of this record — with the paper at 17 pages and the
+archive rebuilt. Its deposit zip sits at the repository root, in the same commit as the tag of record.

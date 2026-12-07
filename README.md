@@ -13,13 +13,13 @@ unmodified.
 |---|---|
 | `paper/PAPER.md` | the working source of the paper (markdown, the artifact of record for the text) |
 | `paper/paper.tex` | the typeset source, generated from `PAPER.md` by `paper/build_singer.py` |
-| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 15 pages |
+| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 17 pages |
 | `paper/build_singer.py` | PAPER.md → paper.tex (pandoc + post-processing + thebibliography) |
 | `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
 | `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
 | `REVIEW_TRIAGE.md` | the reviewers' findings over three rounds, one row each, every row dispositioned |
-| `lean/` | the Lean 4 tree: the setup of §2, Lemma 1.5, Lemma 1.6, Lemma 1.7 for `m = 2` over odd `q` (model, both counts, the relation), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion for a finite abelian group (`Fourier.lean`), and its instantiation at `A` with the character of the norm image (`Instantiation.lean`); Theorems 1.1 and 1.3 are not proved; `lean/COVERAGE.md` is the statement sheet |
+| `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` over odd `q` (model, both counts, the relation), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for even `q`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6) |
 | `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
 | `reviews/raw_*.md` | the reviewers' reports, verbatim |
 | `scout/raw/` | the raw API responses, one file per query |
@@ -54,7 +54,9 @@ all of them; `sha256sum -c SHA256SUMS` from the archive's own unpack verifies th
 ## Status
 
 The theorems are proved by hand; the computer is used for enumeration and infeasibility searches, and a
-partial Lean tree (under `lean/`) checks part of the arithmetic. Section 10 of the paper states exactly
+partial Lean tree (under `lean/`) checks part of the arithmetic. (The records use the author's draft
+numbering: Theorem 1.1 is Theorem 2.4 of the printed paper, Theorem 1.3 is 2.5, and Lemmas 1.4, 1.5, 1.6,
+1.7 are Lemmas 2.6, 2.1, 2.2, 2.3.) Section 10 of the paper states exactly
 what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form, Lemma 1.7 for `m = 2`
 over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
 points of the line, the Fourier inversion and its instantiation at `A`, Theorem 1.1 for every line

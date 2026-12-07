@@ -4,6 +4,12 @@ The pipeline's rule (paper-lean-formalisation, "Decide the scope first") is that
 arithmetic core and the geometry stays in prose. This file is the statement sheet: one row per
 numbered statement of the paper, with what the tree proves and what it does not.
 
+**Statement numbers.** The rows below use the author's draft numbering, which the earlier records share.
+In the typeset paper all the statements sit in Section 2, so the same numbers printed there are: Theorem
+1.1 = Theorem 2.4 (norm image of a line), Theorem 1.3 = Theorem 2.5 (the congruence), Lemma 1.4 = Lemma
+2.6 (divisibility), Lemma 1.5 = Lemma 2.1 (norm map), Lemma 1.6 = Lemma 2.2 (Singer), Lemma 1.7 = Lemma
+2.3 (Davenport–Hasse).
+
 | statement | Lean counterpart | status |
 |---|---|---|
 | Lemma 1.4 (two-intersection divisibility) | `SingerNorm.Plane`, `SingerNorm.Plane.sum_hit_eq_card`, `SingerNorm.Plane.sum_hit_eq_card_add`, `SingerNorm.Plane.lemma14_divisibility` | **FULL for the divisibility, in every plane of order q** — a finite projective plane as a structure (`Plane`: `q+1` points on a line, `q+1` lines through a point, a unique line through two points, a unique point on two lines), and for a set meeting every line in `m` or `n>m` points, both occurring, the two counting identities `x(n-m)=|K|-(q+1)m` (P ∉ K) and `y(n-m)=|K|+q-(q+1)m` (P ∈ K), whose difference is `(y-x)(n-m)=q`, so `n-m ∣ q`. The second sentence of the lemma (`n-m=1` forces K or its complement to be a single point) is **not** formalised, and neither is the instantiation of `Plane q` at `PG(2,q)` |

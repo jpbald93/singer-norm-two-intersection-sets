@@ -11,3 +11,4 @@ ok       AI paragraph present — 151 words
 ok       no \PH placeholders
 ok       no unresolved references in the PDF
 ok       no missing glyphs in the log
+ok       no undefined control sequence in the log
