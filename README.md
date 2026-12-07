@@ -59,8 +59,9 @@ what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form
 over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
 points of the line, the Fourier inversion and its instantiation at `A`, Theorem 1.1 for every line
 (`TransportLine.lean` and `TransportGeneral.lean`), and, for Theorem 1.3, the group-ring layer of its
-proof and its final congruence step (`Congruence.lean`) — and that the `p`-adic step of Theorem 1.3
-and Lemma 1.4 are not formalised. The paper claims no formal
+proof and its final congruence step (`Congruence.lean`) — and, for Theorem 1.3, the group-ring layer of its proof and its final congruence step (`Congruence.lean`)
+and the `p`-adic step at a prime (`Padic.lean`: `padic_step`, `ceil_half_le`, and `p ∤ N`) — and that the
+construction of that valuation for `Z[ζ_N]` and Lemma 1.4 are not formalised. The paper claims no formal
 verification and no peer review; the three-model reading it reports is an automated pre-review.
 Publishing (Zenodo, a DOI, a journal) is the author's step.
 
