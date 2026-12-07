@@ -1,6 +1,7 @@
 import SingerNorm.Basic
 import SingerNorm.Singer
 import SingerNorm.HasseDavenport
+import SingerNorm.HasseDavenportEven
 import SingerNorm.Trace
 import SingerNorm.Fourier
 import SingerNorm.Instantiation

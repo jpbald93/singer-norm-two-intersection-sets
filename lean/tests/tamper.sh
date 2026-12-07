@@ -18,6 +18,7 @@ SRC12=SingerNorm/Padic.lean
 SRC13=SingerNorm/ValuationZN.lean
 SRC14=SingerNorm/DedekindStep.lean
 SRC15=SingerNorm/Lemma14.lean
+SRC16=SingerNorm/HasseDavenportEven.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
@@ -33,6 +34,7 @@ cp "$SRC12" /tmp/tamper_orig12.lean
 cp "$SRC13" /tmp/tamper_orig13.lean
 cp "$SRC14" /tmp/tamper_orig14.lean
 cp "$SRC15" /tmp/tamper_orig15.lean
+cp "$SRC16" /tmp/tamper_orig16.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -48,6 +50,7 @@ before12=$(sha256sum "$SRC12" | cut -d' ' -f1)
 before13=$(sha256sum "$SRC13" | cut -d' ' -f1)
 before14=$(sha256sum "$SRC14" | cut -d' ' -f1)
 before15=$(sha256sum "$SRC15" | cut -d' ' -f1)
+before16=$(sha256sum "$SRC16" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
@@ -65,6 +68,7 @@ try() { # name, file, sed-expression
   cp /tmp/tamper_orig13.lean "$SRC13"
   cp /tmp/tamper_orig14.lean "$SRC14"
   cp /tmp/tamper_orig15.lean "$SRC15"
+  cp /tmp/tamper_orig16.lean "$SRC16"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -72,6 +76,16 @@ cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
 cp /tmp/tamper_orig4.lean "$SRC4"
+# 49. a false telescoping identity in the even-case trace
+try "wrong telescope" "$SRC16" 's/= w + w \^ (2 \^ n) := by/= w + w ^ (2 ^ n + 1) := by/'
+# 50. a wrong fibre size for d |-> d^2 + d
+try "wrong AS fibre size" "$SRC16" 's/= if c ∈ HF (n := n) (E := E) then 2 else 0 := by/= if c ∈ HF (n := n) (E := E) then 3 else 0 := by/'
+# 51. the wrong sign in T at an element of absolute trace one
+try "wrong sign (T off HF)" "$SRC16" 's/Tsum χ e₀ = - Tsum χ 0 := by/Tsum χ e₀ = Tsum χ 0 := by/'
+# 52. a dropped hypothesis in the even-case trace-fibre sum
+try "dropped hypothesis (sum_E)" "$SRC16" 's/(u : ↥(Ksub 2 n E)) (hu : u ≠ 0) :/(u : ↥(Ksub 2 n E)) :/'
+# 53. the wrong sign in the even-case Hasse--Davenport
+try "wrong sign (even assembly)" "$SRC16" 's/= - (∑ y : ↥(Ksub 2 n E), χ y \* ψ y) \^ 2 := by/= (∑ y : ↥(Ksub 2 n E), χ y * ψ y) ^ 2 := by/'
 # 1. a hole
 try "sorry" "$SRC" 's/^  rw \[h4\]$/  sorry/'
 # 2. an axiom
@@ -202,6 +216,7 @@ after12=$(sha256sum "$SRC12" | cut -d' ' -f1)
 after13=$(sha256sum "$SRC13" | cut -d' ' -f1)
 after14=$(sha256sum "$SRC14" | cut -d' ' -f1)
 after15=$(sha256sum "$SRC15" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ] && [ "$before12" = "$after12" ] && [ "$before13" = "$after13" ] && [ "$before14" = "$after14" ] && [ "$before15" = "$after15" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after16=$(sha256sum "$SRC16" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ] && [ "$before12" = "$after12" ] && [ "$before13" = "$after13" ] && [ "$before14" = "$after14" ] && [ "$before15" = "$after15" ] && [ "$before16" = "$after16" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]

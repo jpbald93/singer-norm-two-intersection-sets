@@ -5,16 +5,16 @@
 | repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
-| build | `lake build SingerNorm`: **3290 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean`, `DedekindStep.lean` and `Lemma14.lean`, the last three importing `Mathlib.RingTheory.DedekindDomain.Factorization`, `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind` and `Mathlib.Algebra.BigOperators.Group.Finset.Basic`) |
-| warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean`, `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean` and `DedekindStep.lean` add none |
-| axioms | 224 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
+| build | `lake build SingerNorm`: **3291 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean`, `DedekindStep.lean`, `Lemma14.lean` and `HasseDavenportEven.lean`, the third to last importing `Mathlib.RingTheory.DedekindDomain.Factorization`, `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind` and `Mathlib.Algebra.BigOperators.Group.Finset.Basic`) |
+| warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean`, `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean`, `DedekindStep.lean`, `Lemma14.lean` and `HasseDavenportEven.lean` add none |
+| axioms | 264 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
 | sorries | none; the gate fails on `sorry`, `admit`, `native_decide` and on the `#print axioms` escapes |
-| tamper | 48/48 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
+| tamper | 53/53 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
 
 ## Scope
 
 This tree is **partial**: it proves Lemma 1.5 in full; Lemma 1.6 in the representative form, for `E` of
-order `q^3` with `q = p^n` an arbitrary prime power; Lemma 1.7 in the case `m = 2` over odd `q`; the
+order `q^3` with `q = p^n` an arbitrary prime power; Lemma 1.7 in the case `m = 2` at every `q` (odd `q` in `HasseDavenport.lean`, `q = 2^n` in `HasseDavenportEven.lean`: the absolute trace, the telescoping identity `atr (N x/(Tr x)²) = 1`, the index-two structure of `{d² + d}` and the two inner sums, with no Artin–Schreier theory); the
 counting step of Theorem 1.1 (the trace-zero counts and the line `ℓ₁`); the Fourier inversion on a finite
 abelian group and its instantiation at `A = E^*/F_s^*`; the coefficient side `2A − B·B` with the line `B` of
 `PG(2,s)`; and, since 6 December, the Gauss sums of the chain — the division by `q − 1` in the two
@@ -53,5 +53,5 @@ that index, and `heightOneVal_algebraMap_eq_one_of_separable_minpoly` /
 `heightOneVal_eq_one_of_adjoin_eq_top` give `v_𝔭(p) = 1` at every prime over `p`. What is missing is the
 cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N` (the tree states the step for a generator `θ` of
 the ring of integers, which Mathlib identifies as `ℤ[ζ_N]` for prime-power levels only), and Lemma 1.4's
-`n-m ∣ q`; the `m = 2` case of Lemma 1.7 is proved over odd `q` only. See
+`n-m ∣ q`. The `m = 2` case of Lemma 1.7 is proved at every `q`. See
 `COVERAGE.md` and `THEOREM_11_SCOPE.md`.

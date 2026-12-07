@@ -2,15 +2,15 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3290 jobs, exit 0
-axioms        224 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3291 jobs, exit 0
+axioms        264 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        48/48 rejected, tree restored byte-identical
+tamper        53/53 rejected, tree restored byte-identical
 warnings      32 linter notices (unused-section-variable / unused-simp-argument; 15 in Basic/Singer/HasseDavenport,
               3 in Trace.lean, 9 in Transport.lean, 4 in TransportLine.lean, 1 in Instantiation.lean); no errors,
-              and none in the newer files
+              and none in HasseDavenportEven.lean or the other newer files
 scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any prime power base; Lemma 1.7
-              for m = 2 over odd q; the trace-zero counts and the line; the Fourier inversion and its
+              for m = 2 at every q (odd q, and q = 2^n via the absolute trace: HasseDavenportEven.lean); the trace-zero counts and the line; the Fourier inversion and its
               instantiation at A; the character of the norm image; the coefficient side B.B and 2A - B.B;
               the Gauss sums of the chain; the character transport; the transport of nu(l_1) into
               Z[K*/F_s*] (transCoeff = 2A - B.B); the general line (nu(c l_1) = nu(c)(2A - B.B)); the
@@ -32,6 +32,7 @@ scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any pri
               lemma14_divisibility, n - m | q in any plane of order q), but not that lemma's second
               sentence (n - m = 1) nor the instantiation of the plane at PG(2,q).
               See COVERAGE.md and THEOREM_11_SCOPE.md
+sha256        63d584149e62d5db2553d84c0ba73d69ae700891bcc6882431b4f5b422b4fe1b  SingerNorm.lean
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        8a53f262e8e9b28172810eee937338a3b5d811b3878f804a1576a8170b22bbad  SingerNorm/Coefficients.lean
 sha256        f810e8a05fceb7e951dcdc1e230311d349b978c8f872db5307a6c876e5c78108  SingerNorm/Congruence.lean
@@ -39,6 +40,7 @@ sha256        d3f9651e612f2c8c011f66798be5d2cacfcca34f0ec1cd99e721993ff7bb0b6d  
 sha256        2346c7fca337b81ae71edde0e7396cb032c2842e11a12ac89a51c8a1f75a9373  SingerNorm/Fourier.lean
 sha256        52c58f6eb89d8de047eec7ada32b1860b6d4a3529f73b422a05dc223d5114bfb  SingerNorm/GaussIdentity.lean
 sha256        9cd45946525583c0872e7672c23f4d0d9b675b7fd66cfce33d6db01e32bb4901  SingerNorm/HasseDavenport.lean
+sha256        3a479a5123753d4d646e132a7696e32a3c5b5c2bd74a58f5a99c6bbc339e9ed2  SingerNorm/HasseDavenportEven.lean
 sha256        5ed61e69450333b6e6fb8eee69ebd2a3f926b02abbaa082875b74a48d2dfcd06  SingerNorm/Instantiation.lean
 sha256        3bb0271c4af04bc1851afb9ff1e7467c5bab7e35c6a2e372416d2492ad1e9631  SingerNorm/Lemma14.lean
 sha256        ccbc9cd9a0619d64816f10d4a82af63264324940bea8760b1d3b1b9652c88c0d  SingerNorm/Padic.lean
@@ -48,5 +50,5 @@ sha256        5acf27c8f8d66a79812c7283efb75d69b43b8325e8e20cccd9aeb7e653bafcd5  
 sha256        0317ae4d3acdfa740e8a8f6c1b40181ba96908341caf5afde5f88921dcc0f1ee  SingerNorm/TransportGeneral.lean
 sha256        847b294f57a6b0a46adee3ef82720f22da4b68e4ba57b919c73208e3b5b0aa44  SingerNorm/TransportLine.lean
 sha256        69cc75c8a40061bd6bfb4824a8dd193b814141d7e15fb9bc9cc22ebe70b4b6f7  SingerNorm/ValuationZN.lean
-sha256        9b34e465f5eba416f760af2582e32085203093f43291665a19eaab17bdcb63cb  gate.sh
-sha256        45f9e768f942ac579abbb62455cb2b7611140184e1c80ed7792bb18cc48a9784  tests/tamper.sh
+sha256        e5eda3f529848f7bcc989230db3724098e30fea31435b67255ce77bfd668289f  gate.sh
+sha256        e8afa809a63c9e5e1d25c9b65002123dbaffbd029f2ff7c92da409400d50316c  tests/tamper.sh
