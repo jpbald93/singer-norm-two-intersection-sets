@@ -57,7 +57,10 @@ The theorems are proved by hand; the computer is used for enumeration and infeas
 partial Lean tree (under `lean/`) checks part of the arithmetic. Section 10 of the paper states exactly
 what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form, Lemma 1.7 for `m = 2`
 over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
-points of the line, the Fourier inversion and its instantiation at `A` — and that Theorem 1.1 and Theorem 1.3 are not formalised. The paper claims no formal
+points of the line, the Fourier inversion and its instantiation at `A`, Theorem 1.1 for every line
+(`TransportLine.lean` and `TransportGeneral.lean`), and, for Theorem 1.3, the group-ring layer of its
+proof and its final congruence step (`Congruence.lean`) — and that the `p`-adic step of Theorem 1.3
+and Lemma 1.4 are not formalised. The paper claims no formal
 verification and no peer review; the three-model reading it reports is an automated pre-review.
 Publishing (Zenodo, a DOI, a journal) is the author's step.
 

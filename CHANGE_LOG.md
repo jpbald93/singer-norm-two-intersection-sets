@@ -626,3 +626,38 @@ says exactly what is missing (Theorem 1.3). Paper 16 pages, format gate 0 fails.
 Lesson: rewriting `normElement_mul` under `Units.mk0` hits the dependent-motive wall — go through
 `Units.ext` (and `QuotientGroup.mk_mul`) instead; and the filter in `transCoeffMul_eq` needs the finset type
 written out, or `Quotient.out`'s type is an unsolved metavariable.
+
+## 26. Lean: the group-ring layer of Theorem 1.3 (7 December 2026)
+
+The user's pick on the v1.11.0 hand-back: *Formalise Theorem 1.3*.
+
+New file `Congruence.lean` (11 declarations). The proof of Theorem 1.3 works with
+`F = S·ν(ℓ₁)^{(-1)}` and `T = S·B^{(-1)}` in `Z[A]`, and the tree had no product there:
+
+- `conv` — **the product in `Z[A]`** as convolution of coefficient functions, `conv_apply`,
+  `sum_conv` (augmentation multiplicative), `conv_char` (`ψ(f·g) = ψ(f)ψ(g)`);
+- `transCoeffInv`, `lineCount` — **`F = S·ν(ℓ₁)^{(-1)}`** as a coefficient function, with
+  `lineCount_eq_count`: its coefficient at `ν(c)` is `Σ_d transCoeffMul c d · S d`, the number of points of
+  `cℓ₁` lying over `S`, i.e. `|K ∩ cℓ₁|`;
+- `char_lineCount` — **the paper's equation (2)**, `ψ(F) = -ψ(S)ψ̄(B)²` at every nontrivial character;
+- `exists_zeroOne_of_two_values` — **`F = mA + p^j X`** with `X` a `0/1` function;
+- `valuation_arithmetic` — the integer bound `max{0, j-2e+2v} + (e-v) ≥ j/2` of the proof;
+- `congruence_final` — **the last step**: from `N·T(a) ≡ |T| (mod p^f)`, `N = s²+s+1`, `|T| = |S|(s+1)` and
+  `f ≤ m`, every line count is `≡ |S| (mod p^f)` — `N ≡ s+1` because `p^f ∣ s²`, and `s+1` is a unit
+  modulo `p^f`.
+
+Not formalised, and now the only gap: the `𝔭`-adic step producing `ψ(T) ∈ p^f·O` for every prime `𝔭 | p` of
+`O = Z[ζ_N]` (which uses `p ∤ N`, so `p` is unramified), and Lemma 1.4's `n-m ∣ q`.
+
+Declaration count 176 → 187; build 3238 jobs; gate PASS (all 187 on the three standard axioms); tamper
+33/33 → 36/36 with three new defects (`conv` with the wrong product, a dropped hypothesis and a wrong
+modulus in the congruence step). `COVERAGE.md` row 22 becomes PARTIAL with the layer named, and the
+"Named gap" paragraph, `THEOREM_11_SCOPE.md`, `VERIFICATION.md`, `PIN.md` and the receipt say the same; the
+paper's §10 now states the layer and says exactly what is missing. Paper 16 pages, format gate 0 fails.
+Release `v1.12.0`.
+
+Lessons: (a) in this quotient the `⁻¹` of a *product* does not rewrite with `mul_inv_rev` + `simp`
+(`inv_inv` is not in the simp set there) — go `rw [mul_inv_rev (b⁻¹) g]` then
+`exact congrArg (fun x => g⁻¹ * x) (inv_inv b)`; (b) `ψ⁻¹ a = ψ a⁻¹` is `rw [MulChar.inv_apply_eq_inv]; simp`;
+(c) `Nat.dvd_sub` takes two arguments; (d) a tamper defect must break provability — weakening
+`f ≤ m` to `f ≤ m+1` does not, deleting the hypothesis does.

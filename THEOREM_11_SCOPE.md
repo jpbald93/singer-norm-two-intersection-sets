@@ -130,7 +130,7 @@ name the character.
    (it is `mulShift (ν c) transCoeff`), and `transCoeffMul_eq_mulShift_twoAminusBB` /
    `exists_transCoeffMul`, so `ν(cℓ₁) = ν(c)(2A − B·B)`. Theorem 1.1 for a general line is now
    machine-checked, for odd characteristic and for the additive character the chain requires.
-   Theorem 1.3 remains unformalised: it needs the valuation in `Z[ζ_N]`. What is now known, and was not before, is exactly where the difficulty sits, that the
+   Theorem 1.3 remains unformalised, but its proof is now partly in the tree: `Congruence.lean` has the group-ring layer (`conv` with `sum_conv`/`conv_char`, `lineCount` = `F = S·ν(ℓ₁)^{(-1)}` with `lineCount_eq_count` and `char_lineCount`), the writing `F = mA + p^j X`, the valuation arithmetic `max{0,j-2e+2v}+(e-v) ≥ j/2`, and the final step `congruence_final`. Missing: the `𝔭`-adic input `ψ(T) ∈ p^f O` (`p` unramified in `Z[ζ_N]` since `p ∤ N`) and Lemma 1.4's `n-m ∣ q`. What is now known, and was not before, is exactly where the difficulty sits, that the
    chain's arithmetic is correct, that every counting statement and every Gauss sum the chain needs is proved,
    that the Fourier inversion is a theorem, that `2A − B·B` is a theorem with the augmentation and the
    character values the proof requires, and that the identity of the two line sums follows from the

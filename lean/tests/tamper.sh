@@ -13,6 +13,7 @@ SRC7=SingerNorm/Coefficients.lean
 SRC8=SingerNorm/GaussIdentity.lean
 SRC9=SingerNorm/TransportLine.lean
 SRC10=SingerNorm/TransportGeneral.lean
+SRC11=SingerNorm/Congruence.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
@@ -23,6 +24,7 @@ cp "$SRC7" /tmp/tamper_orig7.lean
 cp "$SRC8" /tmp/tamper_orig8.lean
 cp "$SRC9" /tmp/tamper_orig9.lean
 cp "$SRC10" /tmp/tamper_orig10.lean
+cp "$SRC11" /tmp/tamper_orig11.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -33,6 +35,7 @@ before7=$(sha256sum "$SRC7" | cut -d' ' -f1)
 before8=$(sha256sum "$SRC8" | cut -d' ' -f1)
 before9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 before10=$(sha256sum "$SRC10" | cut -d' ' -f1)
+before11=$(sha256sum "$SRC11" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
@@ -45,6 +48,7 @@ try() { # name, file, sed-expression
   cp /tmp/tamper_orig8.lean "$SRC8"
   cp /tmp/tamper_orig9.lean "$SRC9"
   cp /tmp/tamper_orig10.lean "$SRC10"
+  cp /tmp/tamper_orig11.lean "$SRC11"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -119,6 +123,12 @@ try "wrong shift direction" "$SRC10" 's/^  fun a => f (g⁻¹ \* a)$/  fun a => 
 try "wrong shift character factor" "$SRC10" 's/ψ a = ψ g \* ∑ a, (f a : ℂ) \* ψ a := by/ψ a = ψ g ^ 2 * ∑ a, (f a : ℂ) * ψ a := by/'
 # 33. a dropped hypothesis in the general line
 try "dropped hypothesis (general line)" "$SRC10" 's/^theorem transCoeffMul_eq_mulShift_twoAminusBB (hcard : Nat.card E = p \^ (6 \* m)) (hp2 : p ≠ 2)$/theorem transCoeffMul_eq_mulShift_twoAminusBB (hcard : Nat.card E = p ^ (6 * m))/'
+# 34. the wrong product in the group ring
+try "wrong group-ring product" "$SRC11" 's/^  fun a => ∑ b, f b \* g (b⁻¹ \* a)$/  fun a => ∑ b, f b * g (a * b)/'
+# 35. a dropped hypothesis in the final congruence step
+try "dropped hypothesis (congruence)" "$SRC11" 's/ (hfm : f ≤ m)$//'
+# 36. the congruence step concluding at the wrong modulus
+try "wrong modulus (congruence)" "$SRC11" 's/    ∀ a, ((T a : ℤ) : ZMod (p \^ f)) = (((∑ b, S b : ℤ)) : ZMod (p \^ f)) := by/    ∀ a, ((T a : ℤ) : ZMod (p \^ (f + 1))) = (((∑ b, S b : ℤ)) : ZMod (p \^ f)) := by/'
 cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
@@ -129,6 +139,7 @@ cp /tmp/tamper_orig7.lean "$SRC7"
 cp /tmp/tamper_orig8.lean "$SRC8"
 cp /tmp/tamper_orig9.lean "$SRC9"
 cp /tmp/tamper_orig10.lean "$SRC10"
+cp /tmp/tamper_orig11.lean "$SRC11"
 after=$(sha256sum "$SRC" | cut -d' ' -f1)
 after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -139,6 +150,7 @@ after7=$(sha256sum "$SRC7" | cut -d' ' -f1)
 after8=$(sha256sum "$SRC8" | cut -d' ' -f1)
 after9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 after10=$(sha256sum "$SRC10" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after11=$(sha256sum "$SRC11" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]

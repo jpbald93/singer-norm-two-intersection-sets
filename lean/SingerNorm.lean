@@ -9,3 +9,4 @@ import SingerNorm.GaussIdentity
 import SingerNorm.Transport
 import SingerNorm.TransportLine
 import SingerNorm.TransportGeneral
+import SingerNorm.Congruence
