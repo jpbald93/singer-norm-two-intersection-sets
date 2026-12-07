@@ -5,11 +5,11 @@ authors:
   - family-names: Bald
     given-names: Josh
     orcid: "https://orcid.org/0009-0002-1317-6489"
-date-released: 2026-12-06
+date-released: 2026-12-07
 repository-code: "https://github.com/jpbald93/singer-norm-two-intersection-sets"
 license: CC-BY-4.0
 type: software
 abstract: >-
   The deposit of a paper on the norm image of a line of PG(2,s^2), the H-invariant two-intersection
   sets, and the exclusion of collineations of order s^2-s+1 for sets of type (m,m+s) in PG(3,s^2),
-  with the records of its novelty gate, its three-model pre-review and its computations.
+  with the records of its novelty gate, its pre-review, its Lean tree and layers 10-15, and its computations.

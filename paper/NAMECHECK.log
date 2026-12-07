@@ -1,0 +1,87 @@
+## modules
+ok    Coefficients.lean
+ok    Trace.lean
+ok    HasseDavenportEven.lean
+ok    GaussIdentity.lean
+ok    Transport.lean
+ok    TransportLine.lean
+ok    TransportGeneral.lean
+ok    Congruence.lean
+ok    Padic.lean
+ok    ValuationZN.lean
+ok    DedekindStep.lean
+ok    Lemma14.lean
+
+## identifiers (54)
+ok    hasse_davenport_two_even                             lean/SingerNorm/HasseDavenportEven.lean:724  (SingerNorm.SingerNorm.hasse_davenport_two_even)
+ok    sum_orbits_eq_gauss_div                              lean/SingerNorm/GaussIdentity.lean:198  (SingerNorm.SingerNorm.sum_orbits_eq_gauss_div)
+ok    sum_line_E                                           lean/SingerNorm/GaussIdentity.lean:264  (SingerNorm.SingerNorm.sum_line_E)
+ok    sum_line_K                                           lean/SingerNorm/GaussIdentity.lean:249  (SingerNorm.SingerNorm.sum_line_K)
+ok    card_Ksub_cubic                                      lean/SingerNorm/GaussIdentity.lean:51  (SingerNorm.SingerNorm.card_Ksub_cubic)
+ok    line_sum_identity                                    lean/SingerNorm/GaussIdentity.lean:281  (SingerNorm.SingerNorm.line_sum_identity)
+ok    chiTransport                                         lean/SingerNorm/Transport.lean:80  (SingerNorm.SingerNorm.chiTransport)
+ok    normE_surjective                                     lean/SingerNorm/Transport.lean:112  (SingerNorm.SingerNorm.normE_surjective)
+ok    chiTransport_ne_one                                  lean/SingerNorm/Transport.lean:147  (SingerNorm.SingerNorm.chiTransport_ne_one)
+ok    chiTransport_trivial                                 lean/SingerNorm/Transport.lean:172  (SingerNorm.SingerNorm.chiTransport_trivial)
+ok    psiTransport                                         lean/SingerNorm/Transport.lean:212  (SingerNorm.SingerNorm.psiTransport)
+ok    psiTransport_factors                                 lean/SingerNorm/Transport.lean:344  (SingerNorm.SingerNorm.psiTransport_factors)
+ok    gauss_transport                                      lean/SingerNorm/Transport.lean:389  (SingerNorm.SingerNorm.gauss_transport)
+ok    line_sum_identity_transport                          lean/SingerNorm/Transport.lean:416  (SingerNorm.SingerNorm.line_sum_identity_transport)
+ok    chiField                                             lean/SingerNorm/TransportLine.lean:32  (SingerNorm.SingerNorm.chiField)
+ok    normClass                                            lean/SingerNorm/TransportLine.lean:121  (SingerNorm.SingerNorm.normClass)
+ok    transCoeff                                           lean/SingerNorm/TransportLine.lean:151  (SingerNorm.SingerNorm.transCoeff)
+ok    transCoeff_char_twoAminusBB                          lean/SingerNorm/TransportLine.lean:255  (SingerNorm.SingerNorm.transCoeff_char_twoAminusBB)
+ok    lineB_sum                                            lean/SingerNorm/TransportLine.lean:220  (SingerNorm.SingerNorm.lineB_sum)
+ok    transCoeff_aug                                       lean/SingerNorm/TransportLine.lean:275  (SingerNorm.SingerNorm.transCoeff_aug)
+ok    transCoeff_eq_twoAminusBB                            lean/SingerNorm/TransportLine.lean:300  (SingerNorm.SingerNorm.transCoeff_eq_twoAminusBB)
+ok    sum_mulShift                                         lean/SingerNorm/TransportGeneral.lean:49  (SingerNorm.SingerNorm.sum_mulShift)
+ok    mulShift_char                                        lean/SingerNorm/TransportGeneral.lean:62  (SingerNorm.SingerNorm.mulShift_char)
+ok    normClass_mul                                        lean/SingerNorm/TransportGeneral.lean:94  (SingerNorm.SingerNorm.normClass_mul)
+ok    transCoeffMul                                        lean/SingerNorm/TransportGeneral.lean:109  (SingerNorm.SingerNorm.transCoeffMul)
+ok    transCoeffMul_eq                                     lean/SingerNorm/TransportGeneral.lean:118  (SingerNorm.SingerNorm.transCoeffMul_eq)
+ok    transCoeffMul_eq_mulShift_twoAminusBB                lean/SingerNorm/TransportGeneral.lean:146  (SingerNorm.SingerNorm.transCoeffMul_eq_mulShift_twoAminusBB)
+ok    exists_transCoeffMul                                 lean/SingerNorm/TransportGeneral.lean:159  (SingerNorm.SingerNorm.exists_transCoeffMul)
+ok    conv                                                 lean/SingerNorm/Congruence.lean:37  (SingerNorm.SingerNorm.conv)
+ok    sum_conv                                             lean/SingerNorm/Congruence.lean:45  (SingerNorm.SingerNorm.sum_conv)
+ok    conv_char                                            lean/SingerNorm/Congruence.lean:61  (SingerNorm.SingerNorm.conv_char)
+ok    lineCount                                            lean/SingerNorm/Congruence.lean:125  (SingerNorm.SingerNorm.lineCount)
+ok    lineCount_eq_count                                   lean/SingerNorm/Congruence.lean:132  (SingerNorm.SingerNorm.lineCount_eq_count)
+ok    char_lineCount                                       lean/SingerNorm/Congruence.lean:159  (SingerNorm.SingerNorm.char_lineCount)
+ok    exists_zeroOne_of_two_values                         lean/SingerNorm/Congruence.lean:91  (SingerNorm.SingerNorm.exists_zeroOne_of_two_values)
+ok    congruence_final                                     lean/SingerNorm/Congruence.lean:205  (SingerNorm.SingerNorm.congruence_final)
+ok    padic_step                                           lean/SingerNorm/Padic.lean:99  (SingerNorm.SingerNorm.padic_step)
+ok    padic_step_core                                      lean/SingerNorm/Padic.lean:67  (SingerNorm.SingerNorm.padic_step_core)
+ok    padic_step_div                                       lean/SingerNorm/Padic.lean:110  (SingerNorm.SingerNorm.padic_step_div)
+ok    ceil_half_le                                         lean/SingerNorm/Padic.lean:123  (SingerNorm.SingerNorm.ceil_half_le)
+ok    not_p_dvd_card                                       lean/SingerNorm/Padic.lean:29  (SingerNorm.SingerNorm.not_p_dvd_card)
+ok    card_coprime_p                                       lean/SingerNorm/Padic.lean:45  (SingerNorm.SingerNorm.card_coprime_p)
+ok    heightOneVal                                         lean/SingerNorm/ValuationZN.lean:53  (SingerNorm.SingerNorm.heightOneVal)
+ok    heightOneVal_mul                                     lean/SingerNorm/ValuationZN.lean:59  (SingerNorm.SingerNorm.heightOneVal_mul)
+ok    heightOneVal_nonneg                                  lean/SingerNorm/ValuationZN.lean:77  (SingerNorm.SingerNorm.heightOneVal_nonneg)
+ok    padic_step_dedekind                                  lean/SingerNorm/ValuationZN.lean:93  (SingerNorm.SingerNorm.padic_step_dedekind)
+ok    separable_cyclotomic_zmod                            lean/SingerNorm/ValuationZN.lean:32  (SingerNorm.SingerNorm.separable_cyclotomic_zmod)
+ok    ramificationIdx_eq_one_of_separable_minpoly          lean/SingerNorm/DedekindStep.lean:102  (SingerNorm.SingerNorm.ramificationIdx_eq_one_of_separable_minpoly)
+ok    multiplicity_eq_one_of_mem_normalizedFactors_squarefree lean/SingerNorm/DedekindStep.lean:81  (SingerNorm.SingerNorm.multiplicity_eq_one_of_mem_normalizedFactors_squarefree)
+ok    count_coe_eq_count_normalizedFactors                 lean/SingerNorm/DedekindStep.lean:40  (SingerNorm.SingerNorm.count_coe_eq_count_normalizedFactors)
+ok    heightOneVal_eq_ramificationIdx                      lean/SingerNorm/DedekindStep.lean:59  (SingerNorm.SingerNorm.heightOneVal_eq_ramificationIdx)
+ok    heightOneVal_algebraMap_eq_one_of_separable_minpoly  lean/SingerNorm/DedekindStep.lean:122  (SingerNorm.SingerNorm.heightOneVal_algebraMap_eq_one_of_separable_minpoly)
+ok    heightOneVal_eq_one_of_adjoin_eq_top                 lean/SingerNorm/DedekindStep.lean:148  (SingerNorm.SingerNorm.heightOneVal_eq_one_of_adjoin_eq_top)
+ok    lemma14_divisibility                                 lean/SingerNorm/Lemma14.lean:181  (SingerNorm.SingerNorm.Plane.lemma14_divisibility)
+
+## not checked (file paths, prose, commands, 16)
+skip  classify_H.py
+skip  REVIEW_TRIAGE.md
+skip  CHANGE_LOG.md
+skip  lean/
+skip  sorry
+skip  mulShift g f
+skip  mulShift (nu c) transCoeff
+skip  lean/COVERAGE.md
+skip  code/
+skip  data/
+skip  logs/
+skip  check/
+skip  CHANGES.md
+skip  backup/
+
+12 module name(s), 54 identifier(s), 0 failure(s).

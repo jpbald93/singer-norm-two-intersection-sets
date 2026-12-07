@@ -185,3 +185,39 @@ the deposit's text is the text Astra's round 3 and Opus 5.5's round 4 (§6) prod
 author accepted. The absence of a report is not evidence that the text is clean; the two reviews that did
 report (§§5–6) and the fresh round-2 read (§3) are the review evidence this deposit has. If the task
 reports later, its findings will be triaged in this section and, if any is right, the deposit re-tagged.
+
+## 8. Round 6 — Opus 5.5 on the paper and the record set (7 December 2026)
+
+Commissioned for the v1.19.0 pass. Two dispatches: **task #32** to the *Research Opus* agent
+(`claude-opus-5-5`), blind, on the v1.18.0 tag — **no report**: the task was still running, with no
+output beyond its opening line, ninety minutes after it started and at the moment this deposit was cut
+(the third such attempt on this paper; see §4 and §7). And a second, independent read by the
+*Claude* agent (`claude-opus-5-5`) on the v1.19.0 candidate plus `VERIFICATION.md` and
+`LAYER14_RESTATEMENT_AUDIT.md`, blind to every earlier review — **twelve findings** (3 MAJOR, 6 MINOR,
+3 NIT), verdict *minor revision*. Its report is `reviews/REVIEW_ROUND6_OPUS55.md`.
+
+Its mathematics check is a positive result worth recording: it re-derived the conic and tangent
+bijection of Theorem 4, the case split and the division by `N` of Theorem 5, Lemma 6's `n−m = 1` case,
+Lemma 7 for all `c`, the Hermitian-form converse of Theorem 8, the Sylow and parameter arguments of
+Corollary 9, Lemma 10's algebra (`|X| = 50`, residues `{2,5,8}`), the projection bounds, the planar
+sizes 2912 and 2993, and it recomputed from fresh primitive polynomials the intersection numbers of
+`ν⁻¹(S)` for `s = 4, 7, 9, 16, 25`, all matching the paper.
+
+| id | finding | severity | disposition |
+|---|---|---|---|
+| R1 | Lean claims outrun the tree: "Lemma 2.1 in full" (the codomain and surjectivity are not there), "Theorem 2.4 for every line" (only the trace-zero `B`), no conic counterpart, and the record claiming a paper sentence that had not been written | MAJOR | **Applied.** §10 now says "up to the codomain", adds the trace-zero-`B` and `2A−(bB₀)² = b²(2A−B₀²)` shift and "the conic description is not formalised"; §1.3 says the divisibility holds in any plane of order `q`, hence in `PG(2,q)`; the acknowledgements' count sentence says "in group-ring form"; `LAYER14`'s F2 disposition now records what was actually done |
+| R2 | The exceptions are not sporadic: for `s = t²` the Baer subplane `U` (order `t²+t+1`) gives `ν⁻¹(aU)` of type `(t+1, s+t+1)` for every square `s` — with `(3,7)` at `s=4`, `(4,13)` at `s=9`, `(5,21)` at `s=16`, `(6,31)` at `s=25`, `(9,73)` at `s=64` — so the `s=4` and `s=9` examples are the subfield family, and the `s=16,25,64` index-3 sets are a second family | MAJOR | **Open for the author — a new proposition.** It adds a statement to the paper and rewrites the abstract's and §13's account of the exceptions. The referee gives a five-line proof and numerical confirmation; it is not applied here because this pass may not change the mathematics (the brief's rule) and because the claim has not been verified on this machine. It is the first item of the next round |
+| R3 | The index-3 family's two-weight property is the classical semiprimitive case (Baumert–McEliece; one of the two infinite families in Schmidt–White), not an empirical pattern; the novelty should be narrowed to Theorem 5, Theorem 8 and the applications | MAJOR | **Open for the author.** A novelty-scope judgement on §12 and Remark 6(4); recorded, not applied |
+| R4 | §7's "A planar set of type (m,n) in PG(2,s²) has m(s²+s+1) or n(s²−s+1) points [Bal26]" is supported only by an unrefereed self-citation, and needs `(m,n)` restricted to the Tallini Scafati values | MINOR | **Open**: the three-line proof should be added; not applied here (it is proof text for a statement this pass may not touch) |
+| R5 | §7's appeal to Lemma 7 should quote the count `(q+1)|K∩π| = c(q²+q+1)` and `gcd(q+1,q²+q+1)=1` | NIT | **Applied** |
+| R6 | §8's reduction assumes `2A − B'·B'` for a `B'` attached to the same primitive element (`a = 1`); for an independently chosen difference set it holds only up to a multiplier | MINOR | **Applied** ("the trace-zero Singer difference set `B'` attached to the same primitive element … with `a = 1`") |
+| R7 | The even-`s` form is claimed as a result (abstract, §1.2, §12) but appears only in Remark 4(4), not in Theorem 4 | MINOR | **Open for the author**: adding it to Theorem 4 changes a numbered statement. The remark's proof is in the paper and the referee calls it correct; the gap is where the result is stated |
+| R8 | The paper numbers its statements 1–11, `VERIFICATION.md` uses the draft numbers 1.1–1.7, the layer records use the printed 2.x numbers | MINOR | **Applied**: a concordance line now opens `VERIFICATION.md` §8, and `lean/COVERAGE.md` carried one already |
+| R9 | §10–§11 are pipeline documentation (a fifth of the paper) and belong in the deposit; §10 also says the search result "is the two lists of Section 12", which has prose, not lists | MINOR | **Recorded, not applied**: cutting a fifth of the paper is the author's editorial decision; the "two lists" sentence is fixed to "the two paragraphs" |
+| R10 | Proposition 11 is computational and unlabelled as such in its statement | MINOR | **Applied**: "Proposition (The case `s = 9`, computer-assisted)" |
+| R11 | Notation: `ψ` used for additive and multiplicative characters; `q` reintroduced in §5; `g_{E,N}` undefined before use; `Ext`/`Int` defined after the theorem | NIT | **Recorded, not applied**: each is a house convention in this series (definitions after the statement), and touching them risks the layout for no mathematical gain |
+| R12 | The abstract's "twice PG(2,s) minus B·B" holds only up to the translate `a` | NIT | **Applied**: "a translate of twice `PG(2,s)` minus `B·B` for a line `B`" |
+
+Nothing in R1–R12 changes a numbered statement's content, and the four items left open (R2, R3, R4, R7)
+are exactly the ones that would. The verdict *minor revision* stands for the next round, not for this
+one: the text shipped at v1.19.0 is the text with R1, R5, R6, R8, R10 and R12 applied.

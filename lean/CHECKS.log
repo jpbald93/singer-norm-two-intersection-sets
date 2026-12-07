@@ -1,0 +1,112 @@
+@SingerNorm.transCoeff_eq_twoAminusBB : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [inst_2 : DecidableEq E]
+  {p m : ℕ} [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p] (hcard : Nat.card E = p ^ (6 * m)),
+  p ≠ 2 →
+    ∀ (ψa : AddChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+      ψa ≠ 0 →
+        SingerNorm.FactorsThroughTrace ⋯ ψa →
+          SingerNorm.transCoeff hcard = SingerNorm.twoAminusBB (SingerNorm.lineB p m ↥(SingerNorm.Ksub p (3 * m) E))
+@SingerNorm.transCoeffMul_eq_mulShift_twoAminusBB : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] {p m : ℕ} [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p]
+  (hcard : Nat.card E = p ^ (6 * m)),
+  p ≠ 2 →
+    ∀ (c : Eˣ) (ψa : AddChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+      ψa ≠ 0 →
+        SingerNorm.FactorsThroughTrace ⋯ ψa →
+          SingerNorm.transCoeffMul hcard c =
+            SingerNorm.mulShift (SingerNorm.normClass hcard c)
+              (SingerNorm.twoAminusBB (SingerNorm.lineB p m ↥(SingerNorm.Ksub p (3 * m) E)))
+@SingerNorm.exists_transCoeffMul : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [inst_2 : DecidableEq E]
+  {p m : ℕ} [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p] (hcard : Nat.card E = p ^ (6 * m)),
+  p ≠ 2 →
+    ∀ (c : Eˣ) (ψa : AddChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+      ψa ≠ 0 →
+        SingerNorm.FactorsThroughTrace ⋯ ψa →
+          ∃ a,
+            SingerNorm.transCoeffMul hcard c =
+              SingerNorm.mulShift a (SingerNorm.twoAminusBB (SingerNorm.lineB p m ↥(SingerNorm.Ksub p (3 * m) E)))
+@SingerNorm.Plane.lemma14_divisibility : ∀ {q : ℕ} (PP : SingerNorm.Plane q),
+  0 < q →
+    ∀ {m n : ℕ},
+      m < n →
+        ∀ (K : Finset PP.Point),
+          (∀ (l : PP.Line), (PP.hit K l).card = m ∨ (PP.hit K l).card = n) →
+            (∃ l, (PP.hit K l).card = m) → (∃ l, (PP.hit K l).card = n) → n - m ∣ q
+@SingerNorm.singer_sum : ∀ {p n : ℕ} {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [inst_2 : DecidableEq E]
+  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p] (hcard : Nat.card E = p ^ (3 * n)) (χ : MulChar E ℂ)
+  (ψ : AddChar E ℂ),
+  SingerNorm.FactorsThroughTrace hcard ψ →
+    χ ≠ 1 →
+      (∀ c ∈ SingerNorm.Kset p n E, c ≠ 0 → χ c = 1) →
+        (∑ x, if SingerNorm.tr3 p n x = 0 then χ x else 0) = (↑(p ^ n) - 1) / ↑(p ^ n) * SingerNorm.gauss χ ψ
+@SingerNorm.hasse_davenport_two : ∀ {p n : ℕ} {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [DecidableEq E]
+  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p],
+  p ≠ 2 →
+    ∀ (hcard : Nat.card E = (p ^ n) ^ 2) (χ : MulChar ↥(SingerNorm.Ksub p n E) ℂ),
+      χ ≠ 1 →
+        ∀ (ψ : AddChar ↥(SingerNorm.Ksub p n E) ℂ),
+          ∑ x, χ (SingerNorm.normToK hcard x) * ψ (SingerNorm.trToK hcard x) = -(∑ y, χ y * ψ y) ^ 2
+@SingerNorm.hasse_davenport_two_even : ∀ {n : ℕ} {E : Type u_1} [inst : Field E] [inst_1 : Fintype E]
+  [inst_2 : CharP E 2] (hcard : Nat.card E = (2 ^ n) ^ 2) (χ : MulChar ↥(SingerNorm.Ksub 2 n E) ℂ),
+  χ ≠ 1 →
+    ∀ (ψ : AddChar ↥(SingerNorm.Ksub 2 n E) ℂ),
+      ∑ x, χ (SingerNorm.normToK hcard x) * ψ (SingerNorm.trToK hcard x) = -(∑ y, χ y * ψ y) ^ 2
+@SingerNorm.card_H : ∀ {E : Type u_1} [inst : Field E] [Fintype E] (s : ℕ),
+  2 ≤ s → Nat.card E = s ^ 6 → Nat.card ↥(SingerNorm.H s) = s ^ 2 - s + 1
+@SingerNorm.mem_fibre_iff : ∀ {E : Type u_1} [inst : Field E] {s : ℕ} (x : Eˣ) (y : Eˣ ⧸ SingerNorm.Lunits s),
+  (SingerNorm.nuBar s) y = (SingerNorm.nuBar s) ↑x ↔ ∃ h ∈ SingerNorm.H s, y = ↑x * h
+@SingerNorm.nuBar : {E : Type u_1} → [inst : Field E] → (s : ℕ) → Eˣ ⧸ SingerNorm.Lunits s →* Eˣ ⧸ SingerNorm.Aunits s
+@SingerNorm.card_line_E : ∀ {p : ℕ} {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [DecidableEq E]
+  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p] {m : ℕ},
+  Nat.card E = p ^ (6 * m) →
+    ∀ [DecidableEq E],
+      Nat.card
+          (MulAction.orbitRel.Quotient (↥(SingerNorm.unitsPow p (2 * m))) (SingerNorm.TraceZeroUnits p (2 * m) E)) =
+        p ^ (2 * m) + 1
+@SingerNorm.card_lineB : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] {p m : ℕ}
+  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP K p],
+  Nat.card K = p ^ (3 * m) → (SingerNorm.lineB p m K).card = p ^ m + 1
+@SingerNorm.card_quotient : ∀ {K : Type u_1} [inst : Field K] [Fintype K] [DecidableEq K] {p m : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p], Nat.card K = p ^ (3 * m) → Nat.card (Kˣ ⧸ SingerNorm.unitsPow p m) = (p ^ m) ^ 2 + p ^ m + 1
+@SingerNorm.congruence_final : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] {p m : ℕ}
+  [inst_2 : Fact (Nat.Prime p)] [inst_3 : CharP E p] (f : ℕ),
+  1 ≤ m →
+    1 ≤ f →
+      f ≤ m →
+        ∀ (S T : (↥(SingerNorm.Ksub p (3 * m) E))ˣ ⧸ SingerNorm.unitsPow p m → ℤ),
+          ∑ a, T a = (∑ b, S b) * (↑p ^ m + 1) →
+            (∀ (a : (↥(SingerNorm.Ksub p (3 * m) E))ˣ ⧸ SingerNorm.unitsPow p m),
+                ↑(↑p ^ (2 * m) + ↑p ^ m + 1) * ↑(T a) = ↑(∑ b, T b)) →
+              ∀ (a : (↥(SingerNorm.Ksub p (3 * m) E))ˣ ⧸ SingerNorm.unitsPow p m), ↑(T a) = ↑(∑ b, S b)
+@SingerNorm.padic_step : ∀ {L : Type u_1} [inst : CommMonoid L] (v : L → ℤ),
+  (∀ (x y : L), v (x * y) = v x + v y) →
+    ∀ {ψS ψB ψB' : L} {e j : ℤ}, j ≤ v (ψS * ψB' * ψB') → v ψB + v ψB' = e → 0 ≤ v ψS → v (ψS * ψB') ≥ (j + 1) / 2
+@SingerNorm.line_sum_identity_transport : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] {p m : ℕ} [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p]
+  (hcard : Nat.card E = p ^ (6 * m)),
+  p ≠ 2 →
+    ∀ (χ : MulChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+      χ ≠ 1 →
+        (∀ c ∈ SingerNorm.Kset p m ↥(SingerNorm.Ksub p (3 * m) E), c ≠ 0 → χ c = 1) →
+          ∀ (ψ : AddChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+            ψ ≠ 0 →
+              SingerNorm.FactorsThroughTrace ⋯ ψ →
+                ∑ q, (SingerNorm.chiTransport hcard χ) ↑↑(Quotient.out q) = -(∑ q, χ ↑↑(Quotient.out q)) ^ 2
+@SingerNorm.transCoeff_char_twoAminusBB : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] {p m : ℕ} [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p]
+  (hcard : Nat.card E = p ^ (6 * m)),
+  p ≠ 2 →
+    ∀ (ψ : MulChar ((↥(SingerNorm.Ksub p (3 * m) E))ˣ ⧸ SingerNorm.unitsPow p m) ℂ),
+      ψ ≠ 1 →
+        ∀ (ψa : AddChar ↥(SingerNorm.Ksub p (3 * m) E) ℂ),
+          ψa ≠ 0 →
+            SingerNorm.FactorsThroughTrace ⋯ ψa →
+              ∑ a, ↑(SingerNorm.transCoeff hcard a) * ψ a =
+                -(∑ y ∈ SingerNorm.lineB p m ↥(SingerNorm.Ksub p (3 * m) E), ψ y) ^ 2
+@SingerNorm.transCoeff_aug : ∀ {E : Type u_1} [inst : Field E] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {p m : ℕ}
+  [inst_3 : Fact (Nat.Prime p)] [inst_4 : CharP E p] (hcard : Nat.card E = p ^ (6 * m)),
+  ∑ a, SingerNorm.transCoeff hcard a = ↑(p ^ (2 * m)) + 1
+@SingerNorm.eq_twoAminusBB : ∀ {A : Type u_1} [inst : CommGroup A] [inst_1 : Fintype A] (B : Finset A) (f : A → ℤ),
+  ∑ a, f a = 2 * ↑(Nat.card A) - ↑B.card * ↑B.card →
+    (∀ (ψ : MulChar A ℂ), ψ ≠ 1 → ∑ a, ↑(f a) * ψ a = -(∑ y ∈ B, ψ y) ^ 2) → f = SingerNorm.twoAminusBB B
+@SingerNorm.eq_of_fourier_eq_int : ∀ {A : Type u_1} [inst : CommGroup A] [inst_1 : Fintype A] (f g : A → ℤ),
+  (∀ (χ : MulChar A ℂ), χ ≠ 1 → ∑ a, ↑(f a) * χ a = ∑ a, ↑(g a) * χ a) → ∑ a, f a = ∑ a, g a → f = g

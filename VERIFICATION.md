@@ -1,10 +1,13 @@
 # VERIFICATION — what was run, what was re-run, and what was not
 
-This paper has a **partial Lean development**, described in §7, and makes no claim of full formal
-verification. The fifteen-layer Lean battery of the series therefore does not apply: layers 4–15
-presuppose a tree that proves the paper's numbered statements, and this one proves the statements §7
-lists and no others. Nothing in this record or in the paper says that a theorem of the paper is
-machine-checked when it is not. What was verified is the mathematics by reading, the literature by
+This paper has a **partial Lean development**, described in §8, and makes no claim of full formal
+verification. Layers 4–9 of the series' fifteen-layer battery presuppose a tree that proves the paper's
+numbered statements, and this one proves the statements §8 lists and no others; those six layers are
+waived, and §5 records the waiver. Layers 10–15 do not presuppose a complete tree, and they **were** run,
+on the formalised part and per declaration: definition bridges (10), name and line anchors (11), the
+prose read against the code (12), a blind re-statement (13), the declaration-by-declaration audit (14)
+and the claim-by-claim comparison with the sources (15). Nothing in this record or in the paper says that
+a theorem of the paper is machine-checked when it is not. What was verified is the mathematics by reading, the literature by
 search, every number by re-running the archive's own programs, and the part of the Lean tree that §7
 describes, by its own gate and axiom audit.
 
@@ -16,7 +19,7 @@ describes, by its own gate and axiom audit.
 | 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
 | 3 formalisation | `lean/`, `lean/COVERAGE.md`, `lean/PIN.md` | a partial tree: 264 declarations, gate PASS, no `sorry`, three standard axioms; §7 says statement by statement what it proves |
 | 4 battery | `lean/gate.sh`, `lean/tests/tamper.sh` | the parts that apply to a partial tree: gate, axiom audit, forbidden-token scan, 48 planted defects rejected; layers 4–15 not applied (no tree for the paper's statements) |
-| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 17 pages, 13 numbered sections, 249-word abstract, 20 references, 0 format fails |
+| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 19 pages, 14 numbered sections, 249-word abstract, 20 references, 0 format fails |
 | 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
 | 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
 
@@ -62,34 +65,75 @@ ones, not the ones the paper's CP-SAT run used.
    (id 15561382), and the paper's Acknowledgements now say so at exactly that strength and no more; the
    layers, the Lean tree and peer review are excluded in the same sentence.
 
-## 5. The format gate
+## 5. The fifteen layers
+
+The series checks a paper in fifteen layers. The six that presuppose a complete tree are waived here and
+the waiver is recorded rather than implied; the six that do not were run on the formalised part. The
+paper's §11 summarises the same list for a reader; this is the record.
+
+| layer | run? | result | record |
+|---|---|---|---|
+| 1 build | yes | `lake build SingerNorm` at `ed6783d`: 3291 jobs, exit 0 | `lean/BUILD.log` |
+| 2 no hole | yes | no `sorry`/`admit`/`native_decide` in `SingerNorm/` | `lean/gate.sh` |
+| 3 axioms | yes | 264 declarations, each with one `#print axioms` report, all on the three standard axioms | `lean/AXIOMS.log` |
+| 4 hypotheses used | **no — waived** | presupposes the paper's statements in the tree | — |
+| 5 conclusion used | **no — waived** | same | — |
+| 6 forbidden constructs | **no — waived** | the gate's token scan is a heuristic, not this layer | — |
+| 7 tamper | **no — waived** | the gate's 53 planted defects test the gate, not each proof | — |
+| 8 mutation | **no — waived** | presupposes the paper's statements in the tree | — |
+| 9 contradiction | **no — waived** | same | — |
+| 10 definition bridges | yes | 14 definitions bridged, 3 narrowings found, none that changes a sentence | `LAYER10_BRIDGES.md` |
+| 11 name / line anchors | yes (names; no line anchors exist in this paper) | 12 modules, 54 declaration names, 0 failures | `paper/NAMECHECK.log`, `LAYER11_ANCHORS.md` |
+| 12 prose against code | yes | the counts of §10 corrected: 264 gated of 267 declarations; Theorem 2.4 for odd `s` | §10 of the paper |
+| 13 blind re-statement | yes, **not kernel-checked** | 11 restatements by a writer with the prose alone; 1 same, 4 narrower, 6 unpaired | `LAYER13_COMPARISON.md` |
+| 14 restatement audit | yes | 267 declarations: 122 same, 10 narrower, 135 support, 0 stronger/different/orphan | `LAYER14_RESTATEMENT_AUDIT.md` |
+| 15 claims against sources | yes | 18 claims; 2 wording corrections; the two blind spots closed by a second pass | `LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md` |
+
+Two things the table makes plain and the paper should not be read without. Layer 13 is at **reduced
+strength**: the skill's instrument is a Lean comparison of the blind statements with the real ones, and
+the blind writer had no Lean, so the comparison is textual against the `#check`ed signatures. And layers
+10–15 say nothing about the hand proofs of §3–§8: they establish that the Lean statements say what the
+paper says where they exist, that the names are real and that the claims are sourced.
+
+## 6. The format gate
 
 `paper/check_paper_format.py` is the reimplementation of the lost `check_paper_format.py` (spec gap G1),
 adapted for a paper with a partial Lean tree: it keeps the house checks and the "the paper claims no
 machine or formal verification" check, and it requires the hand-check clause to be **present**, at the
 strength the author confirmed (2026-12-06T19:58Z, id 15561382). Its last run (`FORMAT_CHECK.log`) reports
-14 rows, 0 fails: no version token, abstract 249 words, 13 numbered sections, 20 references, 17 pages,
+15 rows, 0 fails: no version token, abstract 249 words, 14 numbered sections, 20 references, 19 pages,
 title 100 characters, no claim of formal verification, no claim of peer review, hand-check clause present,
-AI paragraph present (151 words), no placeholders, no unresolved references, no missing glyphs, and no
-`Undefined control sequence` in the log — the last row was added in this round, because xelatex in
+AI paragraph present (172 words), no placeholders, no unresolved references, no missing glyphs, and no
+`Undefined control sequence` in the log — the last row was added at v1.17.0, because xelatex in
 nonstopmode skips an undefined macro and prints the PDF without it, which is how §10's `\Q` went missing.
 
-## 6. The deposit, verified the way a reader would
+**The house checker, and its one known false positive (v1.19.0).** The AFM house checker
+(`.claude/skills/afm-paper-format/scripts/check_paper_format.py`, run with `--final --lean-tree lean
+--pdf paper.pdf`) reports **one** failure and one warning. The failure is a false positive: the paper
+cites two artefacts by their own version labels — `v1.0.1` of [Bal26] and `v1.0.1` of [Mar26] — and the
+checker reads any `v1.0.1` in the prose as a version token of *this* paper. The references are correct
+as they stand and were not edited to please the check. The warning is that the title does not say what
+kind of result it is ("… in Lean 4"); the paper is not a formalisation paper, and the title was left
+alone. Both are recorded here rather than fixed by changing the paper's text.
 
-From a fresh clone of the previous tag of record (`v1.16.0`, commit `af25e96`):
+## 7. The deposit, verified the way a reader would
+
+From a fresh clone of the tag of record (`v1.19.0`):
 
 ```
 git clone <repo> fresh && cd fresh
 sha256sum -c DEPOSIT_ZIP.sha256        # Paper-Singer-deposit.zip: OK
 mkdir unpack && cd unpack
 unzip -q ../Paper-Singer-deposit.zip
-sha256sum -c SHA256SUMS                # 159 files, 0 failures
+sha256sum -c SHA256SUMS                # 172 files, 0 failures
 ```
 
-The archive holds 160 files (159 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
+The archive holds 173 files (172 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
 it is `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`.
 
-## 7. The Lean tree (added in round 3)
+## 8. The Lean tree (added in round 3)
+
+**Statement numbers.** This record and `LEAN_L17_SCOPE.md` use the author's draft numbering — Theorem 1.1, Theorem 1.3, Lemmas 1.4–1.7 — while the printed paper and the layer records use Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6. The mapping is one line of `lean/COVERAGE.md`.
 
 A Lean 4 development with Mathlib sits in `lean/` of the deposit. It is **partial**: it formalises the
 setup of §2 — `unitsPow` for the units of `F_s`, `F_{s^2}`, `F_{s^3}` inside `F_{s^6}`, the norm
@@ -109,7 +153,7 @@ Theorem 1.3 needs two things beyond the group-ring layer: the Dedekind step from
 fifteen-layer battery of the series is therefore **not** applied to this paper: layers 4–15 presuppose
 a tree that proves the paper's statements, and this one does not.
 
-## 8. The index-3 recomputation (round 4)
+## 9. The index-3 recomputation (round 4)
 
 Remark 6.1(4) now records the index-3 types at `s = 25` and `s = 64`, and the three-valued cases at `s = 7`
 and `s = 13`. They were computed for this deposit, independently of the reviewer who reported them: for each
@@ -120,7 +164,7 @@ the paper. Results: `s = 25` gives `(192,217)` with line numbers `{7,12}`, `s = 
 `{19,27}`, `s = 7` gives `(13,16,21)` and `s = 13` `(49,57,64)`. The two-valued cases satisfy the congruence
 of Theorem 2.5.
 
-## 9. The public repository, and the fresh-clone verification
+## 10. The public repository, and the fresh-clone verification
 
 The deposit is published at **https://github.com/jpbald93/singer-norm-two-intersection-sets** (public;
 the push is authorised by his DM message of 2026-12-06T19:00Z, id 15553597). Tag `v1.16.0` is commit
@@ -130,7 +174,13 @@ gives `Paper-Singer-deposit.zip: OK` under `sha256sum -c DEPOSIT_ZIP.sha256`, an
 gives 159 files with all 158 entries of `SHA256SUMS` OK (the `v1.16.0` archive). `v1.17.0` added the round of `CHANGE_LOG.md` §31 — the two
 `[Bal26]` locators and that entry's bibliography, the coverage sentences of §1.3 and §10, the definition
 of `\Q` that the paper build had been silently dropping, and the stale sections of this record. The tag
-of this deposit is `v1.18.0`: it adds the round of §32 — the even-`q` case of Lemma 1.7 in
+of v1.18.0 added the round of `CHANGE_LOG.md` §32 — the even-`q` case of Lemma 1.7 in
 `lean/SingerNorm/HasseDavenportEven.lean`, so that the case `m = 2` is machine-checked at every `q`, with
 the tree's counts (264 declarations, tamper 53/53), the coverage and scope records, and §1.3 and §10 of
-the paper updated to match — the paper still at 17 pages, the archive rebuilt. Its deposit zip sits at the repository root, in the same commit as the tag of record.
+the paper updated to match. **The tag of this deposit is `v1.19.0`**: it changes no Lean file — the tree
+stays at `ed6783d` — and adds the pipeline pass of `CHANGE_LOG.md` §33: the five layer records of §5,
+the new §11 of the paper with its fifteen-layer map, the house-format pass (numbered headings, the
+final-version line, the canonical AI paragraph with this paper's counts appended), the fourth review and
+its triage, the full-text novelty pass on the two blind spots, and the record repairs that pass turned up
+(`PIN.md`'s build table, 256→264 of 267 in §10, Theorem 2.4 for odd `s`, `lean/COVERAGE.md`). The paper
+is 19 pages. Its deposit zip sits at the repository root, in the same commit as the tag of record.

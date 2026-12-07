@@ -1,7 +1,7 @@
 # PIN
 
 **Paper.** "Norms of lines and two-intersection sets invariant under the Singer subgroup of order
-q − √q + 1", Josh Bald, 6 December 2026, house format, 17 pages.
+q − √q + 1", Josh Bald, 7 December 2026, house format, 19 pages, 14 numbered sections plus the unnumbered Acknowledgements.
 
 **A Lean tree, partial.** `lean/` is a Lean 4 + Mathlib tree pinned at toolchain `v4.25.0` and Mathlib
 `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33`; it formalises the setup of §2, proves Lemma 1.5 in full,
@@ -30,7 +30,9 @@ augmentation s^2+1) and identifies it with 2A - B.B by Fourier inversion; `Trans
 general line c l_1: the fibre count of nu(c l_1) is the shift of that function by the class of nu(c)
 (`mulShift`, with `sum_mulShift` and `mulShift_char`, and `normClass_mul` for the multiplicativity of the
 norm class), so nu(c l_1) = nu(c)(2A - B.B). That is Theorem 1.1 for every line, the lines of PG(2,s^2)
-being the sets c l_1. Theorem 1.3 is partial: `Congruence.lean` has the group-ring layer of its proof
+being the sets c l_1 -- for odd s: every declaration behind it carries `p != 2`, and B is the trace-zero
+line, an arbitrary line B = b B_0 following by the group-ring shift 2A - (b B_0)^2 = b^2 (2A - B_0^2),
+which is not a declaration (layer 14, L14-F2 and F3). Theorem 1.3 is partial: `Congruence.lean` has the group-ring layer of its proof
 (the product `conv` with `sum_conv` and `conv_char`, `lineCount` = F = S . nu(l_1)^(-1) with
 `lineCount_eq_count` and `char_lineCount`, F = mA + p^j X, the bound max{0, j-2e+2v} + (e-v) >= j/2, and
 the final step `congruence_final`), and `Padic.lean` has the p-adic step at a prime (`padic_step`:
@@ -74,11 +76,11 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `73c020d9dee05e39cb5a0203f40be401b0d48aae302fb1b29c10522640e18dba` |
-| typeset source | `paper/paper.tex`, sha256 `36d91e073ea146391804a74800abb72786be5d5ab042f5e8bd821fd6369065ac` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 17 pages, 203298 bytes, sha256 `3b6189f99ae4de5acc590b562988eb8904e9dcf2aae601b825c4e0140afeb19b` |
-| build script | `paper/build_singer.py`, sha256 `5490f4c48ecf5bb7cedb2e94ac45a5273a33660cd7047ccda75023903a177a35` |
-| format gate | `paper/check_paper_format.py`, sha256 `426715f95e968d89d862397c58afc8d0d582188deb070db38f4efd23c8df26cd` |
+| source | `paper/PAPER.md`, sha256 `ed7080966aaf66db809bfedd9a4a23cfb57da2d53c9a0406a3f7cf04c055eb92` |
+| typeset source | `paper/paper.tex`, sha256 `985b4dedf2b5c48658b0680b2636e4f98d640d09f5794b82cbd77dc747b9361f` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 19 pages, 216041 bytes, sha256 `8f87f4ea83055044b8b5a4c3e04670cf457168c77652b408100dbcb24aa5c0db` |
+| build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
+| format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
 | pandoc | pandoc 3.1.3 |
 | python | Python 3.12.3 |

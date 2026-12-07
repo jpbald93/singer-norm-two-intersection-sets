@@ -20,7 +20,7 @@ words = len(re.findall(r"[A-Za-z][A-Za-z'-]*|\$[^$]*\$", a.group(1)))
 row("abstract word count", "ok" if 180 <= words <= 250 else "FAIL", str(words))
 
 nsec = len(re.findall(r"\\section\{", tex)); nstar = len(re.findall(r"\\section\*\{", tex))
-row("numbered section count", "ok" if nsec == 13 else "FAIL", f"{nsec} numbered, {nstar} unnumbered ({', '.join(re.findall(r'\\section\*\{([^}]*)', tex))})")
+row("numbered section count", "ok" if nsec == 14 else "FAIL", f"{nsec} numbered, {nstar} unnumbered ({', '.join(re.findall(r'\\section\*\{([^}]*)', tex))})")
 
 refs = len(re.findall(r"\\bibitem", tex))
 row("reference count", "ok" if refs >= 10 else "FAIL", str(refs))

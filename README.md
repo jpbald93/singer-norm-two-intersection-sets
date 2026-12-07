@@ -13,12 +13,18 @@ unmodified.
 |---|---|
 | `paper/PAPER.md` | the working source of the paper (markdown, the artifact of record for the text) |
 | `paper/paper.tex` | the typeset source, generated from `PAPER.md` by `paper/build_singer.py` |
-| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 17 pages |
+| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 19 pages, 14 numbered sections plus the unnumbered Acknowledgements |
 | `paper/build_singer.py` | PAPER.md → paper.tex (pandoc + post-processing + thebibliography) |
 | `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
 | `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
-| `REVIEW_TRIAGE.md` | the reviewers' findings over three rounds, one row each, every row dispositioned |
+| `REVIEW_TRIAGE.md` | the reviewers' findings over four rounds, one row each, every row dispositioned |
+| `LAYER10_BRIDGES.md` | layer 10: the paper's definitions against the Lean objects, 14 rows |
+| `LAYER11_ANCHORS.md` | layer 11: the names the paper cites, the numbers it prints, and what the pin says |
+| `LAYER13_COMPARISON.md` | layer 13: a blind re-statement of the eleven results by a writer with the prose alone, and the comparison |
+| `LAYER14_RESTATEMENT_AUDIT.md` | layer 14: every declaration at the pin against the sentence it is attached to |
+| `LAYER15_CLAIMS.md` | layer 15: eighteen claims against the cited sources, with the evidence level of each |
+| `NOVELTY_FULLTEXT.md` | the full-text pass on the two blind spots (the identity; the 2017–2026 `(m,n)` literature) |
 | `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` at every `q` (model, the odd-`q` counts and relation, and the even-`q` case via the absolute trace), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for `m > 2`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6) |
 | `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
 | `reviews/raw_*.md` | the reviewers' reports, verbatim |

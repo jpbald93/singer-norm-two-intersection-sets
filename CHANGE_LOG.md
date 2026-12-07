@@ -919,3 +919,68 @@ and the route that avoided it was a substitution (`w = x/Tr x`) that the note ne
 sign in characteristic two is involved, look for a telescoping sum before looking for a character;
 (c) the gate's tamper list is only as good as its newest file: a new file without planted defects is
 untested surface.
+
+## 33. The pipeline pass: layers 10–15, the house format, the fourth review, the full-text novelty pass (7 December 2026)
+
+This round changes **no Lean file**: the tree stays at `ed6783d` and the 264/53/3291 numbers are what they
+were. It is the pass the pipeline-gap review of 7 December asked for, and it touches the paper's prose,
+the record set and the deposit.
+
+**Layers 10–15, per declaration.** Five new records at the root: `LAYER10_BRIDGES.md` (fourteen
+definitions bridged, three narrowings, no new Lean module — the pin is the thing the paper cites),
+`LAYER11_ANCHORS.md` (12 modules and 54 declaration names resolved at the pin, 0 failures; the paper has
+no `File.lean:NN` anchors, so the line half is recorded as not applicable), `LAYER13_COMPARISON.md`
+(eleven restatements by a writer with the prose alone, then compared), `LAYER14_RESTATEMENT_AUDIT.md`
+(all 267 declarations against the sentence they are attached to: 122 same, 10 narrower, 135 support,
+0 stronger/different/orphan) and `LAYER15_CLAIMS.md` (eighteen claims against the sources). The paper
+gains **§11, "The fifteen layers"**, which maps all fifteen with what was and was not done; layers 4–9
+remain waived and the waiver is now written down rather than implied.
+
+**What the layers found.** Four record defects and two paper sentences, none of them a change to a
+numbered statement:
+
+1. `PIN.md`'s build table was the v1.17.0 table — `PAPER.md`, `paper.tex` and the PDF hashes of the
+   previous tag — while `RECEIPT.txt`, in the same commit, carried the right ones. Both are now generated
+   from the build, and `PIN.md` names the commit it describes.
+2. The paper and `VERIFICATION.md` said "two hundred and sixty-four declarations" as if that were the
+   tree; the gate names 264 of the 267 in it (`coe_prodCoeff`, `instDecEqKsub`, `instFintypeKsub` are not
+   gated). The sentence now says which.
+3. `lean/COVERAGE.md` gave Theorem 1.1 as "FULL for every line"; all three declarations behind it carry
+   `p ≠ 2`, so the formalised theorem is the odd-`s` case, and `B` is the trace-zero line (the arbitrary
+   line follows by the shift `2A − (bB₀)² = b²(2A − B₀²)`, not formalised). The row and paper §10's local
+   sentence now say both.
+4. `nuBar` lands in `E^*/F_s^*`, not in the paper's `A = K^*/F_s^*`; kernel, fibres and order are exact.
+   Recorded in `COVERAGE` and `LAYER10_BRIDGES.md`; no text change.
+5. §6 of the paper: "These `p²+p+1` sets are Hermitian curves" could be read as counting the complements
+   too; it now says "and with their complements they make up the `2(p²+p+1)` classified sets".
+6. §1 and §12: "no such set is known" now carries the qualifier the full-text pass produced — the recent
+   literature on sets of type `(m,n)` in `PG(3,q)` counts intersections with planes, not lines, and
+   constructs none of the kind asked for here.
+
+**House format.** The source now numbers its level-2 sections (`## 1. Introduction` …), the title block
+carries `*Final version, 2026-12-07.` with the Lean commit in backticks, and the build strips the section
+numbers so the PDF keeps one number. `paper/check_paper_format.py` reports 15 rows, 0 fails. The house
+checker reports one failure — `v1.0.1` in the two references that cite their own artefacts' versions — and
+that is recorded as a false positive rather than edited away; it also warns that the title does not say
+"in Lean 4", which is right for a paper that is not a formalisation paper. Paper 19 pages, 14 numbered sections plus the unnumbered
+Acknowledgements.
+
+**The AI paragraph.** Asked, and the author chose the canonical text with the scope variant. The canonical
+four sentences are verbatim; the scope variant's counts are appended as a fifth sentence rather than
+substituted for the fourth, because the fourth sentence ("Every formalised statement is checked by the
+Lean kernel; where a numbered result has no Lean formalisation, the paper says so") is true of this paper
+and the format gate requires it verbatim. The paragraph no longer says "No part of this paper is formally
+verified", which the shipped tree had contradicted since v1.17.0.
+
+**The fourth review.** A referee report by Opus 5.5, blind to the other three, on the paper and the record
+set; its findings and their dispositions are in `REVIEW_TRIAGE.md` §4 and summarised in the hand-back.
+
+**The full-text novelty pass.** `NOVELTY_FULLTEXT.md` closes the two blind spots the earlier search
+declared, with twelve logged queries: zbMATH's complete 24-record "two-intersection sets" set, its
+23-record "Singer difference set" set, arXiv phrase queries (where `Singer` + `two-intersection` returns
+**0**), and the open-access full texts of the 2017–2026 `(m,n)` literature in `PG(3,q)`. Two results: the
+identity's norm reading is not in any of them (the Gauss-sum form is F-M-X's, as the paper already says),
+and the whole recent literature counts intersections with **planes**, not lines — Innamorati's
+*Classifying sets of type (4,n)* (2024), read in full, finds the only non-standard set for `m ≤ 4` to be a
+39-set of type `(3,7)` in `PG(3,8)`, a plane-type object that says nothing about the paper's question.
+That is why §1's "open for five decades" needed its qualifier rather than a retraction.

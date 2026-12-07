@@ -41,6 +41,9 @@ texbody = texbody.replace("\\subsubsection","\\SUBSUB").replace("\\subsection","
 # drop the hypertarget wrappers pandoc adds around labelled headers
 texbody = re.sub(r"\\hypertarget\{[^}]*\}\{%\s*\n?", "", texbody)
 texbody = re.sub(r"^(\\(?:section|subsection)(?:\*)?\{[^\n]*?\}\\label\{[^}]*\})\}\s*$", r"\1", texbody, flags=re.M)
+# the house source numbers its level-2 headings ("## 1. Introduction"); LaTeX numbers
+# \section itself, so the leading "N. " is stripped here and the PDF keeps one number
+texbody = re.sub(r'(\\section\{|\\subsection\{|\\texorpdfstring\{|(?<=\})\{)(\d+(?:\.\d+)?)[. ]+', r'\1', texbody)
 
 author_block = r"""\author{Josh Bald\\[2pt]
 Independent researcher, Ontario, Canada\\
@@ -96,7 +99,7 @@ preamble = r"""\documentclass[11pt]{article}
 doc = "\n".join([preamble,
   r"\title{%s}" % title.replace("q − √q + 1","$q-\\sqrt{q}+1$"),
   author_block,
-  r"\date{6 December 2026}",
+  r"\date{7 December 2026}",
   r"\begin{document}", r"\maketitle",
   r"\begin{abstract}", abstract, r"\end{abstract}",
   texbody, bibtex, r"\end{document}", ""])
