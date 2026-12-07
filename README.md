@@ -59,11 +59,12 @@ what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form
 over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
 points of the line, the Fourier inversion and its instantiation at `A`, Theorem 1.1 for every line
 (`TransportLine.lean` and `TransportGeneral.lean`), and, for Theorem 1.3, the group-ring layer of its
-proof and its final congruence step (`Congruence.lean`) — and, for Theorem 1.3, the group-ring layer of its proof and its final congruence step (`Congruence.lean`)
-the `p`-adic step at a prime (`Padic.lean`: `padic_step`, `ceil_half_le`, and `p ∤ N`), the valuation
+proof and its final congruence step (`Congruence.lean`), the `p`-adic step at a prime (`Padic.lean`: `padic_step`, `ceil_half_le`, and `p ∤ N`), the valuation
 itself (`ValuationZN.lean`: `heightOneVal` at a height-one prime of a Dedekind domain, and
-`separable_cyclotomic_zmod`, `Φ_N` separable mod `p` when `p ∤ N`) — and that Dedekind's factorisation
-step to ramification index `1` at a prime over `p`, and Lemma 1.4, are not formalised. The paper claims no formal
+`separable_cyclotomic_zmod`, `Φ_N` separable mod `p` when `p ∤ N`), and Dedekind's factorisation step
+itself (`DedekindStep.lean`: `ramificationIdx_eq_one_of_separable_minpoly` from Kummer–Dedekind, and
+`heightOneVal_eq_one_of_adjoin_eq_top`, `v_𝔭(p) = 1` at every prime over `p`) — and that the cyclotomic
+identification `𝓞 K = ℤ[ζ_N]` for general `N`, and Lemma 1.4, are not formalised. The paper claims no formal
 verification and no peer review; the three-model reading it reports is an automated pre-review.
 Publishing (Zenodo, a DOI, a journal) is the author's step.
 

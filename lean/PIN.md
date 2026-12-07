@@ -5,11 +5,11 @@
 | repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
-| build | `lake build SingerNorm`: **3283 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean` and `ValuationZN.lean`, the last importing `Mathlib.RingTheory.DedekindDomain.Factorization`) |
-| warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean`, `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean` and `ValuationZN.lean` add none |
-| axioms | 201 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
+| build | `lake build SingerNorm`: **3289 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean` and `DedekindStep.lean`, the last two importing `Mathlib.RingTheory.DedekindDomain.Factorization` and `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind`) |
+| warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean`, `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean` and `DedekindStep.lean` add none |
+| axioms | 207 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
 | sorries | none; the gate fails on `sorry`, `admit`, `native_decide` and on the `#print axioms` escapes |
-| tamper | 42/42 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
+| tamper | 45/45 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
 
 ## Scope
 
@@ -39,6 +39,13 @@ form. Theorem 1.3 is **partial**, and `Congruence.lean` holds the group-ring lay
 `v(ψ(T)) ≥ ⌈j/2⌉`, `padic_step_div`, `ceil_half_le`) and `p ∤ N` (`not_p_dvd_card`, `card_coprime_p`); and `ValuationZN.lean` builds the valuation at a
 height-one prime of any Dedekind domain (`heightOneVal`, multiplicative and non-negative), runs the step on
 it (`padic_step_dedekind`), and proves `Φ_N` separable mod `p` when `p ∤ N` (`separable_cyclotomic_zmod`).
-What is missing is Dedekind's factorisation step from that separability to ramification index `1` at a prime
-over `p`, and Lemma 1.4's `n-m ∣ q`; the `m = 2` case of Lemma 1.7 is proved over odd `q` only. See
+and `DedekindStep.lean` carries the Dedekind step itself: Kummer–Dedekind gives ramification
+index `1` at each prime over `p` when the reduction is separable
+(`ramificationIdx_eq_one_of_separable_minpoly`, with `multiplicity_eq_one_of_mem_normalizedFactors_squarefree`),
+`count_coe_eq_count_normalizedFactors` and `heightOneVal_eq_ramificationIdx` identify the valuation with
+that index, and `heightOneVal_algebraMap_eq_one_of_separable_minpoly` /
+`heightOneVal_eq_one_of_adjoin_eq_top` give `v_𝔭(p) = 1` at every prime over `p`. What is missing is the
+cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N` (the tree states the step for a generator `θ` of
+the ring of integers, which Mathlib identifies as `ℤ[ζ_N]` for prime-power levels only), and Lemma 1.4's
+`n-m ∣ q`; the `m = 2` case of Lemma 1.7 is proved over odd `q` only. See
 `COVERAGE.md` and `THEOREM_11_SCOPE.md`.

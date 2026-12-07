@@ -199,3 +199,9 @@
 'SingerNorm.heightOneVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingerNorm.heightOneVal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingerNorm.padic_step_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerNorm.count_coe_eq_count_normalizedFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerNorm.heightOneVal_eq_ramificationIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerNorm.multiplicity_eq_one_of_mem_normalizedFactors_squarefree' depends on axioms: [propext,
+'SingerNorm.ramificationIdx_eq_one_of_separable_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerNorm.heightOneVal_algebraMap_eq_one_of_separable_minpoly' depends on axioms: [propext,
+'SingerNorm.heightOneVal_eq_one_of_adjoin_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,10 +2,10 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3283 jobs, exit 0
-axioms        201 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3289 jobs, exit 0
+axioms        207 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        42/42 rejected, tree restored byte-identical
+tamper        45/45 rejected, tree restored byte-identical
 warnings      32 linter notices (unused-section-variable / unused-simp-argument; 15 in Basic/Singer/HasseDavenport,
               3 in Trace.lean, 9 in Transport.lean, 4 in TransportLine.lean, 1 in Instantiation.lean); no errors,
               and none in the newer files
@@ -19,12 +19,19 @@ scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any pri
               congruence_final); the p-adic step at a prime (padic_step, padic_step_core, padic_step_div,
               ceil_half_le, and p not dividing N); and the valuation itself (heightOneVal at a height-one
               prime of a Dedekind domain, padic_step_dedekind) together with Phi_N separable mod p when
-              p does not divide N (separable_cyclotomic_zmod). Not formalised: Dedekind's factorisation
-              step from that separability to ramification index 1 at a prime over p, and Lemma 1.4
-              (n - m | q). See COVERAGE.md and THEOREM_11_SCOPE.md
+              p does not divide N (separable_cyclotomic_zmod); and Dedekind's factorisation step itself
+              (DedekindStep.lean: ramificationIdx_eq_one_of_separable_minpoly from Kummer-Dedekind and
+              multiplicity_eq_one_of_mem_normalizedFactors_squarefree, count_coe_eq_count_normalizedFactors
+              and heightOneVal_eq_ramificationIdx identifying the valuation with the ramification index,
+              so heightOneVal_algebraMap_eq_one_of_separable_minpoly and
+              heightOneVal_eq_one_of_adjoin_eq_top give v_p(p) = 1 at every prime over p). Not formalised:
+              the cyclotomic identification O_K = Z[zeta_N] for general N (the tree states the step for a
+              generator of the ring of integers; Mathlib identifies it as Z[zeta_N] for prime-power levels
+              only), and Lemma 1.4 (n - m | q). See COVERAGE.md and THEOREM_11_SCOPE.md
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        8a53f262e8e9b28172810eee937338a3b5d811b3878f804a1576a8170b22bbad  SingerNorm/Coefficients.lean
 sha256        f810e8a05fceb7e951dcdc1e230311d349b978c8f872db5307a6c876e5c78108  SingerNorm/Congruence.lean
+sha256        d3f9651e612f2c8c011f66798be5d2cacfcca34f0ec1cd99e721993ff7bb0b6d  SingerNorm/DedekindStep.lean
 sha256        2346c7fca337b81ae71edde0e7396cb032c2842e11a12ac89a51c8a1f75a9373  SingerNorm/Fourier.lean
 sha256        52c58f6eb89d8de047eec7ada32b1860b6d4a3529f73b422a05dc223d5114bfb  SingerNorm/GaussIdentity.lean
 sha256        9cd45946525583c0872e7672c23f4d0d9b675b7fd66cfce33d6db01e32bb4901  SingerNorm/HasseDavenport.lean
@@ -36,5 +43,5 @@ sha256        5acf27c8f8d66a79812c7283efb75d69b43b8325e8e20cccd9aeb7e653bafcd5  
 sha256        0317ae4d3acdfa740e8a8f6c1b40181ba96908341caf5afde5f88921dcc0f1ee  SingerNorm/TransportGeneral.lean
 sha256        847b294f57a6b0a46adee3ef82720f22da4b68e4ba57b919c73208e3b5b0aa44  SingerNorm/TransportLine.lean
 sha256        69cc75c8a40061bd6bfb4824a8dd193b814141d7e15fb9bc9cc22ebe70b4b6f7  SingerNorm/ValuationZN.lean
-sha256        f66a3aa04ef8acd5ad708b095ab984acd128cb706646357ef1e0b40b5d84230e  gate.sh
-sha256        c33c7b7998970f9011262520fef8e98d35c20ac0cc9e0d5307ca2dbe0fd53ce2  tests/tamper.sh
+sha256        bb47b7ee79968ded5ee24cc7a1f142c341baaed6a5085d61d40144b1b46e3b4d  gate.sh
+sha256        de24b6d9da11c6fec1e09da90570440a962c2b78726596799256193eb114b6f4  tests/tamper.sh

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.10.20)  7 DEC 2026 00:04
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.10.20)  7 DEC 2026 02:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -726,7 +726,25 @@ File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 [9]
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
 (Font)              scaled to size 9.41699pt on input line 281.
- [10] [11] [12] [13] [14] [15] [16] (./paper.aux)
+ [10]
+! Undefined control sequence.
+l.302 ...N]\) is the full ring of integers of \(\Q
+                                                  (\zeta_N)\) for general \(...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Underfull \hbox (badness 2173) in paragraph at lines 302--303
+\OT1/cmr/m/n/10.95 1$ \TU/LatinModernRoman(0)/m/n/10.95 at every prime over $\O
+ML/cmm/m/it/10.95 p$ \TU/LatinModernRoman(0)/m/n/10.95 (\TU/DejaVuSansMono(0)/m
+/n/10.95 heightOneVal_algebraMap_eq_one_of_separable_minpoly\TU/LatinModernRoma
+n(0)/m/n/10.95 , and
+ []
+
+[11] [12] [13] [14] [15] [16] [17] (./paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -737,10 +755,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 Here is how much of TeX's memory you used:
  14440 strings out of 476893
  277984 string characters out of 5805463
- 1945627 words of memory out of 5000000
+ 1963627 words of memory out of 5000000
  36099 multiletter control sequences out of 15000+600000
  572773 words of font info for 143 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,11n,93p,7447b,493s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,11n,93p,11995b,493s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on paper.pdf (16 pages).
+Output written on paper.pdf (17 pages).

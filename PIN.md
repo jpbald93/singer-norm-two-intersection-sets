@@ -1,7 +1,7 @@
 # PIN
 
 **Paper.** "Norms of lines and two-intersection sets invariant under the Singer subgroup of order
-q − √q + 1", Josh Bald, 6 December 2026, house format, 16 pages.
+q − √q + 1", Josh Bald, 6 December 2026, house format, 17 pages.
 
 **A Lean tree, partial.** `lean/` is a Lean 4 + Mathlib tree pinned at toolchain `v4.25.0` and Mathlib
 `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33`; it formalises the setup of §2, proves Lemma 1.5 in full,
@@ -37,9 +37,14 @@ the final step `congruence_final`), and `Padic.lean` has the p-adic step at a pr
 v(psi T) >= ceil(j/2), `padic_step_div`, `ceil_half_le`, and p not dividing N as `not_p_dvd_card` /
 `card_coprime_p`). `ValuationZN.lean` then builds the valuation at a height-one prime of any Dedekind domain
 (`heightOneVal`, multiplicative and non-negative), runs the step on it (`padic_step_dedekind`), and
-proves Phi_N separable mod p when p does not divide N (`separable_cyclotomic_zmod`). What remains is
-Dedekind's factorisation step from that separability to ramification index 1 at a prime over p, and
-Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
+proves Phi_N separable mod p when p does not divide N (`separable_cyclotomic_zmod`). `DedekindStep.lean`
+then formalises Dedekind's factorisation step itself: Kummer-Dedekind gives ramification index 1 at a prime
+over p when the reduction of the minimal polynomial of a generator is separable
+(`ramificationIdx_eq_one_of_separable_minpoly`), the valuation is identified with that index
+(`count_coe_eq_count_normalizedFactors`, `heightOneVal_eq_ramificationIdx`), and
+`heightOneVal_algebraMap_eq_one_of_separable_minpoly` / `heightOneVal_eq_one_of_adjoin_eq_top` give
+v_p(p) = 1 at every prime over p. What remains is the cyclotomic identification O_K = Z[zeta_N] for general
+N, which Mathlib has for prime-power levels only, and Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
 Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
@@ -63,9 +68,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `7f327bf5e34382b57ab60dada8c4608226433fa8336cf5ba07180b7ddcf7b479` |
-| typeset source | `paper/paper.tex`, sha256 `15ea2c0f700d5b5d7e9afd8819ed9f0ed6f8d68625141de85b71ba8a125dcffa` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 198884 bytes, sha256 `5b8f9ce61983803573cb45311ae70512ef0efafd5d79a0a0f48385bdd0e7b11c` |
+| source | `paper/PAPER.md`, sha256 `58a998fdde067a31bdd9b8bcfd39c889cc257abeffb09281a95eb561dc764818` |
+| typeset source | `paper/paper.tex`, sha256 `4251a399779d6a93d60ab9e814485b2962ca6389023e84707fdc509a493e6e32` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 200816 bytes, sha256 `e1b614ddf06b49406f97898b6dd73a6620ee04e10c514c78eff7d2ad6ade8690` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
