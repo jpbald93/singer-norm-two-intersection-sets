@@ -13,7 +13,7 @@ unmodified.
 |---|---|
 | `paper/PAPER.md` | the working source of the paper (markdown, the artifact of record for the text) |
 | `paper/paper.tex` | the typeset source, generated from `PAPER.md` by `paper/build_singer.py` |
-| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 19 pages, 14 numbered sections plus the unnumbered Acknowledgements |
+| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 20 pages, 14 numbered sections plus the unnumbered Acknowledgements |
 | `paper/build_singer.py` | PAPER.md → paper.tex (pandoc + post-processing + thebibliography) |
 | `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
@@ -26,11 +26,12 @@ unmodified.
 | `LAYER14_RESTATEMENT_AUDIT.md` | layer 14: every declaration at the pin against the sentence it is attached to |
 | `LAYER15_CLAIMS.md` | layer 15: eighteen claims against the cited sources, with the evidence level of each |
 | `NOVELTY_FULLTEXT.md` | the full-text pass on the two blind spots (the identity; the 2017–2026 `(m,n)` literature) |
-| `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` at every `q` (model, the odd-`q` counts and relation, and the even-`q` case via the absolute trace), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for `m > 2`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6) |
+| `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` at every `q` (model, the odd-`q` counts and relation, and the even-`q` case via the absolute trace), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for `m > 2`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6; Proposition 2.12 has no counterpart in the tree) |
 | `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
 | `reviews/raw_*.md` | the reviewers' reports, verbatim |
 | `scout/raw/` | the raw API responses, one file per query |
 | `VERIFICATION.md` | what was run, what was re-run for this deposit, and what was not |
+| `verification/baer/` | the check of Proposition 2.12: the Baer family for `s = 4, 9, 16, 25, 49, 64, 81`, and a brute-force re-check at `s = 4` and `s = 9` |
 | `CHANGE_LOG.md` | what v2 changed (the author's list), and what this run changed in the house format |
 | `PIN.md` | the pins: archive hash, toolchain, file hashes of the paper build |
 | `RECEIPT.txt` | sha256 of the files this run produced, as a receipt |

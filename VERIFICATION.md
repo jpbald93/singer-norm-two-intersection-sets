@@ -20,7 +20,7 @@ describes, by its own gate and axiom audit.
 | 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
 | 3 formalisation | `lean/`, `lean/COVERAGE.md`, `lean/PIN.md` | a partial tree: 264 declarations, gate PASS, no `sorry`, three standard axioms; §7 says statement by statement what it proves |
 | 4 battery | `LEAN_BATTERY.md`, `verification/battery/` | all fifteen layers run at the pin: gate PASS 264 declarations, 3,291 jobs; tamper 53/53; 274 ablation jobs with 2 hypotheses UNUSED; 446 conclusion mutants, 443 killed, 3 timeout, 0 survived; 0 contradictory hypothesis sets; linter 2 warnings (the unused `hcard`) |
-| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 19 pages, 14 numbered sections, 249-word abstract, 20 references, 0 format fails |
+| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 20 pages, 14 numbered sections, 249-word abstract, 20 references, 0 format fails |
 | 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
 | 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
 
@@ -90,7 +90,7 @@ declaration. Raw records in `verification/battery/`; the run is written up in `L
 | 12 prose against code | yes | the counts of §10 corrected: 264 gated of 267 declarations; Theorem 2.4 for odd `s` | §10 of the paper |
 | 13 blind re-statement | yes, **not kernel-checked** | 11 restatements by a writer with the prose alone; 1 same, 4 narrower, 6 unpaired | `LAYER13_COMPARISON.md` |
 | 14 restatement audit | yes | 267 declarations: 122 same, 10 narrower, 135 support, 0 stronger/different/orphan | `LAYER14_RESTATEMENT_AUDIT.md` |
-| 15 claims against sources | yes | 18 claims; 2 wording corrections; the two blind spots closed by a second pass | `LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md` |
+| 15 claims against sources | yes | 19 claims; 2 wording corrections; the two blind spots closed by a second pass | `LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md` |
 
 Three things the table makes plain and the paper should not be read without. Layer 13 is at **reduced
 strength**: the skill's instrument is a Lean comparison of the blind statements with the real ones, and
@@ -107,9 +107,9 @@ sourced.
 adapted for a paper with a partial Lean tree: it keeps the house checks and the "the paper claims no
 machine or formal verification" check, and it requires the hand-check clause to be **present**, at the
 strength the author confirmed (2026-12-06T19:58Z, id 15561382). Its last run (`FORMAT_CHECK.log`) reports
-15 rows, 0 fails: no version token, abstract 249 words, 14 numbered sections, 20 references, 19 pages,
+15 rows, 0 fails: no version token, abstract 249 words, 14 numbered sections, 20 references, 20 pages,
 title 100 characters, no claim of formal verification, no claim of peer review, hand-check clause present,
-AI paragraph present (172 words), no placeholders, no unresolved references, no missing glyphs, and no
+AI paragraph present (185 words), no placeholders, no unresolved references, no missing glyphs, and no
 `Undefined control sequence` in the log — the last row was added at v1.17.0, because xelatex in
 nonstopmode skips an undefined macro and prints the PDF without it, which is how §10's `\Q` went missing.
 
@@ -124,17 +124,17 @@ alone. Both are recorded here rather than fixed by changing the paper's text.
 
 ## 7. The deposit, verified the way a reader would
 
-From a fresh clone of the tag of record (`v1.19.0`):
+From a fresh clone of the tag of record (`v1.19.2`):
 
 ```
 git clone <repo> fresh && cd fresh
 sha256sum -c DEPOSIT_ZIP.sha256        # Paper-Singer-deposit.zip: OK
 mkdir unpack && cd unpack
 unzip -q ../Paper-Singer-deposit.zip
-sha256sum -c SHA256SUMS                # 172 files, 0 failures
+sha256sum -c SHA256SUMS                # 178 files, 0 failures
 ```
 
-The archive holds 173 files (172 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
+The archive holds 182 files (181 listed in its `SHA256SUMS`, which cannot list itself); the paper PDF in
 it is `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`.
 
 ## 8. The Lean tree (added in round 3)
@@ -158,7 +158,7 @@ What it does not do: Theorem 1.1 has both analytic inputs now — Lemma 1.6 and 
 Theorem 1.3 needs two things beyond the group-ring layer: the Dedekind step from `Φ_N` separable mod `p` to ramification index `1`, and the cyclotomic identification `𝓞 K = ℤ[ζ_N]`. The first is now in the tree (`DedekindStep.lean`: `ramificationIdx_eq_one_of_separable_minpoly` from Kummer–Dedekind and `multiplicity_eq_one_of_mem_normalizedFactors_squarefree`, with `count_coe_eq_count_normalizedFactors` and `heightOneVal_eq_ramificationIdx` identifying the valuation with the index, so `heightOneVal_algebraMap_eq_one_of_separable_minpoly` and `heightOneVal_eq_one_of_adjoin_eq_top` give `v_𝔭(p) = 1` at every prime over `p`); the second — that `ℤ[ζ_N]` is the full ring of integers for general `N`, which Mathlib has for prime-power levels only — is not. Lemma 1.4's divisibility is now in the tree as well (`Lemma14.lean`: the plane as a structure, the two counting identities and `lemma14_divisibility`, `n - m ∣ q` in any plane of order `q`), though not the lemma's second sentence (`n - m = 1` forces `K` or its complement to be a single point) and not the instantiation of the abstract plane at `PG(2,q)`. `lean/COVERAGE.md` gives the statement-by-statement sheet. The
 fifteen-layer battery of the series is applied to this paper as far as it reaches: layers 4–9 were run at
 the pin on the declarations that exist (the counts are in §5 and the raw records in `verification/battery/`),
-and they cannot reach the six numbered statements with no Lean counterpart.
+and they cannot reach the seven numbered statements with no Lean counterpart.
 
 ## 9. The index-3 recomputation (round 4)
 
@@ -184,10 +184,39 @@ of `\Q` that the paper build had been silently dropping, and the stale sections 
 of v1.18.0 added the round of `CHANGE_LOG.md` §32 — the even-`q` case of Lemma 1.7 in
 `lean/SingerNorm/HasseDavenportEven.lean`, so that the case `m = 2` is machine-checked at every `q`, with
 the tree's counts (264 declarations, tamper 53/53), the coverage and scope records, and §1.3 and §10 of
-the paper updated to match. **The tag of this deposit is `v1.19.0`**: it changes no Lean file — the tree
-stays at `ed6783d` — and adds the pipeline pass of `CHANGE_LOG.md` §33: the five layer records of §5,
-the new §11 of the paper with its fifteen-layer map, the house-format pass (numbered headings, the
-final-version line, the canonical AI paragraph with this paper's counts appended), the fourth review and
-its triage, the full-text novelty pass on the two blind spots, and the record repairs that pass turned up
-(`PIN.md`'s build table, 256→264 of 267 in §10, Theorem 2.4 for odd `s`, `lean/COVERAGE.md`). The paper
-is 19 pages. Its deposit zip sits at the repository root, in the same commit as the tag of record.
+the paper updated to match. The tag of `v1.19.0` added the pipeline pass of `CHANGE_LOG.md` §33 — the five layer records of §5,
+the new §11 of the paper with its fifteen-layer map, the house-format pass, the fourth review and its
+triage, the full-text novelty pass on the two blind spots, and the record repairs that pass turned up.
+The tag of `v1.19.1` added the battery run of `CHANGE_LOG.md` §34: layers 4–9 on the tree at the pin,
+with `LEAN_BATTERY.md` and `verification/battery/`, and the paper's §11 reporting them as run rather
+than waived; no Lean file changed. **The tag of this deposit is `v1.19.2`**: it adds the Baer
+proposition of `CHANGE_LOG.md` §35 — Proposition 2.12 with its proof, the rewritten abstract, §1.2,
+§1.3, Remark 6.1(4) and §13, the proposition checked numerically for `s = 4, 9, 16, 25, 49, 64, 81`
+(`verification/baer/`), and the record updates of §11 below, `REVIEW_TRIAGE.md` §9, `LAYER15_CLAIMS.md`
+and `lean/COVERAGE.md`. The tree stays at `ed6783d` and no Lean file changed. The paper is 20 pages.
+Its deposit zip sits at the repository root, in the same commit as the tag of record.
+
+## 11. The Baer proposition (round 5)
+
+Proposition 2.12 — for `s = t²`, the cosets of the subgroup `U` of order `t²+t+1` of `A` satisfy
+`ν⁻¹(aU)` of type `(t+1, s+t+1)` — was added on the author's instruction of 2026-12-07 ("Round for the
+Baer proposition", the first option of the v1.19.0 hand-back). The proof is in §6; this section records
+the numerical check that accompanies it, because the proposition adds a statement to a published paper.
+
+Two independently written programs are in `verification/baer/`. `baer_check.py` works in `F_{s^6}`: it
+represents the `s²+1` points of the trace-zero line `ℓ₁` as `u₁ + λu₂` (`λ ∈ F_{s^2}`) together with
+`u₂`, where `u₁ = x^{s^2} − x` and `u₂ = x^{s^4} − x` are trace-zero; computes the class of the norm of
+each point in `A = K^*/F_s^*` from a log table of `K^*`; and reads the intersection numbers of `ν⁻¹(aU)`
+off the cyclic correlation of that class count with the indicator of `U`. It was run for
+`s = 4, 9, 16, 25, 49, 64, 81`, and the two values are `t+1` and `s+t+1` in every case: `(3,7)`,
+`(4,13)`, `(5,21)`, `(6,31)`, `(8,57)`, `(9,73)`, `(10,91)`. `baer_brute.py` is a different program
+that enumerates the whole point set of `PG(2,s^2)` and intersects every line with `ν⁻¹(U)` directly; it
+was run at `s = 4` and `s = 9` (273 and 6643 lines) and agrees. Output:
+`verification/baer/BAER_CHECK.log`.
+
+What the check does and does not establish. It confirms the type for those seven squares and, at `s = 4`
+and `s = 9`, it confirms it by direct incidence rather than through the group ring; it does not prove
+the proposition, whose proof is the five-line argument of §6. It also reconfirms, at the new cases, the
+two smallest members of the family that the paper already had — the `s = 4` cosets are the three Baer
+subplanes of `PG(2,4)`, and the `s = 9` one is the index-`7` example of §13 — and it adds `s = 49` and
+`s = 81`, which the referee's list did not contain.

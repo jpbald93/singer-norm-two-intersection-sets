@@ -33,6 +33,7 @@ special or differently-counted form exists and is cited. `NONE-FOUND` — no sou
 | L15-16 | The exhaustive counts `14, 26, 48, 62` for `p ≤ 5`, `s = 4` (Rem. 6.1(2)) | Nothing; these are the paper's enumerations, re-run from the archive (`VERIFICATION.md` §2) | `NONE-FOUND` (a computation, not a literature claim) | `[re-read]` (`rerun_classify_all.log`) |
 | L15-17 | The `s = 9` computations: 12090 vectors in 314 orbits, 314 infeasible lifts (Prop. 2.11's proof, §7) | Nothing; the paper's own computation, re-run with an independently written MIP model | `NONE-FOUND` | `[re-read]` (`liftlogs/`, `VERIFICATION.md` §2) |
 | L15-18 | The `q = 9` case is singled out in Ihringer's survey (§1.1) | Ihringer, *A survey of Cameron–Liebler sets and low degree Boolean functions…*, arXiv:2411.16288, §5.2 | `EXISTS-FULL` | `[record]` |
+| L15-19 | The Baer-subplane family: for `s = t²`, `ν⁻¹(aU)` has type `(t+1, s+t+1)` (Prop. 2.12, added in the v1.19.2 round) | Davydov–Giulietti–Marcugini–Pambianco 2008, Table 1, lists the `s = 9` orbit as a `[949,3,936]_{81}` code; the subfield orbits of Singer groups are classical in Coykendall–Dover's quotient model; no source found states the general type for every square `s` | `EXISTS-PARTIAL` — the `s = 9` case is in print; the paper claims the derivation and the general statement in this framework, not priority | `[record]` (`NOVELTY_FULLTEXT.md`; DGM+08 as cited in §12, §13) |
 
 ## The priority sentence
 
@@ -42,7 +43,7 @@ prime, Corollary 2.9, Proposition 2.11, and the exhaustive counts of Remark 6.1(
 
 The audit supports that list, with the two concessions the paper already makes: the identity in
 Gauss-sum form and the reading of the three values through a conic are FMX16's (L15-01, L15-02), and
-the `p = 3, 7` instances of Corollary 2.9 are [Bal26]'s exclusions by other means (L15-06). Two rows
+the `p = 3, 7` instances of Corollary 2.9 are [Bal26]'s exclusions by other means (L15-06). The Baer-subplane family added at v1.19.2 is the subfield family (L15-19): its `s = 9` member is in [DGM+08, Table 1], and the paper says so and claims no priority. Two rows
 are weaker than the paper's wording suggests and are corrected in the text:
 
 | finding | what the pass shows | disposition |

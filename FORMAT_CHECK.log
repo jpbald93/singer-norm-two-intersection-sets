@@ -1,16 +1,14 @@
 ok       no version token — date only
-ok       abstract word count — 248
+ok       abstract word count — 249
 ok       numbered section count — 14 numbered, 1 unnumbered (Acknowledgements and use of AI)
 ok       reference count — 20
-reported page count — 19
+reported page count — 20
 ok       title length — 100 characters
 ok       no claim of formal verification — negated occurrences only
 ok       no claim of peer review — 2 mention(s), all negated
 ok       hand-check clause present (author confirmed 2026-12-06T19:58Z) — present
-ok       AI paragraph present — 183 words
+ok       AI paragraph present — 185 words
 ok       no \PH placeholders
 ok       no unresolved references in the PDF
 ok       no missing glyphs in the log
 ok       no undefined control sequence in the log
-
-fails: 0

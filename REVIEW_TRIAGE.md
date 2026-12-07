@@ -206,7 +206,7 @@ sizes 2912 and 2993, and it recomputed from fresh primitive polynomials the inte
 | id | finding | severity | disposition |
 |---|---|---|---|
 | R1 | Lean claims outrun the tree: "Lemma 2.1 in full" (the codomain and surjectivity are not there), "Theorem 2.4 for every line" (only the trace-zero `B`), no conic counterpart, and the record claiming a paper sentence that had not been written | MAJOR | **Applied.** §10 now says "up to the codomain", adds the trace-zero-`B` and `2A−(bB₀)² = b²(2A−B₀²)` shift and "the conic description is not formalised"; §1.3 says the divisibility holds in any plane of order `q`, hence in `PG(2,q)`; the acknowledgements' count sentence says "in group-ring form"; `LAYER14`'s F2 disposition now records what was actually done |
-| R2 | The exceptions are not sporadic: for `s = t²` the Baer subplane `U` (order `t²+t+1`) gives `ν⁻¹(aU)` of type `(t+1, s+t+1)` for every square `s` — with `(3,7)` at `s=4`, `(4,13)` at `s=9`, `(5,21)` at `s=16`, `(6,31)` at `s=25`, `(9,73)` at `s=64` — so the `s=4` and `s=9` examples are the subfield family, and the `s=16,25,64` index-3 sets are a second family | MAJOR | **Open for the author — a new proposition.** It adds a statement to the paper and rewrites the abstract's and §13's account of the exceptions. The referee gives a five-line proof and numerical confirmation; it is not applied here because this pass may not change the mathematics (the brief's rule) and because the claim has not been verified on this machine. It is the first item of the next round |
+| R2 | The exceptions are not sporadic: for `s = t²` the Baer subplane `U` (order `t²+t+1`) gives `ν⁻¹(aU)` of type `(t+1, s+t+1)` for every square `s` — with `(3,7)` at `s=4`, `(4,13)` at `s=9`, `(5,21)` at `s=16`, `(6,31)` at `s=25`, `(9,73)` at `s=64` — so the `s=4` and `s=9` examples are the subfield family, and the `s=16,25,64` index-3 sets are a second family | MAJOR | **Applied at v1.19.2 (author's decision, 2026-12-07).** Proposition 2.12 with its proof (§6), the abstract, §1.2, §1.3, Remark 6.1(4) and §13 rewritten; the family named as the subfield family with [DGM+08, Table 1]; checked numerically for `s = 4, 9, 16, 25, 49, 64, 81` (`verification/baer/`), and brute-forced at `s = 4` and `s = 9`. See §9 |
 | R3 | The index-3 family's two-weight property is the classical semiprimitive case (Baumert–McEliece; one of the two infinite families in Schmidt–White), not an empirical pattern; the novelty should be narrowed to Theorem 5, Theorem 8 and the applications | MAJOR | **Open for the author.** A novelty-scope judgement on §12 and Remark 6(4); recorded, not applied |
 | R4 | §7's "A planar set of type (m,n) in PG(2,s²) has m(s²+s+1) or n(s²−s+1) points [Bal26]" is supported only by an unrefereed self-citation, and needs `(m,n)` restricted to the Tallini Scafati values | MINOR | **Open**: the three-line proof should be added; not applied here (it is proof text for a statement this pass may not touch) |
 | R5 | §7's appeal to Lemma 7 should quote the count `(q+1)|K∩π| = c(q²+q+1)` and `gcd(q+1,q²+q+1)=1` | NIT | **Applied** |
@@ -218,6 +218,29 @@ sizes 2912 and 2993, and it recomputed from fresh primitive polynomials the inte
 | R11 | Notation: `ψ` used for additive and multiplicative characters; `q` reintroduced in §5; `g_{E,N}` undefined before use; `Ext`/`Int` defined after the theorem | NIT | **Recorded, not applied**: each is a house convention in this series (definitions after the statement), and touching them risks the layout for no mathematical gain |
 | R12 | The abstract's "twice PG(2,s) minus B·B" holds only up to the translate `a` | NIT | **Applied**: "a translate of twice `PG(2,s)` minus `B·B` for a line `B`" |
 
-Nothing in R1–R12 changes a numbered statement's content, and the four items left open (R2, R3, R4, R7)
-are exactly the ones that would. The verdict *minor revision* stands for the next round, not for this
-one: the text shipped at v1.19.0 is the text with R1, R5, R6, R8, R10 and R12 applied.
+R1–R12 as they stood at v1.19.0 changed no numbered statement's content; R2, R3, R4 and R7 were the
+four that would. R2 has since been applied on the author's decision of 2026-12-07, which adds Proposition
+2.12 (§9 below); R3, R4 and R7 remain open. The verdict *minor revision* stands for the v1.19.0 text; the
+text shipped at v1.19.2 is that text with R2 also applied.
+
+## 9. Round 7 — the Baer proposition, applied (7 December 2026)
+
+The author's decision on the v1.19.0 hand-back was its first option, **"Round for the Baer
+proposition"** (task #31, 2026-12-07T20:55Z): R2 is applied rather than left open. What changed:
+
+| item | change |
+|---|---|
+| Proposition 2.12 (new) | for `s = t²` and `U` the subgroup of order `t²+t+1` of `A`, the set `ν⁻¹(aU)` has type `(t+1, s+t+1)`; statement at the end of §2, five-line proof at the end of §6 |
+| abstract, §1.2, §1.3, Remark 6.1(4), §13 | the exceptions are now: the Baer family for every square `s`, and the index-3 orbits for `s = 16, 25, 64`; the `s = 4` index-3 orbits are identified as the case `t = 2`, and the `s = 9` index-7 example as the case `t = 3` |
+| §12, §15 | the family is named as the subfield family, with [DGM+08, Table 1]'s `s = 9` case, and no priority is claimed; the AI paragraph lists Proposition 2.12 among the statements with no Lean counterpart |
+| §9, §10, §11 | a sixth computation: the check for `s = 4, 9, 16, 25, 49, 64, 81` by two independently written programs (`verification/baer/`), the brute-force one at `s = 4` and `s = 9`; §11 says the proposition is outside the tree |
+
+The proof is the referee's, checked line by line: a line meets one coset of `U` in `t+1` points and every
+other coset in one, so `ψ(B) = tψ(x₀)` for a character trivial on `U`; (eq:F) then gives
+`ψ(F) = ψ(−s(ax₀⁻²U))`, both sides vanishing off `U`, and the augmentation gives
+`F = (s+t+1)A − s(ax₀⁻²U)`. No number of the paper changed: `(3,7)` at `s = 4` and `(4,13)` at `s = 9`
+were already there, and the new cases are `(5,21)`, `(6,31)`, `(8,57)`, `(9,73)`, `(10,91)`.
+
+R3 (the semiprimitive reading), R4 (the three-line planar-size proof) and R7 (the even-`s` form into
+Theorem 2.4) remain open for the author; each changes either a novelty claim or a numbered statement, and
+none was part of this decision.

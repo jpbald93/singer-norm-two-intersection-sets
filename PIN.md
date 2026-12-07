@@ -1,7 +1,7 @@
 # PIN
 
 **Paper.** "Norms of lines and two-intersection sets invariant under the Singer subgroup of order
-q − √q + 1", Josh Bald, 7 December 2026, house format, 19 pages, 14 numbered sections plus the unnumbered Acknowledgements.
+q − √q + 1", Josh Bald, 7 December 2026, house format, 20 pages, 14 numbered sections plus the unnumbered Acknowledgements.
 
 **A Lean tree, partial.** `lean/` is a Lean 4 + Mathlib tree pinned at toolchain `v4.25.0` and Mathlib
 `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33`; it formalises the setup of §2, proves Lemma 1.5 in full,
@@ -84,9 +84,9 @@ the write-up in `LEAN_BATTERY.md`.
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `959875d9c82c5ba7e7cb7ce60feb0cf32efe6107f0206a826aca290f7a91c68e` |
-| typeset source | `paper/paper.tex`, sha256 `35579159ea14fa6002113ba6054f73af70dd3fbfbd651ee2994d3ae4785d8b2b` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 19 pages, 219628 bytes, sha256 `1d489ba4131144ffdda9053b1e2998093d98f300c580655f3cbebd03658657cb` |
+| source | `paper/PAPER.md`, sha256 `a22904b79be8ddbd8680216ed5ba77ea4896d5fe1b39a6d22904dbbea1ddace5` |
+| typeset source | `paper/paper.tex`, sha256 `945bf39f53250df3ed7cb36cefb4abc3c5a5d58cd6a5083b5958619311df9683` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 20 pages, 226036 bytes, sha256 `06277199539e33889cdc414bd4d63c5a6098fed5b9cdbe4a4ac0c154586d6ef0` |
 | build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
 | format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

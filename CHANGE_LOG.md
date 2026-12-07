@@ -1019,3 +1019,37 @@ heuristic: the manual bridge record covers 14 notions and is the number the pape
 **The two unused hypotheses were not removed.** Dropping `hcard` or `1 ≤ m` would strengthen a Lean
 statement that no sentence of the paper claims, so the change belongs to the mathematics, not to a
 verification pass. They are recorded as UNUSED, which is what the layer asks for.
+
+## 35. The Baer proposition: the exceptions are one family (7 December 2026, v1.19.2)
+
+The author's decision on the v1.19.0 hand-back was its first option, "Round for the Baer proposition"
+(task #31, message of 2026-12-07T20:55Z): the fourth review's finding R2 is applied. No Lean file
+changed; the tree stays at `ed6783d`.
+
+**The proposition.** For a square `s = t²` let `U` be the subgroup of `A = F_{s^3}^*/F_s^*` of order
+`t²+t+1`; its cosets are Baer subplanes of `PG(2,s)`. Then for every `a ∈ A` the set `ν⁻¹(aU)` is a
+union of `H`-orbits of type `(t+1, s+t+1)` with respect to the lines of `PG(2,s^2)`, with
+`(t²+t+1)(s²−s+1)` points. The paper now states this as Proposition 2.12 and proves it at the end of §6
+in five lines: a line of `PG(2,s)` meets one coset of `U` in `t+1` points and every other coset in one,
+so `ψ(B) = tψ(x₀)` for every character `ψ ≠ 1` trivial on `U`; (eq:F) then gives
+`ψ(F) = ψ(−s(ax₀⁻²U))`, both sides vanish for `ψ` not trivial on `U`, and comparing augmentations gives
+`F = (s+t+1)A − s(ax₀⁻²U)`.
+
+**What the paper now says.** The abstract, §1.2, §1.3, Remark 6.1(4) and §13 no longer present the
+exceptions as sporadic: the Baer family occurs at every square `s`, the index-3 orbits are further
+examples at `s = 16, 25, 64`, the `s = 4` index-3 orbits are the case `t = 2` of the Baer family, and the
+`s = 9` index-7 example of §13 is its case `t = 3`. §12 and §15 name the family as the subfield family,
+cite [DGM+08, Table 1] for its `s = 9` member, and claim the derivation, not priority. The numbers
+`(3,7)` at `s = 4` and `(4,13)` at `s = 9` were already in the paper; the new cases are `(5,21)` at
+`s = 16`, `(6,31)` at `s = 25`, `(8,57)` at `s = 49`, `(9,73)` at `s = 64` and `(10,91)` at `s = 81`.
+
+**The check.** Two independently written programs in `verification/baer/` compute the intersection
+numbers of `ν⁻¹(U)` for `s = 4, 9, 16, 25, 49, 64, 81`; both values are `t+1` and `s+t+1` in every case.
+`baer_brute.py` repeats the count at `s = 4` and `s = 9` by direct incidence over all 273 and 6643 lines
+instead of through the group ring. `verification/baer/BAER_CHECK.log` is the output; `VERIFICATION.md`
+§11 records what the check does and does not establish. The paper's §9, §10 and §11 and `REVIEW_TRIAGE.md`
+§9 were updated to match.
+
+**What did not change.** No numbered statement other than the new Proposition 2.12; no Lean declaration;
+no computed number of the paper. R3 (semiprimitive novelty), R4 (the three-line planar-size proof) and R7
+(the even-`s` form into Theorem 2.4) remain open for the author.

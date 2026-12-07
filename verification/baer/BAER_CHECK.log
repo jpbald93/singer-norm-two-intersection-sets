@@ -1,0 +1,18 @@
+# Baer proposition check — 2026-12-07T22:08:14Z
+
+python3 Python 3.12.3
+sympy 1.14.0
+
+$ python3 -u baer_check.py 4 9 16 25 49 64 81
+s=4 (t=2, p=2, e=2): f poly after 11 tries; |l1|=17; |U|=7; counts=[3, 7] expected=[3,7] -> OK (0.0s)
+s=9 (t=3, p=3, e=2): f poly after 39 tries; |l1|=82; |U|=13; counts=[4, 13] expected=[4,13] -> OK (0.1s)
+s=16 (t=4, p=2, e=4): f poly after 60 tries; |l1|=257; |U|=21; counts=[5, 21] expected=[5,21] -> OK (0.1s)
+s=25 (t=5, p=5, e=2): f poly after 111 tries; |l1|=626; |U|=31; counts=[6, 31] expected=[6,31] -> OK (1.1s)
+s=49 (t=7, p=7, e=2): f poly after 39 tries; |l1|=2402; |U|=57; counts=[8, 57] expected=[8,57] -> OK (6.7s)
+s=64 (t=8, p=2, e=6): f poly after 5 tries; |l1|=4097; |U|=73; counts=[9, 73] expected=[9,73] -> OK (3.5s)
+s=81 (t=9, p=3, e=4): f poly after 150 tries; |l1|=6562; |U|=91; counts=[10, 91] expected=[10,91] -> OK (65.7s)
+ALL OK
+
+$ python3 -u baer_brute.py 4 9
+brute s=4: |points|=91 expected=91; lines=273; counts=[3, 7] -> OK
+brute s=9: |points|=949 expected=949; lines=6643; counts=[4, 13] -> OK
