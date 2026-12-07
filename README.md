@@ -63,8 +63,10 @@ proof and its final congruence step (`Congruence.lean`), the `p`-adic step at a 
 itself (`ValuationZN.lean`: `heightOneVal` at a height-one prime of a Dedekind domain, and
 `separable_cyclotomic_zmod`, `Φ_N` separable mod `p` when `p ∤ N`), and Dedekind's factorisation step
 itself (`DedekindStep.lean`: `ramificationIdx_eq_one_of_separable_minpoly` from Kummer–Dedekind, and
-`heightOneVal_eq_one_of_adjoin_eq_top`, `v_𝔭(p) = 1` at every prime over `p`) — and that the cyclotomic
-identification `𝓞 K = ℤ[ζ_N]` for general `N`, and Lemma 1.4, are not formalised. The paper claims no formal
+`heightOneVal_eq_one_of_adjoin_eq_top`, `v_𝔭(p) = 1` at every prime over `p`), and the divisibility of
+Lemma 1.4 (`Lemma14.lean`: `n-m ∣ q` in any plane of order `q`) — and that the cyclotomic identification
+`𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, and the instantiation of the plane at
+`PG(2,q)`, are not formalised. The paper claims no formal
 verification and no peer review; the three-model reading it reports is an automated pre-review.
 Publishing (Zenodo, a DOI, a journal) is the author's step.
 

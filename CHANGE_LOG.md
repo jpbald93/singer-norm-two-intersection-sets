@@ -763,3 +763,41 @@ Paper 17 pages, format gate 0 fails. Release `v1.15.0`.
 Lesson: `Multiset.count` needs `DecidableEq` at the *statement*, not just in the proof, so the bridge
 lemmas carry `[DecidableEq (Ideal R)]`; and the multiplicity bridge needs `normalize Q = Q`, which for
 a polynomial over a field is `Polynomial.Monic.normalize_eq_self`.
+
+## 30. Lean: the divisibility of Lemma 1.4 (7 December 2026)
+
+The user's pick on the v1.15.0 hand-back: *Formalise Lemma 1.4 (n − m ∣ q)*.
+
+New file `Lemma14.lean` (17 declarations). The paper's proof of Lemma 1.4 uses nothing of `PG(2,q)`
+beyond the incidence axioms of a finite projective plane, so the statement is formalised for any such
+plane:
+
+- `Plane` — a finite projective plane of order `q` as a structure: `q+1` points on every line (`line_card`),
+  `q+1` lines through every point (`point_card`), a unique line through two distinct points (`line_unique`),
+  a unique point on two distinct lines (`point_unique`), with `pts`, `thru` and `hit` (the points of `K` on a
+  line) as its basic sets;
+- `sum_hit_eq_card` — **the count for `P ∉ K`**: the sum of `|K ∩ L|` over the lines through `P` is `|K|`,
+  because each point of `K` lies on exactly one such line (the `biUnion` of the `K ∩ L` is `K` and the parts
+  are disjoint), so `x(n-m) = |K| - (q+1)m`;
+- `sum_hit_eq_card_add` — **the count for `P ∈ K`**: the same sum is `|K| + q`, since `P` lies on all `q+1`
+  lines through itself and every other point of `K` on one, so `y(n-m) = |K| + q - (q+1)m`;
+- `sum_hit_eq_split`, `card_split_add` — splitting the sum by the two intersection numbers, and the two parts
+  exhausting the `q+1` lines;
+- `lemma14_divisibility` — **`(n-m) ∣ q`**: subtract the two identities in `ℤ` to get `(y-x)(n-m) = q`, note
+  `q > 0` and `n > m` force `y > x`, and read off the divisibility.
+
+Not formalised: the second sentence of Lemma 1.4 (`n-m = 1` forces `K` or its complement to be a single
+point), and the instantiation of `Plane q` at `PG(2,q)` — the abstract form is what the proof uses, and the
+counts of `PG(2,q)` are not in Mathlib.
+
+Declaration count 207 → 224; build 3289 → 3290 jobs; gate PASS (all 224 on the three standard axioms);
+tamper 45/45 → 48/48 with three new defects (a counting sum off by one, the divisibility claimed for
+`q+1`, and the split count off by one). `COVERAGE.md` gains a Lemma 1.4 row, and `THEOREM_11_SCOPE.md`,
+`VERIFICATION.md`, `PIN.md`, the receipt and `README.md` say the same; the paper's §10 now describes
+`Lemma14.lean` and names what it does not cover. Paper 17 pages, format gate 0 fails. Release `v1.16.0`.
+
+Lessons: (a) in this Mathlib the big-operator notation is `∑ x ∈ s, f x`, not `∑ x in s, f x`; (b) an
+explicit binder of a structure-dependent type (`(p : PP.Point)`) trips the unused-variable linter — make it
+implicit; (c) `Nat.cast_sub` must be applied before `push_cast` or `push_cast` consumes the subtraction;
+(d) re-opening a namespace whose name is also a structure's name (`namespace Plane` after `structure Plane`)
+breaks resolution — keep one block.

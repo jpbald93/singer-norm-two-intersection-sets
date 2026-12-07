@@ -5,11 +5,11 @@
 | repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
-| build | `lake build SingerNorm`: **3289 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean` and `DedekindStep.lean`, the last two importing `Mathlib.RingTheory.DedekindDomain.Factorization` and `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind`) |
+| build | `lake build SingerNorm`: **3290 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; the extra jobs are `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean`, `DedekindStep.lean` and `Lemma14.lean`, the last three importing `Mathlib.RingTheory.DedekindDomain.Factorization`, `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind` and `Mathlib.Algebra.BigOperators.Group.Finset.Basic`) |
 | warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean`, `TransportGeneral.lean`, `Congruence.lean`, `Padic.lean`, `ValuationZN.lean` and `DedekindStep.lean` add none |
-| axioms | 207 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
+| axioms | 224 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
 | sorries | none; the gate fails on `sorry`, `admit`, `native_decide` and on the `#print axioms` escapes |
-| tamper | 45/45 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
+| tamper | 48/48 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
 
 ## Scope
 
@@ -39,7 +39,13 @@ form. Theorem 1.3 is **partial**, and `Congruence.lean` holds the group-ring lay
 `v(ψ(T)) ≥ ⌈j/2⌉`, `padic_step_div`, `ceil_half_le`) and `p ∤ N` (`not_p_dvd_card`, `card_coprime_p`); and `ValuationZN.lean` builds the valuation at a
 height-one prime of any Dedekind domain (`heightOneVal`, multiplicative and non-negative), runs the step on
 it (`padic_step_dedekind`), and proves `Φ_N` separable mod `p` when `p ∤ N` (`separable_cyclotomic_zmod`).
-and `DedekindStep.lean` carries the Dedekind step itself: Kummer–Dedekind gives ramification
+`Lemma14.lean` carries the divisibility of Lemma 1.4: a finite projective plane as a structure (`Plane`,
+with `q+1` points on a line, `q+1` lines through a point and the two uniqueness axioms), the counting
+identities `sum_hit_eq_card` (`x(n-m)=|K|-(q+1)m` for `P ∉ K`) and `sum_hit_eq_card_add`
+(`y(n-m)=|K|+q-(q+1)m` for `P ∈ K`), and `lemma14_divisibility`: `n-m ∣ q` when every line meets `K` in
+`m` or in `n>m` points and both occur. The proof needs no Desarguesian input, so it is the lemma for every
+plane of order `q`; the instantiation at `PG(2,q)` and the lemma's second sentence (`n-m=1` forces `K` or
+its complement to be a single point) are not formalised. And `DedekindStep.lean` carries the Dedekind step itself: Kummer–Dedekind gives ramification
 index `1` at each prime over `p` when the reduction is separable
 (`ramificationIdx_eq_one_of_separable_minpoly`, with `multiplicity_eq_one_of_mem_normalizedFactors_squarefree`),
 `count_coe_eq_count_normalizedFactors` and `heightOneVal_eq_ramificationIdx` identify the valuation with

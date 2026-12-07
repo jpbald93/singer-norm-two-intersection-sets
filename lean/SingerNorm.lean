@@ -13,3 +13,4 @@ import SingerNorm.Congruence
 import SingerNorm.Padic
 import SingerNorm.ValuationZN
 import SingerNorm.DedekindStep
+import SingerNorm.Lemma14

@@ -43,8 +43,13 @@ over p when the reduction of the minimal polynomial of a generator is separable
 (`ramificationIdx_eq_one_of_separable_minpoly`), the valuation is identified with that index
 (`count_coe_eq_count_normalizedFactors`, `heightOneVal_eq_ramificationIdx`), and
 `heightOneVal_algebraMap_eq_one_of_separable_minpoly` / `heightOneVal_eq_one_of_adjoin_eq_top` give
-v_p(p) = 1 at every prime over p. What remains is the cyclotomic identification O_K = Z[zeta_N] for general
-N, which Mathlib has for prime-power levels only, and Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
+v_p(p) = 1 at every prime over p. `Lemma14.lean` carries the divisibility of Lemma 1.4: a finite projective
+plane of order q as a structure (`Plane`), the counting identities for a point outside the set
+(`sum_hit_eq_card`) and on it (`sum_hit_eq_card_add`), and `lemma14_divisibility`, n - m | q when every
+line meets K in m or in n > m points and both occur. What remains is the cyclotomic identification
+O_K = Z[zeta_N] for general N, which Mathlib has for prime-power levels only, the second sentence of
+Lemma 1.4 (n - m = 1 forces K or its complement to be a single point), and the instantiation of the plane at
+PG(2,q). The m = 2 case of Lemma 1.7 is over odd q only.
 Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
@@ -68,9 +73,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `58a998fdde067a31bdd9b8bcfd39c889cc257abeffb09281a95eb561dc764818` |
-| typeset source | `paper/paper.tex`, sha256 `4251a399779d6a93d60ab9e814485b2962ca6389023e84707fdc509a493e6e32` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 200816 bytes, sha256 `e1b614ddf06b49406f97898b6dd73a6620ee04e10c514c78eff7d2ad6ade8690` |
+| source | `paper/PAPER.md`, sha256 `d3e9ac19137a4000faf234c01f6fa3c4f56803fc68c49e2eb4c148d149667e2d` |
+| typeset source | `paper/paper.tex`, sha256 `5ff40125a850db8a99ae82b631512b68748069f6adc1307e8ec550e147fbf277` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 202129 bytes, sha256 `ad7aa8efd80018cf8feb59d489c2d6003cf3c9debefd88d15efab3267d480322` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
