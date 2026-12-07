@@ -24,8 +24,14 @@ g_E = -g_K^2 at the quadratic extension E/K, so that line_sum_identity_transport
 with no character hypotheses left. (In the course of that, the hypothesis of Singer's lemma was corrected:
 the equation psi (tr3 x) = psi x is not "psi factors through the trace" and made the lemma vacuous in odd
 characteristic; it is now the character of the subfield composed with the trace, which is what the proof
-uses and what the paper's sentence says.) What is left is the transport of nu(l_1) into Z[K*/F_s*]. It proves
-nothing else of Theorem 1.1 itself. Its own pins, build, axiom audit
+uses and what the paper's sentence says.) Since 7 December it also carries the norm image across:
+`TransportLine.lean` gives the coefficient function of nu(l_1) on K*/F_s* (character sums -(psi(B))^2,
+augmentation s^2+1) and identifies it with 2A - B.B by Fourier inversion; `TransportGeneral.lean` gives a
+general line c l_1: the fibre count of nu(c l_1) is the shift of that function by the class of nu(c)
+(`mulShift`, with `sum_mulShift` and `mulShift_char`, and `normClass_mul` for the multiplicativity of the
+norm class), so nu(c l_1) = nu(c)(2A - B.B). That is Theorem 1.1 for every line, the lines of PG(2,s^2)
+being the sets c l_1. Theorem 1.3 is not formalised, and the m = 2 case of Lemma 1.7 is over odd q only.
+Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
 to the tree only in part (gate, axiom audit, tamper, unused-variable check, name anchors). The pins below
@@ -48,9 +54,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `f841c5b09d298386e5d0cc52a0d7d4ea860d2d0c9c0e35ab360448576c4722e5` |
-| typeset source | `paper/paper.tex`, sha256 `ff974f3c3f2c1d1116d1427078142ca6e50f7c0a52f63c70b76c778355b2997b` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 193998 bytes, sha256 `4b1729e2a9f3aeedd9624581cd42152a6038c1d50f7e36b45de9448f4f7cca6c` |
+| source | `paper/PAPER.md`, sha256 `b4e9dea3017a4678e1916c348c4a6cb65a1be2ecb69f3746311a6c9abbf55490` |
+| typeset source | `paper/paper.tex`, sha256 `b694467e1647763c3e6d0b6d4a714adccef018e24963c6c009b44fdaac26b10a` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 195067 bytes, sha256 `116a51ec231ba80870c1db4e0e58aafd2ec53e1f2e076575808749f1a9a0efb9` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

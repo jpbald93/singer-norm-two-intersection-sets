@@ -593,3 +593,36 @@ Declaration count 151 → 166; build 3236 jobs; gate PASS (all 166 on the three 
 `COVERAGE.md`, `THEOREM_11_SCOPE.md`, `VERIFICATION.md`, `PIN.md` and the receipt say the same; the paper's §10
 now states the transport and says exactly what is missing (the general line, and Theorem 1.3). Release
 `v1.10.0`.
+
+## 25. Lean: the general line `ν(c ℓ₁) = ν(c) · ν(ℓ₁)` (7 December 2026)
+
+The user's pick on the v1.10.0 hand-back: *Formalise a general line*.
+
+New file `TransportGeneral.lean` (10 declarations):
+
+- `mulShift g f` — **the coefficient function of `g · X`** in `Z[A]`: the coefficient of `[g]X` at `a` is
+  `f (g⁻¹ a)`; `mulShift_apply` its pointwise form;
+- `sum_mulShift` — the augmentation is translation-invariant; `mulShift_char` — **the character law**
+  `ψ(g · X) = ψ(g) ψ(X)`;
+- `normElement_mul`, `normClass_mul` — **`ν` is multiplicative on units**, `ν(c x) = ν c · ν x`;
+- `transCoeffMul` — **the fibre-count function of `ν(c ℓ₁)`**: the number of points of `c ℓ₁` of each norm
+  class;
+- `transCoeffMul_eq` — **it is the shift of `transCoeff` by the class of `ν c`**: both count the points of
+  `ℓ₁` classified by `ν c · ν y`, so the translation by `ν c` is exactly multiplication by `[ν c]` in the
+  group ring;
+- `transCoeffMul_eq_mulShift_twoAminusBB`, `exists_transCoeffMul` — **`ν(c ℓ₁) = ν(c)(2A − B·B)`**, and its
+  existential form: Theorem 1.1 for every line, since the lines of `PG(2,s²)` are by definition the sets
+  `c ℓ₁`.
+
+No second Fourier inversion is needed: the shift identity composes with `transCoeff_eq_twoAminusBB`.
+Theorem 1.3 (the valuation in `Z[ζ_N]`) remains open, as does the `m = 2` case of Lemma 1.7 over even `q`.
+
+Declaration count 166 → 176; build 3237 jobs; gate PASS (all 176 on the three standard axioms); tamper
+30/30 → 33/33 with three new defects (the shift in the wrong direction, a wrong character factor, a
+dropped hypothesis). `COVERAGE.md` row 20 becomes FULL for every line, `THEOREM_11_SCOPE.md`,
+`VERIFICATION.md`, `PIN.md` and the receipt say the same; the paper's §10 now states the general line and
+says exactly what is missing (Theorem 1.3). Paper 16 pages, format gate 0 fails. Release `v1.11.0`.
+
+Lesson: rewriting `normElement_mul` under `Units.mk0` hits the dependent-motive wall — go through
+`Units.ext` (and `QuotientGroup.mk_mul`) instead; and the filter in `transCoeffMul_eq` needs the finset type
+written out, or `Quotient.out`'s type is an unsolved metavariable.

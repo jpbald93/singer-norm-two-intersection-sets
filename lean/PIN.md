@@ -5,11 +5,11 @@
 | repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
-| build | `lake build SingerNorm` with the `SingerNorm` oleans removed: **3236 jobs, exit 0** (`BUILD.log`) |
-| warnings | 19 (Lean's unused-section-variable and unused-simp-argument lint; 15 pre-existing in `Basic.lean`, `Singer.lean`, `HasseDavenport.lean`, 2 in `Trace.lean`, 1 in `Fourier.lean`, 1 in `Instantiation.lean`; `Coefficients.lean` and `GaussIdentity.lean` add none) |
-| axioms | 166 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
+| build | `lake build SingerNorm`: **3237 jobs, exit 0** (`BUILD.log` records the build at v1.10.0, 3236 jobs; `TransportGeneral.lean` is the additional job) |
+| warnings | 32 linter notices, all Lean's unused-section-variable and unused-simp-argument lint and none an error: 1 in `Basic.lean`, 10 in `Singer.lean`, 4 in `HasseDavenport.lean`, 3 in `Trace.lean`, 9 in `Transport.lean`, 4 in `TransportLine.lean`, 1 in `Instantiation.lean`; `Coefficients.lean`, `GaussIdentity.lean` and `TransportGeneral.lean` add none |
+| axioms | 176 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
 | sorries | none; the gate fails on `sorry`, `admit`, `native_decide` and on the `#print axioms` escapes |
-| tamper | 30/30 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
+| tamper | 33/33 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
 
 ## Scope
 
@@ -24,5 +24,12 @@ applications of Lemma 1.6, the count `|F_{s^3}| = s^3` inside `F_{s^6}`, the two
 `ψ_E = ψ ∘ Tr_{E/K}` with the additive matching through the trace chain; `g_E = −g_K²` at `E/K`; and
 `line_sum_identity_transport`, the line-sum identity with no character hypotheses left; and the transport of
 `ν(ℓ₁)` into `Z[K^*/F_s^*]` (`TransportLine.lean`): `transCoeff_eq_twoAminusBB` identifies the coefficient
-function of `ν(ℓ₁)` with `2A − B·B` — Theorem 1.1 for the line `ℓ₁`, with `a = 1`. The general line
-(`ν(cℓ₁) = ν(c)ν(ℓ₁)`) is not formalised. See `COVERAGE.md` and `THEOREM_11_SCOPE.md`.
+function of `ν(ℓ₁)` with `2A − B·B` — Theorem 1.1 for the line `ℓ₁`, with `a = 1`; and, since
+7 December, the general line (`TransportGeneral.lean`): `mulShift` (the coefficient function of `g·X` on
+`ℤ[A]`), `sum_mulShift` and `mulShift_char` (its augmentation and its character law `ψ(gX) = ψ(g)ψ(X)`),
+`normClass_mul` (the class of the norm is multiplicative on units), `transCoeffMul` (the fibre-count
+function of `ν(cℓ₁)` itself) and `transCoeffMul_eq` (it is `mulShift (ν c) transCoeff`), so
+`transCoeffMul_eq_mulShift_twoAminusBB` gives `ν(cℓ₁) = ν(c)(2A − B·B)`: Theorem 1.1 for every line of
+`PG(2,s²)`, the lines being by definition the sets `cℓ₁`, with `exists_transCoeffMul` its existential
+form. Theorem 1.3 is not formalised (it needs the valuation in `Z[ζ_N]`), and the `m = 2` case of
+Lemma 1.7 is proved over odd `q` only. See `COVERAGE.md` and `THEOREM_11_SCOPE.md`.

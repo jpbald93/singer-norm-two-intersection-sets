@@ -124,9 +124,13 @@ name the character.
    `∑_{ℓ₁}χ = −(∑_Bψ)²` with no character hypotheses. `TransportLine.lean` then carries the norm image
    into `Z[K^*/F_s^*]` — `chiField`, `normClass`, `transCoeff`, character sums `−(ψ(B))²`, augmentation
    `s²+1` — and `transCoeff_eq_twoAminusBB` identifies it with `2A − B·B` by Fourier inversion. That is
-   Theorem 1.1 for the line `ℓ₁`, with `a = 1`. What remains is the general line: `ν(cℓ₁) = ν(c)ν(ℓ₁)`,
-   whose translation by the class of `ν(c)` is not formalised, and Theorem 1.3. The paper's §10 claim is
-   unaffected and stays exact: Theorem 1.1 for a general line is not machine-checked. What is now known, and was not before, is exactly where the difficulty sits, that the
+   Theorem 1.1 for the line `ℓ₁`, with `a = 1`. The general line is in the tree too, 7 December,
+   in `TransportGeneral.lean`: `mulShift` (the coefficient function of `g·X`), `sum_mulShift`,
+   `mulShift_char`, `normClass_mul`, `transCoeffMul` (the fibre count of `ν(cℓ₁)`), `transCoeffMul_eq`
+   (it is `mulShift (ν c) transCoeff`), and `transCoeffMul_eq_mulShift_twoAminusBB` /
+   `exists_transCoeffMul`, so `ν(cℓ₁) = ν(c)(2A − B·B)`. Theorem 1.1 for a general line is now
+   machine-checked, for odd characteristic and for the additive character the chain requires.
+   Theorem 1.3 remains unformalised: it needs the valuation in `Z[ζ_N]`. What is now known, and was not before, is exactly where the difficulty sits, that the
    chain's arithmetic is correct, that every counting statement and every Gauss sum the chain needs is proved,
    that the Fourier inversion is a theorem, that `2A − B·B` is a theorem with the augmentation and the
    character values the proof requires, and that the identity of the two line sums follows from the
