@@ -661,3 +661,31 @@ Lessons: (a) in this quotient the `⁻¹` of a *product* does not rewrite with `
 `exact congrArg (fun x => g⁻¹ * x) (inv_inv b)`; (b) `ψ⁻¹ a = ψ a⁻¹` is `rw [MulChar.inv_apply_eq_inv]; simp`;
 (c) `Nat.dvd_sub` takes two arguments; (d) a tamper defect must break provability — weakening
 `f ≤ m` to `f ≤ m+1` does not, deleting the hypothesis does.
+
+## 27. Lean: the `𝔭`-adic step of Theorem 1.3 (7 December 2026)
+
+The user's pick on the v1.12.0 hand-back: *Build the 𝔭-adic step*.
+
+New file `Padic.lean` (5 declarations). The congruence `p^f | ψ(T)` is proved prime by prime in
+`O = Z[ζ_N]`, and the file separates the two halves of that argument:
+
+- `padic_step` — **the valuation inequality of the proof.**  At a prime `𝔭 | p`, with `v` the valuation
+  (ℤ-valued, as at an unramified prime), `p^j | ψ(S)ψ̄(B)²` gives `v(ψ(S)) ≥ j - 2v(ψ̄(B))` and
+  `ψ(B)ψ̄(B) = s` gives `v(ψ(B)) + v(ψ̄(B)) = e`, so
+  `v(ψ(T)) = v(ψ(S)ψ̄(B)) ≥ ⌈j/2⌉`;
+- `padic_step_div` — the same from the divisibility form `j ≤ v(ψ(S)) + 2v(ψ̄(B))`;
+- `ceil_half_le` — `⌈j/2⌉ ≤ m` from Lemma 1.4's `j ≤ 2m`, the bound `congruence_final` takes;
+- `not_p_dvd_card`, `card_coprime_p` — **`p ∤ N`** for `N = p^{2m} + p^m + 1` (`N ≡ 1 mod p`), the
+  reason `p` is unramified in `Z[ζ_N]`.
+
+What remains is the construction of the valuation: that an unramified `p` gives a ℤ-valued valuation at
+each `𝔭 | p` of `Z[ζ_N]` is not in Mathlib — its cyclotomic ramification theory
+(`NumberTheory/Cyclotomic/`, `NumberField/Cyclotomic/Ideal.lean`, `RamificationInertia/`) covers the
+totally ramified case `p | n`.  The paper's §10 sentence says exactly that.
+
+Declaration count 187 → 192; build 3239 jobs; gate PASS (all 192 on the three standard axioms); tamper
+36/36 → 39/39 with three new defects (a wrong ceiling `⌈j/2⌉`, a false claim that `p | N`, and a wrong
+exponent bound in `ceil_half_le`).  Paper 16 pages, format gate 0 fails.  Release `v1.13.0`.
+
+Lesson: `Nat.dvd_sub` takes two arguments; `p ∤ p^{2m} + p^m + 1` is done by two subtractions rather than
+by `omega`; `max_eq_left` needs `b ≤ a` (not `¬ a ≤ b`), so the case split must be stated in that shape.

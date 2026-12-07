@@ -10,3 +10,4 @@ import SingerNorm.Transport
 import SingerNorm.TransportLine
 import SingerNorm.TransportGeneral
 import SingerNorm.Congruence
+import SingerNorm.Padic

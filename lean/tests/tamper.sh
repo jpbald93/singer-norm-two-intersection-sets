@@ -14,6 +14,7 @@ SRC8=SingerNorm/GaussIdentity.lean
 SRC9=SingerNorm/TransportLine.lean
 SRC10=SingerNorm/TransportGeneral.lean
 SRC11=SingerNorm/Congruence.lean
+SRC12=SingerNorm/Padic.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
@@ -25,6 +26,7 @@ cp "$SRC8" /tmp/tamper_orig8.lean
 cp "$SRC9" /tmp/tamper_orig9.lean
 cp "$SRC10" /tmp/tamper_orig10.lean
 cp "$SRC11" /tmp/tamper_orig11.lean
+cp "$SRC12" /tmp/tamper_orig12.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -36,6 +38,7 @@ before8=$(sha256sum "$SRC8" | cut -d' ' -f1)
 before9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 before10=$(sha256sum "$SRC10" | cut -d' ' -f1)
 before11=$(sha256sum "$SRC11" | cut -d' ' -f1)
+before12=$(sha256sum "$SRC12" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
@@ -49,6 +52,7 @@ try() { # name, file, sed-expression
   cp /tmp/tamper_orig9.lean "$SRC9"
   cp /tmp/tamper_orig10.lean "$SRC10"
   cp /tmp/tamper_orig11.lean "$SRC11"
+  cp /tmp/tamper_orig12.lean "$SRC12"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -129,6 +133,12 @@ try "wrong group-ring product" "$SRC11" 's/^  fun a => ∑ b, f b \* g (b⁻¹ \
 try "dropped hypothesis (congruence)" "$SRC11" 's/ (hfm : f ≤ m)$//'
 # 36. the congruence step concluding at the wrong modulus
 try "wrong modulus (congruence)" "$SRC11" 's/    ∀ a, ((T a : ℤ) : ZMod (p \^ f)) = (((∑ b, S b : ℤ)) : ZMod (p \^ f)) := by/    ∀ a, ((T a : ℤ) : ZMod (p \^ (f + 1))) = (((∑ b, S b : ℤ)) : ZMod (p \^ f)) := by/'
+# 37. the wrong ceiling in the p-adic step
+try "wrong ceiling (padic)" "$SRC12" 's|≥ (j + 1) / 2 := by|≥ (j + 3) / 2 := by|'
+# 38. a false statement about p dividing N
+try "false p | N" "$SRC12" 's/¬ p ∣ p \^ (2 \* m) + p \^ m + 1 := by/¬ p ∣ p ^ (2 * m) + p ^ m := by/'
+# 39. a strengthened hypothesis in the divisibility form
+try "wrong exponent bound (ceil)" "$SRC12" 's|: (j + 1) / 2 ≤ m := by|: (j + 3) / 2 ≤ m := by|'
 cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
@@ -140,6 +150,7 @@ cp /tmp/tamper_orig8.lean "$SRC8"
 cp /tmp/tamper_orig9.lean "$SRC9"
 cp /tmp/tamper_orig10.lean "$SRC10"
 cp /tmp/tamper_orig11.lean "$SRC11"
+cp /tmp/tamper_orig12.lean "$SRC12"
 after=$(sha256sum "$SRC" | cut -d' ' -f1)
 after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -151,6 +162,7 @@ after8=$(sha256sum "$SRC8" | cut -d' ' -f1)
 after9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 after10=$(sha256sum "$SRC10" | cut -d' ' -f1)
 after11=$(sha256sum "$SRC11" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after12=$(sha256sum "$SRC12" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ] && [ "$before12" = "$after12" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]

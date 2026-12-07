@@ -33,8 +33,10 @@ norm class), so nu(c l_1) = nu(c)(2A - B.B). That is Theorem 1.1 for every line,
 being the sets c l_1. Theorem 1.3 is partial: `Congruence.lean` has the group-ring layer of its proof
 (the product `conv` with `sum_conv` and `conv_char`, `lineCount` = F = S . nu(l_1)^(-1) with
 `lineCount_eq_count` and `char_lineCount`, F = mA + p^j X, the bound max{0, j-2e+2v} + (e-v) >= j/2, and
-the final step `congruence_final`), but not the p-adic input psi(T) in p^f O for the primes of Z[zeta_N]
-above p, nor Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
+the final step `congruence_final`), and `Padic.lean` has the p-adic step at a prime (`padic_step`:
+v(psi T) >= ceil(j/2), `padic_step_div`, `ceil_half_le`, and p not dividing N as `not_p_dvd_card` /
+`card_coprime_p`). What remains is the construction of that valuation for Z[zeta_N] (unramified p; Mathlib
+covers only p | n) and Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
 Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
@@ -58,9 +60,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `3f8da8f394fea7055307e6fd8a63cf38d621158db3680c9f3ddf8deff8a0dd5d` |
-| typeset source | `paper/paper.tex`, sha256 `2385bdcda4867657f8943c89093ee991196f30715bf799c4b3320a9381392c0f` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 197525 bytes, sha256 `e00941aead7e2996af14f5e3652f0cc4c1de5daa4ea36a59631ad95587009e8d` |
+| source | `paper/PAPER.md`, sha256 `301586f7a2be27fe9161e81cdce494f9465a14f7da1433c1272b3579a5004f7f` |
+| typeset source | `paper/paper.tex`, sha256 `525169dde70cd6e2f76ab2075e08e0cf8977e114ff59886df30d6519177b1543` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 198345 bytes, sha256 `ddbf5d13a91bb8b6307fc8b6ff2ba52681883365c7b7e1a316dab1215f3e80e2` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
