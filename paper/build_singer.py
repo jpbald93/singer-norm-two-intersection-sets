@@ -84,6 +84,7 @@ preamble = r"""\documentclass[11pt]{article}
 \newcommand{\K}{\mathbb{K}}
 \newcommand{\BBL}{\mathbb{L}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Tr}{\mathrm{Tr}}
 \newcommand{\N}{\mathrm{N}}
 \newcommand{\Int}{\mathrm{Int}}

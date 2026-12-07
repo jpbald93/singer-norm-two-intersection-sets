@@ -64,6 +64,11 @@ row("no unresolved references in the PDF", "ok" if "??" not in txt else "FAIL",
     f"{txt.count('??')} '??'" if "??" in txt else "")
 row("no missing glyphs in the log",
     "ok" if "Missing character" not in (HERE/"paper.log").read_text() else "FAIL")
+# xelatex in nonstopmode skips an undefined macro and prints the PDF without it; the glyph check does not see it
+log = (HERE/"paper.log").read_text()
+row("no undefined control sequence in the log",
+    "ok" if "Undefined control sequence" not in log else "FAIL",
+    f"{log.count('Undefined control sequence')} undefined" if "Undefined control sequence" in log else "")
 
 mine = [r for r in rows if r[1] == "FAIL"]
 REC.mkdir(exist_ok=True)
