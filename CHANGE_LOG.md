@@ -984,3 +984,38 @@ and the whole recent literature counts intersections with **planes**, not lines 
 *Classifying sets of type (4,n)* (2024), read in full, finds the only non-standard set for `m ≤ 4` to be a
 39-set of type `(3,7)` in `PG(3,8)`, a plane-type object that says nothing about the paper's question.
 That is why §1's "open for five decades" needed its qualifier rather than a retraction.
+
+## 34. All fifteen layers: the battery on the tree at the pin (7 December 2026)
+
+Layers 4–9 had been waived at v1.19.0 with the reason "they presuppose a tree that proves the paper's
+numbered statements". That is true of the ladder's intent but not of the harness: every one of those checks
+is a property of the declarations that exist — hypotheses used, conclusions used, forbidden constructs,
+tamper, mutation, contradiction — and a partial tree carries them for what it has. They were therefore run
+on the pinned tree (`ed6783d`, fresh clone of v1.19.0), on jack, and the paper's §11 now reports them as
+run rather than waived. This round changes **no Lean file**: the tree stays at `ed6783d`, and the
+264 / 53 / 3,291 numbers stand.
+
+**The run.** `bash ~/leancheck/runall.sh singer_run --fast` at 20:58–21:09 UTC and
+`gapcheck.py` (ablation and inventory) at 21:12–22:05 UTC. Records: `LEAN_BATTERY.md` and
+`verification/battery/` (the harness report and log, the gapcheck report and inventory, the linter's JSON).
+
+**Results, in the paper's numbering.** Layer 4, hypotheses used: 146 declarations with hypotheses, 274
+ablation jobs, 272 needed, 2 unused (`1 ≤ m` in `congruence_final`, `hcard` in `lineB_sum`), 0 skipped,
+0 timeouts, every control compiled. Layer 5, conclusion used: 211 theorems, 446 mutants, 443 killed,
+0 survived, 3 killed only by timeout (`transCoeffMul_eq_mulShift_twoAminusBB`, `exists_transCoeffMul`,
+`transCoeff_char_twoAminusBB`); 26 declarations produced no mutant, and the formalised Lemma 1.4
+(`lemma14_divisibility`) is one of them, so the axiom audit is its only machine evidence. Layer 6,
+forbidden constructs: the token scan is clean and the linter's 2 warnings are the unused `hcard` and
+nothing else. Layer 7, tamper: 53 rejected, 0 missed, tree restored byte-identically. Layer 8, mutation:
+the same 446 mutants, no survivor. Layer 9, contradiction: 0 contradictory hypothesis sets in 211 probes
+(152 with hypotheses, 59 with none, 0 invalid, 0 timeout).
+
+**What the run does not establish, and is now written down.** The model-assisted half of layer 5 —
+witnesses that the hypotheses are inhabited — was skipped by the harness's `--fast` flag and produced no
+jobs; `LEAN_BATTERY.md` records that as a coverage hole rather than a pass, and no `*_sat` witness theorem
+exists in the tree. Layer 10's automatic inventory flags 44 of 52 notions as unbridged, which measures the
+heuristic: the manual bridge record covers 14 notions and is the number the paper quotes.
+
+**The two unused hypotheses were not removed.** Dropping `hcard` or `1 ≤ m` would strengthen a Lean
+statement that no sentence of the paper claims, so the change belongs to the mathematics, not to a
+verification pass. They are recorded as UNUSED, which is what the layer asks for.

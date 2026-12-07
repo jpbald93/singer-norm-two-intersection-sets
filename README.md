@@ -22,6 +22,7 @@ unmodified.
 | `LAYER10_BRIDGES.md` | layer 10: the paper's definitions against the Lean objects, 14 rows |
 | `LAYER11_ANCHORS.md` | layer 11: the names the paper cites, the numbers it prints, and what the pin says |
 | `LAYER13_COMPARISON.md` | layer 13: a blind re-statement of the eleven results by a writer with the prose alone, and the comparison |
+| `LEAN_BATTERY.md`, `verification/battery/` | the battery: layers 1–10 run at the pin on jack, with the harness report, the ablation/inventory run and the linter's output; the two UNUSED hypotheses and the three timeout mutants are named in it |
 | `LAYER14_RESTATEMENT_AUDIT.md` | layer 14: every declaration at the pin against the sentence it is attached to |
 | `LAYER15_CLAIMS.md` | layer 15: eighteen claims against the cited sources, with the evidence level of each |
 | `NOVELTY_FULLTEXT.md` | the full-text pass on the two blind spots (the identity; the 2017–2026 `(m,n)` literature) |

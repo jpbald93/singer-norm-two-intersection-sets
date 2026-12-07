@@ -19,6 +19,10 @@ DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected
 TICK = re.compile(r'`([^`\n]+)`')
 IDENT = re.compile(r'^([a-z][A-Za-z0-9_\']*)$')
 MODULE = re.compile(r'^([A-Z][A-Za-z0-9_]*\.lean)$')
+# tokens the paper puts in backticks that are not Lean names: proof terms it says are absent, a
+# commit abbreviation, and one-letter mathematical variables
+NON_NAME = {'sorry', 'admit', 'native_decide', 'propext', 'decide', 'simp'}
+
 # namespaces that the tree opens around declaration blocks
 NS_DEFAULT = 'SingerNorm'
 
@@ -74,7 +78,8 @@ def main():
         seen.add(tok)
         if MODULE.match(tok):
             mods.append(tok)
-        elif tok in ('sorry',) or tok.startswith('v'):
+        elif (tok in NON_NAME or re.match(r'^[0-9a-f]{7,40}$', tok)
+              or (len(tok) == 1 and tok.isalpha())):
             other.append(tok)
         elif IDENT.match(tok):
             names.append(tok)

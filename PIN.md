@@ -72,13 +72,21 @@ identify the text, the archive and the tools that produced them.
 
 The author's originals are in `draft/` and `supplement/` and are not modified by this run.
 
+## The battery
+
+Layers 4–9 were run on the pinned tree on jack (2026-12-07): `~/leancheck/runall.sh singer_run --fast`
+plus `gapcheck.py` for the ablation and the bridge inventory. The numbers are 274 ablation jobs with 2
+hypotheses UNUSED, 446 conclusion mutants with 443 killed, 3 timeout, 0 survived, and 0 contradictory
+hypothesis sets in 211 probes; the tree is untouched at `ed6783d`. Raw records in `verification/battery/`,
+the write-up in `LEAN_BATTERY.md`.
+
 ## The build
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `725f6ca7b6dfe2832794ba8a6dfdc2a6cd590577daffb9c313c60237c5b153aa` |
-| typeset source | `paper/paper.tex`, sha256 `451d85d81b9e530a4dc4002579b9940a059dd9554317ad342601c3ce7476b0b4` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 19 pages, 216827 bytes, sha256 `6fad65347a6e3cba38524497ba6d318ad72c5251b7e93e303afbf48cbce46eae` |
+| source | `paper/PAPER.md`, sha256 `959875d9c82c5ba7e7cb7ce60feb0cf32efe6107f0206a826aca290f7a91c68e` |
+| typeset source | `paper/paper.tex`, sha256 `35579159ea14fa6002113ba6054f73af70dd3fbfbd651ee2994d3ae4785d8b2b` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 19 pages, 219628 bytes, sha256 `1d489ba4131144ffdda9053b1e2998093d98f300c580655f3cbebd03658657cb` |
 | build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
 | format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

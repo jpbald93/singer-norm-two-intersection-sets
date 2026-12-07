@@ -1,9 +1,10 @@
 # VERIFICATION — what was run, what was re-run, and what was not
 
 This paper has a **partial Lean development**, described in §8, and makes no claim of full formal
-verification. Layers 4–9 of the series' fifteen-layer battery presuppose a tree that proves the paper's
-numbered statements, and this one proves the statements §8 lists and no others; those six layers are
-waived, and §5 records the waiver. Layers 10–15 do not presuppose a complete tree, and they **were** run,
+verification. All fifteen layers of the series' battery **were** run. Layers 4–9 are properties of the
+declarations that exist, so the partial tree carries them for the 267 declarations and 211 theorems it has
+— with the counts in §5 and the raw records in `verification/battery/` and `LEAN_BATTERY.md`. Layers 10–15
+were run
 on the formalised part and per declaration: definition bridges (10), name and line anchors (11), the
 prose read against the code (12), a blind re-statement (13), the declaration-by-declaration audit (14)
 and the claim-by-claim comparison with the sources (15). Nothing in this record or in the paper says that
@@ -18,7 +19,7 @@ describes, by its own gate and axiom audit.
 | 1 novelty gate | `GATE.md`, `SCOUT.md` | 22 rows: 12 `NONE-FOUND`, 4 `EXISTS-PARTIAL` with a named gap, 6 `EXISTS-FULL` (all lemmas or results the paper does not claim); decision `REFRAME` |
 | 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
 | 3 formalisation | `lean/`, `lean/COVERAGE.md`, `lean/PIN.md` | a partial tree: 264 declarations, gate PASS, no `sorry`, three standard axioms; §7 says statement by statement what it proves |
-| 4 battery | `lean/gate.sh`, `lean/tests/tamper.sh` | the parts that apply to a partial tree: gate, axiom audit, forbidden-token scan, 48 planted defects rejected; layers 4–15 not applied (no tree for the paper's statements) |
+| 4 battery | `LEAN_BATTERY.md`, `verification/battery/` | all fifteen layers run at the pin: gate PASS 264 declarations, 3,291 jobs; tamper 53/53; 274 ablation jobs with 2 hypotheses UNUSED; 446 conclusion mutants, 443 killed, 3 timeout, 0 survived; 0 contradictory hypothesis sets; linter 2 warnings (the unused `hcard`) |
 | 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 19 pages, 14 numbered sections, 249-word abstract, 20 references, 0 format fails |
 | 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
 | 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
@@ -67,21 +68,23 @@ ones, not the ones the paper's CP-SAT run used.
 
 ## 5. The fifteen layers
 
-The series checks a paper in fifteen layers. The six that presuppose a complete tree are waived here and
-the waiver is recorded rather than implied; the six that do not were run on the formalised part. The
-paper's §11 summarises the same list for a reader; this is the record.
+The series checks a paper in fifteen layers. All fifteen were run. Layers 4–9 are properties of the
+declarations a tree contains and were run at the pin on jack (2026-12-07); the partial tree carries them for
+what it has, and the counts below say how far each reaches. Layers 10–15 were run on the formalised part, per
+declaration. Raw records in `verification/battery/`; the run is written up in `LEAN_BATTERY.md`. The paper's
+§11 summarises the same list for a reader; this is the record.
 
 | layer | run? | result | record |
 |---|---|---|---|
 | 1 build | yes | `lake build SingerNorm` at `ed6783d`: 3291 jobs, exit 0 | `lean/BUILD.log` |
 | 2 no hole | yes | no `sorry`/`admit`/`native_decide` in `SingerNorm/` | `lean/gate.sh` |
 | 3 axioms | yes | 264 declarations, each with one `#print axioms` report, all on the three standard axioms | `lean/AXIOMS.log` |
-| 4 hypotheses used | **no — waived** | presupposes the paper's statements in the tree | — |
-| 5 conclusion used | **no — waived** | same | — |
-| 6 forbidden constructs | **no — waived** | the gate's token scan is a heuristic, not this layer | — |
-| 7 tamper | **no — waived** | the gate's 53 planted defects test the gate, not each proof | — |
-| 8 mutation | **no — waived** | presupposes the paper's statements in the tree | — |
-| 9 contradiction | **no — waived** | same | — |
+| 4 hypotheses used | yes | 146 declarations with hypotheses, 274 jobs: 272 NEEDED, 2 UNUSED (`congruence_final`'s `1 ≤ m`, `lineB_sum`'s `hcard`), 0 skipped, 0 timeout, controls compiled | `verification/battery/GAPCHECK_REPORT_2026-12-07.md` |
+| 5 conclusion used | yes (mutation half); satisfiability **not established** | 211 theorems, 446 mutants, 443 killed, 3 killed only by timeout, 0 survived; 26 declarations produced no mutant; the model-assisted witness pass was skipped by `--fast` and is recorded as a coverage hole | `verification/battery/RUNALL_REPORT_2026-12-07.md` |
+| 6 forbidden constructs | yes | token scan clean; linter 2 warnings in 17 files, both the unused `hcard` in `psiB` and `lineB_sum` | `verification/battery/lint.json` |
+| 7 tamper | yes | 53 planted defects rejected, 0 missed, tree restored byte-identically | `lean/tests/tamper.sh` |
+| 8 mutation | yes | 446 mutants over 211 theorems: 443 killed, 3 timeout, 0 survived, 0 unattributed | `verification/battery/RUNALL_REPORT_2026-12-07.md` |
+| 9 contradiction | yes | 211 probes: 0 contradictory, 152 ok, 59 no-hypothesis, 0 invalid, 0 timeout | `verification/battery/RUNALL_REPORT_2026-12-07.md` |
 | 10 definition bridges | yes | 14 definitions bridged, 3 narrowings found, none that changes a sentence | `LAYER10_BRIDGES.md` |
 | 11 name / line anchors | yes (names; no line anchors exist in this paper) | 12 modules, 54 declaration names, 0 failures | `paper/NAMECHECK.log`, `LAYER11_ANCHORS.md` |
 | 12 prose against code | yes | the counts of §10 corrected: 264 gated of 267 declarations; Theorem 2.4 for odd `s` | §10 of the paper |
@@ -89,11 +92,14 @@ paper's §11 summarises the same list for a reader; this is the record.
 | 14 restatement audit | yes | 267 declarations: 122 same, 10 narrower, 135 support, 0 stronger/different/orphan | `LAYER14_RESTATEMENT_AUDIT.md` |
 | 15 claims against sources | yes | 18 claims; 2 wording corrections; the two blind spots closed by a second pass | `LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md` |
 
-Two things the table makes plain and the paper should not be read without. Layer 13 is at **reduced
+Three things the table makes plain and the paper should not be read without. Layer 13 is at **reduced
 strength**: the skill's instrument is a Lean comparison of the blind statements with the real ones, and
-the blind writer had no Lean, so the comparison is textual against the `#check`ed signatures. And layers
-10–15 say nothing about the hand proofs of §3–§8: they establish that the Lean statements say what the
-paper says where they exist, that the names are real and that the claims are sourced.
+the blind writer had no Lean, so the comparison is textual against the `#check`ed signatures. The
+satisfiability half of layer 5 was not run — no witnesses were searched for — so nothing in this record
+says the hypotheses are inhabited. And layers 4–9 and 10–15 together say nothing about the hand proofs of
+§3–§8: they establish that the tree's proofs use their hypotheses and conclusions as stated, that the Lean
+statements say what the paper says where they exist, that the names are real and that the claims are
+sourced.
 
 ## 6. The format gate
 
@@ -150,8 +156,9 @@ setup of §2 — `unitsPow` for the units of `F_s`, `F_{s^2}`, `F_{s^3}` inside 
 
 What it does not do: Theorem 1.1 has both analytic inputs now — Lemma 1.6 and Lemma 1.7 for `m = 2` at every `q` — its counting step, its Fourier inversion, its instantiated character-of-the-image identity and, since 6 December, its coefficient side: `2A − B·B` is a function on `K^*/F_s^*` with augmentation `s²+1`, both sides are now known to have that augmentation, and its character values `−ψ(B)²` determine it (`eq_twoAminusBB`). Since 6 December the analytic identity is in the tree as far as the Gauss sums go: the division by `q − 1` is `sum_traceZero_eq_card_mul`, the two line sums are `g_E/s²` and `g_K/s` (`sum_line_E`, `sum_line_K`), and `line_sum_identity` assembles them into `∑_{ℓ₁}χ = −(∑_Bψ)²` given the identification of the two characters, which `Transport.lean` then provides (`line_sum_identity_transport`). In `Transport.lean` it builds that identification: `chiTransport` is `χ_E = χ_K ∘ N` as a `MulChar` of `E`, nontrivial whenever `χ_K` is because the norm is onto `K` (`normE_surjective`, from `FiniteField.norm_surjective`), and trivial on `F_{s²}^*` because `N c = c^{s+1} ∈ F_s^*` for `c ∈ F_{s²}` (`chiTransport_trivial`); `psiTransport` is `ψ_E = ψ ∘ Tr_{E/K}`, and `psiTransport_factors` shows that a character of `F_s` composed with the trace `K → F_s` is also one composed with the trace `E → F_{s²}`, through the trace chain `Tr_{K/F}(Tr_{E/K} x) = Tr_{B/F}(Tr_{E/B} x)` (`tr_chain`); `gauss_transport` is Lemma 1.7 at the quadratic extension `E/K`; and `line_sum_identity_transport` puts them together, so that the line-sum identity `∑_{ℓ₁}χ = −(∑_Bψ)²` holds with no character hypotheses left. In `TransportLine.lean` it carries the norm image across: `chiField` reads a character of `K^*/F_s^*` on `K`, `normClass` is the class of the norm, `transCoeff` is the coefficient function of `ν(ℓ₁)` on `K^*/F_s^*`, its character sums are `−(ψ(B))²` at every nontrivial character (`transCoeff_char_twoAminusBB`, the line-sum identity on one side and `lineB_sum` on the other) and its augmentation is `s²+1` (`transCoeff_aug`), so `transCoeff_eq_twoAminusBB` gives `ν(ℓ₁) = 2A − B·B` by Fourier inversion: Theorem 1.1 for the line `ℓ₁`, with `a = 1`. `TransportGeneral.lean` then gives the general line: `mulShift g f` is the coefficient function of `g·X` when `f` is that of `X`, with `sum_mulShift` its augmentation and `mulShift_char` its character sums `ψ(gX) = ψ(g)ψ(X)`; `normClass_mul` is the multiplicativity of the class of the norm; `transCoeffMul` is the fibre-count function of `ν(cℓ₁)` itself, `transCoeffMul_eq` identifies it with `mulShift (ν c) transCoeff`, and `transCoeffMul_eq_mulShift_twoAminusBB` (with its existential form `exists_transCoeffMul`) gives `ν(cℓ₁) = ν(c)(2A − B·B)` — Theorem 1.1 for every line, the lines of `PG(2,s²)` being by definition the sets `cℓ₁`. The `m = 2` case of Lemma 1.7 is proved for every `q`, over odd `q` and over `q = 2^n`;
 Theorem 1.3 needs two things beyond the group-ring layer: the Dedekind step from `Φ_N` separable mod `p` to ramification index `1`, and the cyclotomic identification `𝓞 K = ℤ[ζ_N]`. The first is now in the tree (`DedekindStep.lean`: `ramificationIdx_eq_one_of_separable_minpoly` from Kummer–Dedekind and `multiplicity_eq_one_of_mem_normalizedFactors_squarefree`, with `count_coe_eq_count_normalizedFactors` and `heightOneVal_eq_ramificationIdx` identifying the valuation with the index, so `heightOneVal_algebraMap_eq_one_of_separable_minpoly` and `heightOneVal_eq_one_of_adjoin_eq_top` give `v_𝔭(p) = 1` at every prime over `p`); the second — that `ℤ[ζ_N]` is the full ring of integers for general `N`, which Mathlib has for prime-power levels only — is not. Lemma 1.4's divisibility is now in the tree as well (`Lemma14.lean`: the plane as a structure, the two counting identities and `lemma14_divisibility`, `n - m ∣ q` in any plane of order `q`), though not the lemma's second sentence (`n - m = 1` forces `K` or its complement to be a single point) and not the instantiation of the abstract plane at `PG(2,q)`. `lean/COVERAGE.md` gives the statement-by-statement sheet. The
-fifteen-layer battery of the series is therefore **not** applied to this paper: layers 4–15 presuppose
-a tree that proves the paper's statements, and this one does not.
+fifteen-layer battery of the series is applied to this paper as far as it reaches: layers 4–9 were run at
+the pin on the declarations that exist (the counts are in §5 and the raw records in `verification/battery/`),
+and they cannot reach the six numbered statements with no Lean counterpart.
 
 ## 9. The index-3 recomputation (round 4)
 

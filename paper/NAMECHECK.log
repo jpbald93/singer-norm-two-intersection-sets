@@ -12,7 +12,7 @@ ok    ValuationZN.lean
 ok    DedekindStep.lean
 ok    Lemma14.lean
 
-## identifiers (54)
+## identifiers (56)
 ok    hasse_davenport_two_even                             lean/SingerNorm/HasseDavenportEven.lean:724  (SingerNorm.SingerNorm.hasse_davenport_two_even)
 ok    sum_orbits_eq_gauss_div                              lean/SingerNorm/GaussIdentity.lean:198  (SingerNorm.SingerNorm.sum_orbits_eq_gauss_div)
 ok    sum_line_E                                           lean/SingerNorm/GaussIdentity.lean:264  (SingerNorm.SingerNorm.sum_line_E)
@@ -49,6 +49,7 @@ ok    lineCount_eq_count                                   lean/SingerNorm/Congr
 ok    char_lineCount                                       lean/SingerNorm/Congruence.lean:159  (SingerNorm.SingerNorm.char_lineCount)
 ok    exists_zeroOne_of_two_values                         lean/SingerNorm/Congruence.lean:91  (SingerNorm.SingerNorm.exists_zeroOne_of_two_values)
 ok    congruence_final                                     lean/SingerNorm/Congruence.lean:205  (SingerNorm.SingerNorm.congruence_final)
+ok    valuation_arithmetic                                 lean/SingerNorm/Congruence.lean:106  (SingerNorm.SingerNorm.valuation_arithmetic)
 ok    padic_step                                           lean/SingerNorm/Padic.lean:99  (SingerNorm.SingerNorm.padic_step)
 ok    padic_step_core                                      lean/SingerNorm/Padic.lean:67  (SingerNorm.SingerNorm.padic_step_core)
 ok    padic_step_div                                       lean/SingerNorm/Padic.lean:110  (SingerNorm.SingerNorm.padic_step_div)
@@ -67,8 +68,9 @@ ok    heightOneVal_eq_ramificationIdx                      lean/SingerNorm/Dedek
 ok    heightOneVal_algebraMap_eq_one_of_separable_minpoly  lean/SingerNorm/DedekindStep.lean:122  (SingerNorm.SingerNorm.heightOneVal_algebraMap_eq_one_of_separable_minpoly)
 ok    heightOneVal_eq_one_of_adjoin_eq_top                 lean/SingerNorm/DedekindStep.lean:148  (SingerNorm.SingerNorm.heightOneVal_eq_one_of_adjoin_eq_top)
 ok    lemma14_divisibility                                 lean/SingerNorm/Lemma14.lean:181  (SingerNorm.SingerNorm.Plane.lemma14_divisibility)
+ok    nuBar                                                lean/SingerNorm/Basic.lean:105  (SingerNorm.SingerNorm.nuBar)
 
-## not checked (file paths, prose, commands, 16)
+## not checked (file paths, prose, commands, 42)
 skip  classify_H.py
 skip  REVIEW_TRIAGE.md
 skip  CHANGE_LOG.md
@@ -77,6 +79,27 @@ skip  sorry
 skip  mulShift g f
 skip  mulShift (nu c) transCoeff
 skip  lean/COVERAGE.md
+skip  LEAN_BATTERY.md
+skip  verification/battery/
+skip  lake build SingerNorm
+skip  lean/BUILD.log
+skip  SingerNorm/
+skip  lean/gate.sh
+skip  #print axioms
+skip  Classical.choice
+skip  Quot.sound
+skip  lean/AXIOMS.log
+skip  1 ≤ m
+skip  lean/tests/tamper.sh
+skip  LAYER10_BRIDGES.md
+skip  File.lean:NN
+skip  PIN.md
+skip  paper/NAMECHECK.log
+skip  LAYER11_ANCHORS.md
+skip  LAYER13_COMPARISON.md
+skip  LAYER14_RESTATEMENT_AUDIT.md
+skip  LAYER15_CLAIMS.md
+skip  NOVELTY_FULLTEXT.md
 skip  code/
 skip  data/
 skip  logs/
@@ -84,4 +107,4 @@ skip  check/
 skip  CHANGES.md
 skip  backup/
 
-12 module name(s), 54 identifier(s), 0 failure(s).
+12 module name(s), 56 identifier(s), 0 failure(s).

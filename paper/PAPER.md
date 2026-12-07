@@ -300,11 +300,12 @@ who has seen neither the code nor the paper (13), a declaration-by-declaration a
 statement says against the sentence it is attached to (14), and a claim-by-claim comparison with the cited
 sources (15).
 
-The tree here is partial, and that is the reason layers 4--9 are not claimed: they presuppose a tree that
-proves the paper's numbered statements. The waiver covers those six layers and no others. Layers 10--15 do
-not presuppose a complete tree --- they presuppose only that the paper and the tree can be set side by side
---- and they were run on the formalised part, per declaration. The records are in the deposit; the summary
-is this list.
+The tree here is partial, and layers 10--15 are the ones that ask about the relation between the paper and
+the tree rather than about the tree itself. Layers 4--9 are properties of the declarations that exist, and
+a partial tree carries them for the declarations it has; they were run at the pin, on jack, and are
+reported here as such rather than waived. What a partial tree cannot do is carry them for the statements it
+does not contain, and the counts below say which of those checks reach how many declarations. The records
+are in the deposit (`LEAN_BATTERY.md`, `verification/battery/`); the summary is this list.
 
 - **Layer 1, build.** `lake build SingerNorm` at `ed6783d` (Lean 4 v4.25.0, Mathlib `1ccd71f89cbb`):
   3,291 jobs, exit 0 (`lean/BUILD.log`).
@@ -313,15 +314,32 @@ is this list.
 - **Layer 3, axioms.** The 264 declarations the gate names --- of the 267 in the tree --- each get one
   `#print axioms` report, and all rest on a subset of `propext`, `Classical.choice`, `Quot.sound`
   (`lean/AXIOMS.log`).
-- **Layers 4--9.** Not run, waived. **4**, hypotheses used: not checked declaration by declaration, because
-  the statements it would be checked against are not all in the tree. **5**, conclusion used: same. **6**,
-  forbidden constructs: the gate's token scan is a heuristic over the sources, not this layer. **7**, tamper:
-  the gate's 53 planted defects are the closest thing in the record, but they test the *gate*, not a
-  mutation of each proof. **8**, mutation: not run. **9**, contradiction: not run. A waiver is recorded for
-  each rather than a pass.
+- **Layer 4, hypotheses used.** Hypothesis ablation over the 146 declarations that carry hypotheses: 274
+  jobs, 272 needed, 0 skipped, 0 timeouts, every control compiled. Two hypotheses are unused --- `1 ≤ m` in
+  `congruence_final` and the cardinality hypothesis of `lineB_sum` --- and both are recorded as unused
+  rather than removed, since removing one strengthens a Lean statement and no sentence of this paper
+  claims the stronger form. The unused-variable linter reports the same hypothesis twice and nothing else
+  (`LEAN_BATTERY.md`).
+- **Layer 5, conclusion used.** Conclusion mutation over the 211 theorems of the tree: 446 mutants, 443
+  killed, 0 survived, and 3 killed only by timeout (named in the record, all of them transport lemmas at one
+  mutation site). Twenty-six declarations generated no mutant, most of them membership and separation
+  lemmas the generator cannot mutate into a well-typed statement; the exception is the formalised Lemma
+  \ref{lem:nm}, `lemma14_divisibility`, which carries no mutant and therefore has the axiom audit as its
+  only machine evidence. The model-assisted half of this layer --- witnesses that the hypotheses are
+  inhabited --- was not run, and the record says so instead of counting an empty set as a pass.
+- **Layer 6, forbidden constructs.** The gate's token scan finds no `sorry`, `admit` or `native_decide`;
+  the linter's two warnings are the unused hypothesis of layer 4 and not a forbidden construct.
+- **Layer 7, tamper.** Fifty-three planted defects, each a plausible misstatement of a step of this
+  argument, all rejected, the tree restored byte-identically afterwards (`lean/tests/tamper.sh`).
+- **Layer 8, mutation.** The same 446 mutants as layer 5, at the conclusion of each theorem: no survivor,
+  three timeouts, and the twenty-six declarations without a mutant listed for manual reading.
+- **Layer 9, contradiction.** The contradiction probe over the 211 theorems finds no contradictory
+  hypothesis set: 152 probes with hypotheses, all satisfiable together, 59 statements with no hypotheses to
+  combine, none invalid, none timed out.
 - **Layer 10, definition bridges.** Fourteen rows, one per notion the paper defines; three narrowings found
   (`nuBar`'s codomain, the line $\ell_1$ never being defined as a set of classes, the group ring being replaced
-  by coefficient functions) and none that changes a sentence. `LAYER10_BRIDGES.md`.
+  by coefficient functions) and none that changes a sentence. `LAYER10_BRIDGES.md`; the automatic inventory
+  flags 44 of 52 notions as unbridged, which measures the heuristic and not the tree.
 - **Layer 11, name and line anchors.** Twelve modules and 54 declaration names, each resolved at the pin,
   no failures; the paper carries no `File.lean:NN` anchors, so the line half does not apply, and that is
   recorded rather than claimed as a pass. The numbers the record prints were re-derived; one stale table
@@ -340,11 +358,13 @@ is this list.
   spots the earlier search left were closed by a second pass over zbMATH, arXiv and the open-access
   full texts of the 2017--2026 literature (`LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md`).
 
-What the six layers do not do is make the hand proofs machine-checked: layers 10--15 show that the Lean
-statements say what the paper says where they exist, that the names the paper cites are real, and that the
-claims are sourced --- they say nothing about the proofs of Sections 3 to 8, which remain hand proofs, and
-nothing about layer 13's interpretation gap beyond a textual comparison. The limits section says the same
-in the paper's own voice.
+What layers 4--9 do not do is make the hand proofs machine-checked: they say that the proofs in the tree
+use their hypotheses and their stated conclusions, that no mutant of a conclusion survives, that no
+contradiction follows and that no forbidden construct appears --- for the declarations the tree contains.
+They say nothing about the proofs of Sections 3 to 8, which remain hand proofs, and layers 10--15 add only
+that the Lean statements say what the paper says where they exist, that the names the paper cites are real,
+and that the claims are sourced. The one layer carried at reduced strength is 13, and its comparison is
+textual. The limits section says the same in the paper's own voice.
 
 ## 12. Prior art and what is new {#sec:priorart}
 

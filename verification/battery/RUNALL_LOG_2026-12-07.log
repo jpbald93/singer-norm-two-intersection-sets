@@ -1,0 +1,42 @@
+LEANCHECK singer_run Mon Dec  7 08:58:23 PM UTC 2026
+'SingerNorm.sum_chi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerNorm.hasse_davenport_two_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS (264 declarations, standard axioms only)
+rejected: wrong exponent bound (ceil)
+rejected: wrong sign (valuation product)
+rejected: separability at p | N
+rejected: wrong valuation bound
+rejected: wrong multiplicity
+rejected: step at p | exponent
+rejected: wrong value of p
+rejected: wrong counting sum
+rejected: wrong divisibility
+rejected: split count off by one
+real tree restored, byte-identical
+tamper: 53 rejected, 0 missed
+2026-12-07 21:09:21 step 1 + 2a done; summary written
+2026-12-07 21:09:21 step2b jobs: 0
+2026-12-07 21:09:21 layer 8b: 0 witness links, 0 rejected claims
+2026-12-07 21:09:21 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 2 warnings in 17 files
+linter (scratch): 0 warnings in 0 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (264 declarations, standard axioms only) |
+| tamper (layer 2) | 0/0 planted defects rejected, **not all rejected** |
+| baseline build | 17 of 17 files ok |
+| conclusion mutations (layer 4) | **446/446 rejected** (443 by error, 3 by timeout/heartbeat); 0 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 152 probed ok — no-hyp 59 |
+| satisfiability (layer 8) | 0/0 certified [0 with hypotheses, 0 hypothesis-free binders, 0 closed], 0 unresolved, 0 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 0/0 credited, 0 unresolved |
+| hypothesis ablation (layer 6) | 427 needed, **2 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 2 warnings in 17 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 52 notions, 8 has-bridge, 44 NO-BRIDGE (see inventory.md) |
+
+unused hypotheses (check each by hand): `congruence_final`: (hm : 1 ≤ m), `lineB_sum`: (hcard : Nat.card E = p ^ (6 * m))
+== REPORT /home/jackagent/leancheck/reports/singer_run_20261207_205823.md
+LEANCHECK DONE Mon Dec  7 09:37:11 PM UTC 2026

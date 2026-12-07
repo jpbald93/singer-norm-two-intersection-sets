@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 15:52
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 16:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -735,7 +735,7 @@ n(0)/m/n/10.95 , and
  []
 
 [11] [12] [13] [14]
-Underfull \hbox (badness 2042) in paragraph at lines 339--342
+Underfull \hbox (badness 2042) in paragraph at lines 340--343
 []\TU/LatinModernRoman(0)/b/n/10.95 Layer 1, build. \TU/DejaVuSansMono(0)/m/n/1
 0.95 lake build SingerNorm \TU/LatinModernRoman(0)/m/n/10.95 at \TU/DejaVuSansM
 ono(0)/m/n/10.95 ed6783d \TU/LatinModernRoman(0)/m/n/10.95 (Lean 4 v4.25.0, Mat
