@@ -567,3 +567,29 @@ Declaration count 122 → 151; build 3235 jobs; gate PASS (all 151 on the three 
 "FULL up to the group-ring transport"; `THEOREM_11_SCOPE.md` and `VERIFICATION.md` say the same. The paper's
 §10 now names `Transport.lean` and states that what remains is the transport of `ν(ℓ₁)` from
 `Z[E^*/F_s^*]` to `Z[K^*/F_s^*]`; the paper is 16 pages. Release `v1.9.0`.
+
+## 24. Lean: the transport of `ν(ℓ₁)` (6 December 2026)
+
+The user's pick: *Build the ν(ℓ₁) transport* (after stopping once to clear disk).
+
+New file `TransportLine.lean` (15 declarations):
+
+- `chiField`: **a character of `K^*/F_s^*` read on `K`** — the value at `y ≠ 0` is `ψ` of the class of `y`;
+  `chiField_apply_unit`, `chiField_trivial` (trivial on `F_s^*`), `chiField_ne_one`;
+- `normElement`, `normClass`: `N x` as an element of `K`, and **its class in `K^*/F_s^*`**;
+- `transCoeff`: **the coefficient function of `ν(ℓ₁)` on `K^*/F_s^*`**, the number of points of `ℓ₁` with a
+  given norm class; `transCoeff_char` its character sums as sums over the `s² + 1` orbits of `ℓ₁`;
+- `normClass_chiTransport`: the pointwise matching `ψ(normClass x) = chiTransport (chiField ψ) x`;
+- `lineB_sum`: the sum of `ψ` over `B` as a sum of `chiField ψ` over the `s + 1` trace-zero orbits of `K`;
+- `transCoeff_char_twoAminusBB`: **the character sums are `−(ψ(B))²` at every nontrivial character**;
+- `transCoeff_aug`: the augmentation is `s² + 1`;
+- `transCoeff_eq_twoAminusBB`: **`ν(ℓ₁) = 2A − B·B`** by Fourier inversion — Theorem 1.1 for the line `ℓ₁`,
+  with `a = 1`.
+
+The general line (`ν(cℓ₁) = ν(c)ν(ℓ₁)`) is not formalised.
+
+Declaration count 151 → 166; build 3236 jobs; gate PASS (all 166 on the three standard axioms); tamper
+28/28 → 30/30 with two new defects (wrong augmentation, wrong sign in the transported character sums).
+`COVERAGE.md`, `THEOREM_11_SCOPE.md`, `VERIFICATION.md`, `PIN.md` and the receipt say the same; the paper's §10
+now states the transport and says exactly what is missing (the general line, and Theorem 1.3). Release
+`v1.10.0`.

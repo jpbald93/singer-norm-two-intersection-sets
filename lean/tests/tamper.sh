@@ -11,6 +11,7 @@ SRC5=SingerNorm/Fourier.lean
 SRC6=SingerNorm/Instantiation.lean
 SRC7=SingerNorm/Coefficients.lean
 SRC8=SingerNorm/GaussIdentity.lean
+SRC9=SingerNorm/TransportLine.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
@@ -19,6 +20,7 @@ cp "$SRC5" /tmp/tamper_orig5.lean
 cp "$SRC6" /tmp/tamper_orig6.lean
 cp "$SRC7" /tmp/tamper_orig7.lean
 cp "$SRC8" /tmp/tamper_orig8.lean
+cp "$SRC9" /tmp/tamper_orig9.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -27,6 +29,7 @@ before5=$(sha256sum "$SRC5" | cut -d' ' -f1)
 before6=$(sha256sum "$SRC6" | cut -d' ' -f1)
 before7=$(sha256sum "$SRC7" | cut -d' ' -f1)
 before8=$(sha256sum "$SRC8" | cut -d' ' -f1)
+before9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
@@ -37,6 +40,7 @@ try() { # name, file, sed-expression
   cp /tmp/tamper_orig6.lean "$SRC6"
   cp /tmp/tamper_orig7.lean "$SRC7"
   cp /tmp/tamper_orig8.lean "$SRC8"
+  cp /tmp/tamper_orig9.lean "$SRC9"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -101,6 +105,10 @@ try "wrong count (line B)" "$SRC7" 's/(lineB p m K).card = p \^ m + 1 := by/(lin
 
 # 28. a wrong size for the fixed field F_{s^3}
 try "wrong fixed-field size" "$SRC8" 's/    Nat.card (Ksub p (3 \* m) E) = p \^ (3 \* m) := by/    Nat.card (Ksub p (3 * m) E) = p ^ (3 * m + 1) := by/'
+# 29. a wrong augmentation in the transported coefficient function
+try "wrong augmentation (transport)" "$SRC9" 's/((p \^ (2 \* m) : ℕ) : ℤ) + 1/((p ^ (2 * m) : ℕ) : ℤ) + 2/'
+# 30. the wrong sign in the transported character sums
+try "wrong sign (transport)" "$SRC9" 's/      = - (∑ y ∈ lineB p m ↥(Ksub p (3 \* m) E), ψ y) \^ 2 := by/      = (∑ y ∈ lineB p m ↥(Ksub p (3 * m) E), ψ y) ^ 2 := by/'
 cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
@@ -109,6 +117,7 @@ cp /tmp/tamper_orig5.lean "$SRC5"
 cp /tmp/tamper_orig6.lean "$SRC6"
 cp /tmp/tamper_orig7.lean "$SRC7"
 cp /tmp/tamper_orig8.lean "$SRC8"
+cp /tmp/tamper_orig9.lean "$SRC9"
 after=$(sha256sum "$SRC" | cut -d' ' -f1)
 after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -117,6 +126,7 @@ after5=$(sha256sum "$SRC5" | cut -d' ' -f1)
 after6=$(sha256sum "$SRC6" | cut -d' ' -f1)
 after7=$(sha256sum "$SRC7" | cut -d' ' -f1)
 after8=$(sha256sum "$SRC8" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after9=$(sha256sum "$SRC9" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]

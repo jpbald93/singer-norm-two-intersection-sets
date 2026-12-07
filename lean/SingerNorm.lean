@@ -7,3 +7,4 @@ import SingerNorm.Instantiation
 import SingerNorm.Coefficients
 import SingerNorm.GaussIdentity
 import SingerNorm.Transport
+import SingerNorm.TransportLine

@@ -121,9 +121,12 @@ name the character.
    uses and what the paper's sentence says, and the transport builds `χ_E = χ_K ∘ N` (nontrivial by the
    surjectivity of the norm, trivial on `F_{s²}^*`), `ψ_E = ψ ∘ Tr_{E/K}` with its matching through the
    trace chain, and `g_E = −g_K²` by Lemma 1.7 at `E/K`; `line_sum_identity_transport` then gives
-   `∑_{ℓ₁}χ = −(∑_Bψ)²` with no character hypotheses. What remains is the transport of `ν(ℓ₁)` from
-   `Z[E^*/F_s^*]`, where the tree computes it, to `Z[K^*/F_s^*]`, where the identity lives. The paper's §10 claim is unaffected and stays exact: Theorem 1.1 is not
-   machine-checked. What is now known, and was not before, is exactly where the difficulty sits, that the
+   `∑_{ℓ₁}χ = −(∑_Bψ)²` with no character hypotheses. `TransportLine.lean` then carries the norm image
+   into `Z[K^*/F_s^*]` — `chiField`, `normClass`, `transCoeff`, character sums `−(ψ(B))²`, augmentation
+   `s²+1` — and `transCoeff_eq_twoAminusBB` identifies it with `2A − B·B` by Fourier inversion. That is
+   Theorem 1.1 for the line `ℓ₁`, with `a = 1`. What remains is the general line: `ν(cℓ₁) = ν(c)ν(ℓ₁)`,
+   whose translation by the class of `ν(c)` is not formalised, and Theorem 1.3. The paper's §10 claim is
+   unaffected and stays exact: Theorem 1.1 for a general line is not machine-checked. What is now known, and was not before, is exactly where the difficulty sits, that the
    chain's arithmetic is correct, that every counting statement and every Gauss sum the chain needs is proved,
    that the Fourier inversion is a theorem, that `2A − B·B` is a theorem with the augmentation and the
    character values the proof requires, and that the identity of the two line sums follows from the

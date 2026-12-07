@@ -2,10 +2,10 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3235 jobs, exit 0
-axioms        151 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3236 jobs, exit 0
+axioms        166 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        28/28 rejected, tree restored byte-identical
+tamper        30/30 rejected, tree restored byte-identical
 warnings      19 (unused-section-variable lint; 15 pre-existing, 2 in Trace.lean, 1 in Fourier.lean, 1 in Instantiation.lean)
 scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any prime power base; Lemma 1.7
               for m = 2 over odd q; the trace-zero counts and the line; the Fourier inversion and its
@@ -13,8 +13,9 @@ scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any pri
               the Gauss sums of the chain (the division by q-1, |F_{s^3}| = s^3, the line sums g_E/s^2
               and g_K/s), and the character transport (chi_E = chi_K o N, nontrivial by the surjectivity of
               the norm, trivial on F_{s^2}^*; psi_E = psi o Tr_{E/K}; the trace chain; g_E = -g_K^2 at E/K;
-              and line_sum_identity_transport with no character hypotheses). What is missing is the
-              transport of nu(l_1) into Z[K*/F_s*]; Theorem 1.1 itself is not formalised. See COVERAGE.md and
+              and line_sum_identity_transport with no character hypotheses), and the transport of nu(l_1)
+              into Z[K*/F_s*] (transCoeff = 2A - B.B, Theorem 1.1 for the line l_1 with a = 1). What is
+              missing is the general line (nu(c l_1) = nu(c) nu(l_1)); Theorem 1.3 is not formalised. See COVERAGE.md and
               THEOREM_11_SCOPE.md
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        95d474477bff1e814d42f94ba4eae506837e7fe97e5e06b2dcd2787071a9c036  SingerNorm/Singer.lean
@@ -25,5 +26,6 @@ sha256        5ed61e69450333b6e6fb8eee69ebd2a3f926b02abbaa082875b74a48d2dfcd06  
 sha256        8a53f262e8e9b28172810eee937338a3b5d811b3878f804a1576a8170b22bbad  SingerNorm/Coefficients.lean
 sha256        52c58f6eb89d8de047eec7ada32b1860b6d4a3529f73b422a05dc223d5114bfb  SingerNorm/GaussIdentity.lean
 sha256        5acf27c8f8d66a79812c7283efb75d69b43b8325e8e20cccd9aeb7e653bafcd5  SingerNorm/Transport.lean
-sha256        de445671c3f4374ca14aaf09e26ce2406dcfa1a5fa2b3ffc3244abff5e0d4160  gate.sh
-sha256        59474893834d5723a9497be4d919422a14f9c3c17b3e7288a2b0403919fdf5a0  tests/tamper.sh
+sha256        847b294f57a6b0a46adee3ef82720f22da4b68e4ba57b919c73208e3b5b0aa44  SingerNorm/TransportLine.lean
+sha256        4f4becdb0c66965c189d41496b7becae6e0ccc263eed7d263fe19c08774b507a  gate.sh
+sha256        e87b9bc926a140a9ae4c16e70fcc406272929c50e133d1aafb8011183a9eb68b  tests/tamper.sh

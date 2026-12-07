@@ -5,11 +5,11 @@
 | repository | https://github.com/jpbald93/singer-norm-two-intersection-sets --- public; the tag of record is the release that carries `Paper-Singer-deposit.zip`, and `lean/` is the tree inside the deposit, and `lean/PIN.md` pins it |
 | toolchain | `leanprover/lean4:v4.25.0` |
 | Mathlib | commit `1ccd71f89cbbd82ae7d097723ce1722ca7b01c33` (tag `v4.25.0`) |
-| build | `lake build SingerNorm` with the `SingerNorm` oleans removed: **3235 jobs, exit 0** (`BUILD.log`) |
+| build | `lake build SingerNorm` with the `SingerNorm` oleans removed: **3236 jobs, exit 0** (`BUILD.log`) |
 | warnings | 19 (Lean's unused-section-variable and unused-simp-argument lint; 15 pre-existing in `Basic.lean`, `Singer.lean`, `HasseDavenport.lean`, 2 in `Trace.lean`, 1 in `Fourier.lean`, 1 in `Instantiation.lean`; `Coefficients.lean` and `GaussIdentity.lean` add none) |
-| axioms | 151 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
+| axioms | 166 `REQUIRED` declarations, every one on a subset of `[propext, Classical.choice, Quot.sound]` (`AXIOMS.log`) |
 | sorries | none; the gate fails on `sorry`, `admit`, `native_decide` and on the `#print axioms` escapes |
-| tamper | 28/28 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
+| tamper | 30/30 planted defects rejected, real tree byte-identical (`tests/tamper.sh`) |
 
 ## Scope
 
@@ -22,5 +22,7 @@ applications of Lemma 1.6, the count `|F_{s^3}| = s^3` inside `F_{s^6}`, the two
 `g_K/s`, and the assembled identity `∑_{ℓ₁} χ = −(∑_B ψ)²`; and the character transport itself
 (`Transport.lean`): `χ_E = χ_K ∘ N`, nontrivial because the norm is onto `K` and trivial on `F_{s²}^*`;
 `ψ_E = ψ ∘ Tr_{E/K}` with the additive matching through the trace chain; `g_E = −g_K²` at `E/K`; and
-`line_sum_identity_transport`, the line-sum identity with no character hypotheses left. What is not
-formalised is the transport of `ν(ℓ₁)` into `Z[K^*/F_s^*]`, so Theorem 1.1 itself is not formalised. See `COVERAGE.md` and `THEOREM_11_SCOPE.md`.
+`line_sum_identity_transport`, the line-sum identity with no character hypotheses left; and the transport of
+`ν(ℓ₁)` into `Z[K^*/F_s^*]` (`TransportLine.lean`): `transCoeff_eq_twoAminusBB` identifies the coefficient
+function of `ν(ℓ₁)` with `2A − B·B` — Theorem 1.1 for the line `ℓ₁`, with `a = 1`. The general line
+(`ν(cℓ₁) = ν(c)ν(ℓ₁)`) is not formalised. See `COVERAGE.md` and `THEOREM_11_SCOPE.md`.
