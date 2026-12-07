@@ -50,67 +50,77 @@ end Card
 
 section PadicStep
 
-/-- **The `𝔭`-adic step of Theorem 1.3.**  Let `v` be the valuation of the fraction field at a prime
-`𝔭 | p` of `O = Z[ζ_N]`, written with values in `ℤ` (`𝔭` is unramified, `p ∤ N`).  Suppose
+/-- A small arithmetic lemma: `2k ≥ j` gives `k ≥ ⌈j/2⌉`, which is `(j+1)/2` with integer division. -/
+theorem half_le_of_two_mul {j k : ℤ} (h : 2 * k ≥ j) : k ≥ (j + 1) / 2 := by
+  omega
+
+/-- **The `𝔭`-adic step of Theorem 1.3.**  Let `v` be the valuation at a prime `𝔭 | p` of `O = Z[ζ_N]`,
+written with values in `ℤ` (as it is at an unramified prime).  Suppose
 
 * `p^j` divides `ψ(S) ψ̄(B)²`, i.e. `j ≤ v (ψ(S) ψ̄(B) ψ̄(B))`;
 * `ψ(B) ψ̄(B) = s` with `v s = e` (`v(p) = 1` and `s = p^m`), so `v(ψ(B)) + v(ψ̄(B)) = e`;
-* `ψ(B)` and `ψ̄(B)` are integral at `𝔭`, so their valuations are non-negative.
+* `ψ(S)` is integral at `𝔭`, so `v(ψ(S)) ≥ 0`.
 
 Then `v(ψ(T)) ≥ ⌈j/2⌉` for `ψ(T) = ψ(S) ψ̄(B)`: `v(ψ(S)) ≥ j - 2v(ψ̄(B))` and `v(ψ(S)) ≥ 0`, so
 `v(ψ(T)) ≥ max{0, j - 2e + 2v(ψ(B))} + (e - v(ψ(B)))`, which is at least `j/2` by
-`valuation_arithmetic`. -/
-theorem padic_step {L : Type*} [Field L] (v : L → ℤ)
-    (hmul : ∀ x y, v (x * y) = v x + v y)
+`valuation_arithmetic`.  The integrality of `ψ(B)` is not needed for this inequality. -/
+theorem padic_step_core {L : Type*} [CommMonoid L] (v : L → ℤ)
     {ψS ψB ψB' : L} {e j : ℤ}
-    (hj0 : 0 ≤ j)
+    (hm1 : v (ψS * ψB' * ψB') = v ψS + v ψB' + v ψB')
+    (hm2 : v (ψS * ψB') = v ψS + v ψB')
     (hBj : j ≤ v (ψS * ψB' * ψB'))
     (hprod : v ψB + v ψB' = e)
-    (hB0 : 0 ≤ v ψB)
-    (hB'0 : 0 ≤ v ψB')
     (hS0 : 0 ≤ v ψS) :
     v (ψS * ψB') ≥ (j + 1) / 2 := by
-  have hexp : v (ψS * ψB' * ψB') = v ψS + v ψB' + v ψB' := by
-    rw [hmul, hmul]
-  have hlow : j - 2 * v ψB' ≤ v ψS := by
-    have : j ≤ v ψS + v ψB' + v ψB' := by rw [← hexp]; exact hBj
-    linarith
-  have hval : v (ψS * ψB') = v ψS + v ψB' := hmul ψS ψB'
-  by_cases hmax : 0 ≤ j - 2 * e + 2 * v ψB
-  · have hm : j - 2 * e + 2 * v ψB ≤ v ψS := by linarith
-    have hkey := valuation_arithmetic j e (v ψB)
-    rw [max_eq_right hmax] at hkey
-    rw [hval]
-    have hu : v ψB' = e - v ψB := by linarith
-    rw [hu]
-    omega
-  · have hm : e - v ψB > j / 2 := by omega
-    have hkey := valuation_arithmetic j e (v ψB)
-    rw [max_eq_left (by omega : j - 2 * e + 2 * v ψB ≤ 0)] at hkey
-    rw [hval]
-    have hu : v ψB' = e - v ψB := by linarith
-    rw [hu]
-    omega
+  have hu : v ψB' = e - v ψB := by linarith [hprod]
+  -- the paper's lower bound `max{0, j - 2e + 2v} + (e - v)` for `v(ψ(S)) + v(ψ̄(B))`
+  have hcore : max 0 (j - 2 * e + 2 * v ψB) ≤ v ψS := by
+    refine max_le hS0 ?_
+    linarith [hprod, hBj, hm1]
+  have hkey := valuation_arithmetic j e (v ψB)
+  rw [hm2, hu]
+  refine half_le_of_two_mul ?_
+  rcases le_or_gt 0 (j - 2 * e + 2 * v ψB) with h | h
+  · rw [max_eq_right h] at hkey
+    linarith [hkey, hcore]
+  · rw [max_eq_left (by omega : j - 2 * e + 2 * v ψB ≤ 0)] at hkey
+    linarith [hkey, hcore]
+
+/-- **The `𝔭`-adic step of Theorem 1.3.**  Let `v` be the valuation at a prime `𝔭 | p` of `O = Z[ζ_N]`,
+written with values in `ℤ` (as it is at an unramified prime).  Suppose
+
+* `p^j` divides `ψ(S) ψ̄(B)²`, i.e. `j ≤ v (ψ(S) ψ̄(B) ψ̄(B))`;
+* `ψ(B) ψ̄(B) = s` with `v s = e` (`v(p) = 1` and `s = p^m`), so `v(ψ(B)) + v(ψ̄(B)) = e`;
+* `ψ(S)` is integral at `𝔭`, so `v(ψ(S)) ≥ 0`.
+
+Then `v(ψ(T)) ≥ ⌈j/2⌉` for `ψ(T) = ψ(S) ψ̄(B)`: `v(ψ(S)) ≥ j - 2v(ψ̄(B))` and `v(ψ(S)) ≥ 0`, so
+`v(ψ(T)) ≥ max{0, j - 2e + 2v(ψ(B))} + (e - v(ψ(B)))`, which is at least `j/2` by
+`valuation_arithmetic`.  The integrality of `ψ(B)` is not needed for this inequality. -/
+theorem padic_step {L : Type*} [CommMonoid L] (v : L → ℤ)
+    (hmul : ∀ x y, v (x * y) = v x + v y)
+    {ψS ψB ψB' : L} {e j : ℤ}
+    (hBj : j ≤ v (ψS * ψB' * ψB'))
+    (hprod : v ψB + v ψB' = e)
+    (hS0 : 0 ≤ v ψS) :
+    v (ψS * ψB') ≥ (j + 1) / 2 :=
+  padic_step_core v (by rw [hmul, hmul]) (hmul _ _) hBj hprod hS0
 
 /-- **The `𝔭`-adic step, in the divisibility form of the paper**: `p^j | ψ(S) ψ̄(B)²` is read as the
 valuation inequality `j ≤ v(ψ(S)) + 2 v(ψ̄(B))`. -/
-theorem padic_step_div {L : Type*} [Field L] (v : L → ℤ)
+theorem padic_step_div {L : Type*} [CommMonoid L] (v : L → ℤ)
     (hmul : ∀ x y, v (x * y) = v x + v y)
     {ψS ψB ψB' : L} {e j : ℤ}
-    (hj0 : 0 ≤ j)
     (hj : j ≤ v ψS + 2 * v ψB')
     (hprod : v ψB + v ψB' = e)
-    (hB0 : 0 ≤ v ψB)
-    (hB'0 : 0 ≤ v ψB')
     (hS0 : 0 ≤ v ψS) :
     v (ψS * ψB') ≥ (j + 1) / 2 := by
-  refine padic_step v hmul hj0 ?_ hprod hB0 hB'0 hS0
+  refine padic_step v hmul ?_ hprod hS0
   rw [hmul, hmul]
   linarith
 
 /-- **The exponent `f = ⌈j/2⌉` is at most `m`**: Lemma 1.4 bounds `n - m = p^j` by `q = p^{2m}`, so
 `j ≤ 2m`, and then `⌈j/2⌉ ≤ m` — the bound on the modulus that `congruence_final` needs. -/
-theorem ceil_half_le {j m : ℤ} (hj0 : 0 ≤ j) (hj : j ≤ 2 * m) : (j + 1) / 2 ≤ m := by
+theorem ceil_half_le {j m : ℤ} (hj : j ≤ 2 * m) : (j + 1) / 2 ≤ m := by
   omega
 
 end PadicStep

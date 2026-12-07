@@ -689,3 +689,36 @@ exponent bound in `ceil_half_le`).  Paper 16 pages, format gate 0 fails.  Releas
 
 Lesson: `Nat.dvd_sub` takes two arguments; `p ∤ p^{2m} + p^m + 1` is done by two subtractions rather than
 by `omega`; `max_eq_left` needs `b ≤ a` (not `¬ a ≤ b`), so the case split must be stated in that shape.
+
+## 28. Lean: the valuation itself, and the cyclotomic separability (7 December 2026)
+
+The user's pick on the v1.13.1 hand-back: *Build the valuation for Z[ζ_N]*.
+
+New file `ValuationZN.lean` (7 declarations), plus two in `Padic.lean`:
+
+- `heightOneVal` — **the valuation at a height-one prime of a Dedekind domain**, as the exponent of the
+  prime in the principal ideal `(x)`: `FractionalIdeal.count K v (span {x})`, an integer on the ring;
+- `heightOneVal_mul` (multiplicative on nonzero elements, from `count_mul`), `heightOneVal_nonneg`
+  (`count_coe_nonneg`), `heightOneVal_zero`;
+- `padic_step_dedekind` — `padic_step` run on that valuation, with the two product identities supplied by
+  `heightOneVal_mul`;
+- `separable_cyclotomic_zmod`, `squarefree_cyclotomic_zmod` — **`Φ_N` is separable (hence squarefree)
+  modulo `p` when `p ∤ N`**, from `Polynomial.separable_cyclotomic` and `NeZero (N : ZMod p)`; this is the
+  algebraic content of `p` being unramified in `Z[ζ_N]`;
+- in `Padic.lean`: `padic_step_core` (the step from the two product identities alone, which is what the
+  Dedekind instance provides) and `half_le_of_two_mul`; the hypotheses of `padic_step` are now exactly the
+  ones used (the integrality of `ψ(B)` is not needed).
+
+What is still missing, now one step narrower: Dedekind's factorisation theorem from "`Φ_N` separable mod
+`p`" to "the prime over `p` has ramification index `1`" — Mathlib has it only for the totally ramified
+cyclotomic case `p | n` — and Lemma 1.4's `n-m ∣ q`.
+
+Declaration count 192 → 201; build 3283 jobs (the new import of
+`Mathlib.RingTheory.DedekindDomain.Factorization` pulls 44 more Mathlib modules); gate PASS (all 201 on the
+three standard axioms); tamper 39/39 → 42/42 with three new defects (a wrong sign in the multiplicativity,
+separability claimed for `p | N`, and a wrong ceiling). `COVERAGE.md` row 22 and the `Named gap` paragraph,
+`THEOREM_11_SCOPE.md`, `VERIFICATION.md`, `PIN.md` and the receipt say the same; the paper's §10 now names
+`ValuationZN.lean` and `separable_cyclotomic_zmod`. Paper 16 pages, format gate 0 fails. Release `v1.14.0`.
+
+Also corrected: `Padic.lean` had accumulated five linter notices (unused hypotheses) that the v1.13.1
+receipt had recorded as none; the hypotheses are now pruned to those the proof uses, and the file adds none.

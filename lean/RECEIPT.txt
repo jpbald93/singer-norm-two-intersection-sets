@@ -2,12 +2,13 @@ SINGER-NORM-LEAN receipt
 pin           local tree lean/ (sha256 of sources below), not pushed
 toolchain     leanprover/lean4:v4.25.0
 mathlib       1ccd71f89cbbd82ae7d097723ce1722ca7b01c33 (v4.25.0)
-build         lake build SingerNorm -> 3239 jobs, exit 0
-axioms        192 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
+build         lake build SingerNorm -> 3283 jobs, exit 0
+axioms        201 declarations: all on a subset of [propext, Classical.choice, Quot.sound]
 forbidden     no sorry, admit or native_decide
-tamper        39/39 rejected, tree restored byte-identical
+tamper        42/42 rejected, tree restored byte-identical
 warnings      32 linter notices (unused-section-variable / unused-simp-argument; 15 in Basic/Singer/HasseDavenport,
-              3 in Trace.lean, 9 in Transport.lean, 4 in TransportLine.lean, 1 in Instantiation.lean); no errors
+              3 in Trace.lean, 9 in Transport.lean, 4 in TransportLine.lean, 1 in Instantiation.lean); no errors,
+              and none in the newer files
 scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any prime power base; Lemma 1.7
               for m = 2 over odd q; the trace-zero counts and the line; the Fourier inversion and its
               instantiation at A; the character of the norm image; the coefficient side B.B and 2A - B.B;
@@ -15,11 +16,12 @@ scope         partial: Lemma 1.5 full; Lemma 1.6 representative form for any pri
               Z[K*/F_s*] (transCoeff = 2A - B.B); the general line (nu(c l_1) = nu(c)(2A - B.B)); the
               group-ring layer of Theorem 1.3 (conv, sum_conv, conv_char, lineCount = F = S . nu(l_1)^(-1)
               with lineCount_eq_count and char_lineCount, F = mA + p^j X, valuation_arithmetic, and
-              congruence_final); and the p-adic step at a prime (padic_step: v(psi T) >= ceil(j/2),
-              padic_step_div, ceil_half_le, and p not dividing N as not_p_dvd_card / card_coprime_p).
-              Not formalised: the construction of that valuation for Z[zeta_N] (unramified p; Mathlib covers
-              only the totally ramified case p | n) and Lemma 1.4 (n - m | q).
-              See COVERAGE.md and THEOREM_11_SCOPE.md
+              congruence_final); the p-adic step at a prime (padic_step, padic_step_core, padic_step_div,
+              ceil_half_le, and p not dividing N); and the valuation itself (heightOneVal at a height-one
+              prime of a Dedekind domain, padic_step_dedekind) together with Phi_N separable mod p when
+              p does not divide N (separable_cyclotomic_zmod). Not formalised: Dedekind's factorisation
+              step from that separability to ramification index 1 at a prime over p, and Lemma 1.4
+              (n - m | q). See COVERAGE.md and THEOREM_11_SCOPE.md
 sha256        0e068fe3f88898d38c05f324057b76f83c52d72d5cc52c4a132bdec62c4721b6  SingerNorm/Basic.lean
 sha256        8a53f262e8e9b28172810eee937338a3b5d811b3878f804a1576a8170b22bbad  SingerNorm/Coefficients.lean
 sha256        f810e8a05fceb7e951dcdc1e230311d349b978c8f872db5307a6c876e5c78108  SingerNorm/Congruence.lean
@@ -27,11 +29,12 @@ sha256        2346c7fca337b81ae71edde0e7396cb032c2842e11a12ac89a51c8a1f75a9373  
 sha256        52c58f6eb89d8de047eec7ada32b1860b6d4a3529f73b422a05dc223d5114bfb  SingerNorm/GaussIdentity.lean
 sha256        9cd45946525583c0872e7672c23f4d0d9b675b7fd66cfce33d6db01e32bb4901  SingerNorm/HasseDavenport.lean
 sha256        5ed61e69450333b6e6fb8eee69ebd2a3f926b02abbaa082875b74a48d2dfcd06  SingerNorm/Instantiation.lean
-sha256        fc7665220f5e8bd31459b82d2140faf37de35c565a6e14e4dc1ca293c57370a7  SingerNorm/Padic.lean
+sha256        ccbc9cd9a0619d64816f10d4a82af63264324940bea8760b1d3b1b9652c88c0d  SingerNorm/Padic.lean
 sha256        95d474477bff1e814d42f94ba4eae506837e7fe97e5e06b2dcd2787071a9c036  SingerNorm/Singer.lean
 sha256        d2b219c402bddc409595bce7bb344316bf53317f3a0bf601509618946efe006c  SingerNorm/Trace.lean
 sha256        5acf27c8f8d66a79812c7283efb75d69b43b8325e8e20cccd9aeb7e653bafcd5  SingerNorm/Transport.lean
 sha256        0317ae4d3acdfa740e8a8f6c1b40181ba96908341caf5afde5f88921dcc0f1ee  SingerNorm/TransportGeneral.lean
 sha256        847b294f57a6b0a46adee3ef82720f22da4b68e4ba57b919c73208e3b5b0aa44  SingerNorm/TransportLine.lean
-sha256        cb51b649b58355bf88ffd1c1cec3ea2101aa6956037b8ad60b5caeec4ac84e2b  gate.sh
-sha256        cd7dc53ce8f3313be2f273876b6b86dfa99ba9b11551868e21ad70beb5d5b191  tests/tamper.sh
+sha256        69cc75c8a40061bd6bfb4824a8dd193b814141d7e15fb9bc9cc22ebe70b4b6f7  SingerNorm/ValuationZN.lean
+sha256        f66a3aa04ef8acd5ad708b095ab984acd128cb706646357ef1e0b40b5d84230e  gate.sh
+sha256        c33c7b7998970f9011262520fef8e98d35c20ac0cc9e0d5307ca2dbe0fd53ce2  tests/tamper.sh

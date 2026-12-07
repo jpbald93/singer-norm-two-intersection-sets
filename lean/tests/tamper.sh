@@ -15,6 +15,7 @@ SRC9=SingerNorm/TransportLine.lean
 SRC10=SingerNorm/TransportGeneral.lean
 SRC11=SingerNorm/Congruence.lean
 SRC12=SingerNorm/Padic.lean
+SRC13=SingerNorm/ValuationZN.lean
 cp "$SRC" /tmp/tamper_orig.lean
 cp "$SRC2" /tmp/tamper_orig2.lean
 cp "$SRC3" /tmp/tamper_orig3.lean
@@ -27,6 +28,7 @@ cp "$SRC9" /tmp/tamper_orig9.lean
 cp "$SRC10" /tmp/tamper_orig10.lean
 cp "$SRC11" /tmp/tamper_orig11.lean
 cp "$SRC12" /tmp/tamper_orig12.lean
+cp "$SRC13" /tmp/tamper_orig13.lean
 before=$(sha256sum "$SRC" | cut -d' ' -f1)
 before2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 before3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -39,6 +41,7 @@ before9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 before10=$(sha256sum "$SRC10" | cut -d' ' -f1)
 before11=$(sha256sum "$SRC11" | cut -d' ' -f1)
 before12=$(sha256sum "$SRC12" | cut -d' ' -f1)
+before13=$(sha256sum "$SRC13" | cut -d' ' -f1)
 pass=0; fail=0
 try() { # name, file, sed-expression
   cp /tmp/tamper_orig.lean "$SRC"
@@ -53,6 +56,7 @@ try() { # name, file, sed-expression
   cp /tmp/tamper_orig10.lean "$SRC10"
   cp /tmp/tamper_orig11.lean "$SRC11"
   cp /tmp/tamper_orig12.lean "$SRC12"
+  cp /tmp/tamper_orig13.lean "$SRC13"
   sed -i "$3" "$2"
   if ./gate.sh >/dev/null 2>&1; then echo "MISS: $1 accepted"; fail=$((fail+1)); else echo "rejected: $1"; pass=$((pass+1)); fi
 }
@@ -139,6 +143,13 @@ try "wrong ceiling (padic)" "$SRC12" 's|≥ (j + 1) / 2 := by|≥ (j + 3) / 2 :=
 try "false p | N" "$SRC12" 's/¬ p ∣ p \^ (2 \* m) + p \^ m + 1 := by/¬ p ∣ p ^ (2 * m) + p ^ m := by/'
 # 39. a strengthened hypothesis in the divisibility form
 try "wrong exponent bound (ceil)" "$SRC12" 's|: (j + 1) / 2 ≤ m := by|: (j + 3) / 2 ≤ m := by|'
+# 40. the valuation of a product with the wrong sign
+try "wrong sign (valuation product)" "$SRC13" 's/= heightOneVal K v r + heightOneVal K v s := by/= heightOneVal K v r - heightOneVal K v s := by/'
+# 41. separability claimed for p | N
+try "separability at p | N" "$SRC13" 's/(hN : ¬ p ∣ N)/(hN : p ∣ N)/'
+# 42. the wrong ceiling in the Dedekind form
+try "wrong valuation bound" "$SRC13" 's|: 0 ≤ heightOneVal K v r :=|: 1 ≤ heightOneVal K v r :=|'
+
 cp /tmp/tamper_orig.lean "$SRC"
 cp /tmp/tamper_orig2.lean "$SRC2"
 cp /tmp/tamper_orig3.lean "$SRC3"
@@ -151,6 +162,7 @@ cp /tmp/tamper_orig9.lean "$SRC9"
 cp /tmp/tamper_orig10.lean "$SRC10"
 cp /tmp/tamper_orig11.lean "$SRC11"
 cp /tmp/tamper_orig12.lean "$SRC12"
+cp /tmp/tamper_orig13.lean "$SRC13"
 after=$(sha256sum "$SRC" | cut -d' ' -f1)
 after2=$(sha256sum "$SRC2" | cut -d' ' -f1)
 after3=$(sha256sum "$SRC3" | cut -d' ' -f1)
@@ -163,6 +175,7 @@ after9=$(sha256sum "$SRC9" | cut -d' ' -f1)
 after10=$(sha256sum "$SRC10" | cut -d' ' -f1)
 after11=$(sha256sum "$SRC11" | cut -d' ' -f1)
 after12=$(sha256sum "$SRC12" | cut -d' ' -f1)
-if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ] && [ "$before12" = "$after12" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
+after13=$(sha256sum "$SRC13" | cut -d' ' -f1)
+if [ "$before" = "$after" ] && [ "$before2" = "$after2" ] && [ "$before3" = "$after3" ] && [ "$before4" = "$after4" ] && [ "$before5" = "$after5" ] && [ "$before6" = "$after6" ] && [ "$before7" = "$after7" ] && [ "$before8" = "$after8" ] && [ "$before9" = "$after9" ] && [ "$before10" = "$after10" ] && [ "$before11" = "$after11" ] && [ "$before12" = "$after12" ] && [ "$before13" = "$after13" ]; then echo "real tree restored, byte-identical"; else echo "FAIL: tree changed"; fail=$((fail+1)); fi
 echo "tamper: $pass rejected, $fail missed"
 [ "$fail" -eq 0 ]

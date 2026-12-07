@@ -35,8 +35,11 @@ being the sets c l_1. Theorem 1.3 is partial: `Congruence.lean` has the group-ri
 `lineCount_eq_count` and `char_lineCount`, F = mA + p^j X, the bound max{0, j-2e+2v} + (e-v) >= j/2, and
 the final step `congruence_final`), and `Padic.lean` has the p-adic step at a prime (`padic_step`:
 v(psi T) >= ceil(j/2), `padic_step_div`, `ceil_half_le`, and p not dividing N as `not_p_dvd_card` /
-`card_coprime_p`). What remains is the construction of that valuation for Z[zeta_N] (unramified p; Mathlib
-covers only p | n) and Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
+`card_coprime_p`). `ValuationZN.lean` then builds the valuation at a height-one prime of any Dedekind domain
+(`heightOneVal`, multiplicative and non-negative), runs the step on it (`padic_step_dedekind`), and
+proves Phi_N separable mod p when p does not divide N (`separable_cyclotomic_zmod`). What remains is
+Dedekind's factorisation step from that separability to ramification index 1 at a prime over p, and
+Lemma 1.4's n - m | q. The m = 2 case of Lemma 1.7 is over odd q only.
 Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and
@@ -60,9 +63,9 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `301586f7a2be27fe9161e81cdce494f9465a14f7da1433c1272b3579a5004f7f` |
-| typeset source | `paper/paper.tex`, sha256 `525169dde70cd6e2f76ab2075e08e0cf8977e114ff59886df30d6519177b1543` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 198345 bytes, sha256 `ddbf5d13a91bb8b6307fc8b6ff2ba52681883365c7b7e1a316dab1215f3e80e2` |
+| source | `paper/PAPER.md`, sha256 `7f327bf5e34382b57ab60dada8c4608226433fa8336cf5ba07180b7ddcf7b479` |
+| typeset source | `paper/paper.tex`, sha256 `15ea2c0f700d5b5d7e9afd8819ed9f0ed6f8d68625141de85b71ba8a125dcffa` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 198884 bytes, sha256 `5b8f9ce61983803573cb45311ae70512ef0efafd5d79a0a0f48385bdd0e7b11c` |
 | build script | `paper/build_singer.py`, sha256 `124593e6ddc2ea04fa7d0cf91e4653f5e7915549638d1aff37cb10c91a3cad40` |
 | format gate | `paper/check_paper_format.py`, sha256 `3ceca7b058f4b0ca077c4c69b0cc24e85681b00a9214349fe6e1ade8f6cbd5ad` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

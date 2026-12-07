@@ -11,3 +11,4 @@ import SingerNorm.TransportLine
 import SingerNorm.TransportGeneral
 import SingerNorm.Congruence
 import SingerNorm.Padic
+import SingerNorm.ValuationZN
