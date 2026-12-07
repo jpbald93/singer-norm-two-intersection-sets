@@ -197,3 +197,53 @@ Estimate 300–500 lines, dominated by (2); the rest is a variation of code alre
 and `Singer.lean`. **Nothing mathematical blocks it** — the route above is complete and checked — but it is
 a session of work rather than a step, and the missing library lemma (2) has to be built from scratch.
 Until it is done, the tree's and the paper's statement — `m = 2` over odd `q` only — is exact.
+
+## Update, fifth session: the even case is proved
+
+The even case is in the tree: `SingerNorm/HasseDavenportEven.lean`, 810 lines, 40 declarations.
+`hasse_davenport_two_even` states, for `q = 2^n`, `E = F_{q^2}`, every nontrivial multiplicative
+character `χ` of `K = F_q` and every additive character `ψ` of `K`,
+
+```
+∑_{x ∈ E} χ(N x) ψ(Tr x) = − (∑_{y ∈ K} χ(y) ψ(y))²,
+```
+
+the same statement as `hasse_davenport_two` with `p = 2` and no oddness hypothesis. Together the two
+files cover Lemma 1.7 in the case `m = 2` for every prime power `q`.
+
+**What the even case does not need: Artin–Schreier.** The table above budgeted the hard lemma as
+`artin_schreier_image`, `{d² + d : d ∈ K} = ker atr`, with the note that Mathlib has neither
+Artin–Schreier theory nor a finite-field absolute trace. That lemma is not needed. Three observations
+replace it.
+
+1. *The sign is a telescoping identity, not a quadratic character.* For `x` with `Tr x ≠ 0` and
+   `w = x / Tr x` one has `N x / (Tr x)² = w + w²` in characteristic two, and
+   `atr (w + w²) = w + w^(2^n)`: the sum over `i < n` telescopes, each interior term `w^(2^i)` appearing
+   twice. Since `w^(2^n) = w^q`, that is `w + w^q = (x + x^q)/Tr x = Tr x / Tr x = 1`. So
+   `atr (N x / (Tr x)²) = 1` (`atr_norm_div_sq`), with no library input beyond `add_pow_char_pow`.
+2. *The index-two structure does not need the image description.* `HF = {d² + d}` is shown to satisfy
+   `|HF| · 2 = |K|` by counting fibres: every value has exactly the two preimages `d` and `d + 1`
+   (`filter_sq_add`, `card_filter_sq_add`), so `card_HF` follows from
+   `Finset.card_eq_sum_card_image`. The covering `K = HF ∪ (e₀ + HF)` for `e₀ ∉ HF` (`cover_HF`) is then
+   a cardinality statement: the translate `e₀ + HF` has the same size and is disjoint from `HF`. Which
+   elements the absolute trace kills is never needed — only that a sum which is constant on the two
+   cosets takes opposite values on them because the total sum vanishes (`Tsum_sum_zero`). That is
+   `Tsum_off`.
+3. *The two inner sums.* With a fixed `y₀` of trace `1` (`exists_tr2_eq_one`, from the polynomial
+   argument that `X^q + X` has degree `q < q²`), `sum_E` computes the sum over a trace fibre by the
+   bijection `x ↦ x/u − y₀` onto `K`, and `sum_K` computes the `K`-side sum by `y = u d`; both reduce to
+   `χ(u²) T(t₀)` and `−χ(u²) T(0)`, and the two `u = 0` terms both vanish because squaring is a
+   bijection of `K` (`sum_chi_sq`).
+
+**What is still missing, and what it would take.** Nothing mathematical for `m = 2`. What is not
+formalised is the general `m` of Lemma 1.7 (degree `m > 2`), which the paper does not use, and the rest
+of the scope list unchanged: `𝓞_K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the
+`PG(2,q)` instantiation, and Theorem 1.3. The transport lemmas behind Theorem 1.1 (`gauss_transport`,
+`line_sum_identity_transport`) still carry `p ≠ 2`, so the group-ring form of Theorem 1.1 is
+machine-checked for odd `s` only; discharging that hypothesis would need the `p = 2` instances of the
+Singer and trace counts, not a new idea.
+
+**The scale.** 810 lines, 40 declarations, gate `PASS (264 declarations, standard axioms only)`, tamper
+53/53. The five new tamper defects are the false telescoping identity, the wrong fibre size, the wrong
+sign in `Tsum_off`, a dropped hypothesis in `sum_E`, and the wrong sign in the assembly; the gate
+rejects all five.

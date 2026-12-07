@@ -49,7 +49,8 @@ plane of order q as a structure (`Plane`), the counting identities for a point o
 line meets K in m or in n > m points and both occur. What remains is the cyclotomic identification
 O_K = Z[zeta_N] for general N, which Mathlib has for prime-power levels only, the second sentence of
 Lemma 1.4 (n - m = 1 forces K or its complement to be a single point), and the instantiation of the plane at
-PG(2,q). The m = 2 case of Lemma 1.7 is over odd q only.
+PG(2,q). The m = 2 case of Lemma 1.7 is proved at every q, over odd q in `lean/SingerNorm/HasseDavenport.lean`
+and over q = 2^n in `lean/SingerNorm/HasseDavenportEven.lean`; the general m is not formalised.
 Its own pins, build, axiom audit
 and tamper result are in `lean/PIN.md` and `lean/RECEIPT.txt`,
 and `lean/COVERAGE.md` is the statement sheet. The fifteen-layer battery does not apply to the paper, and

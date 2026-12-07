@@ -858,3 +858,64 @@ consistency check and is still wrong — check locators against the published ar
 `Undefined control sequence` in nonstopmode deletes mathematics from a PDF while the missing-glyph check
 stays green — the log has to be grepped for errors, not only for glyphs; (c) a record that says "no Lean
 development" inside a deposit that ships one is the failure mode of an appended `§7`.
+
+## 32. Lean: the even-`q` case of Lemma 1.7, and Lemma 1.7 closed at every `q` (7 December 2026)
+
+The one item `LEAN_L17_SCOPE.md` still left open after §31 was the even-`q` case of Lemma 1.7, and this
+round closes it: `SingerNorm/HasseDavenportEven.lean` (810 lines, 40 declarations) proves
+`hasse_davenport_two_even`, for `q = 2^n` and `E = F_{q²}`,
+
+  `∑_{x∈E} χ(N x) ψ(Tr x) = −(∑_{y∈K} χ(y) ψ(y))²` for every nontrivial `χ` on `K^*` and every `ψ`,
+
+which is `hasse_davenport_two` at `p = 2` without the oddness hypothesis. Lemma 1.7 in the case `m = 2`
+is therefore machine-checked at every prime power `q`, and the paper's §10 sentence that said "over odd
+`q` only" is gone.
+
+**What the scope note budgeted, and what it cost.** The note's fourth update put the hard lemma as the
+Artin–Schreier identification `{d²+d : d ∈ K} = ker atr`, with Mathlib at the pin having neither
+Artin–Schreier theory nor a finite-field absolute trace (300–500 lines, "a session not a step"). The
+case is provable without Artin–Schreier, which is why it took one session and not a library. Three
+observations carry it.
+
+1. *The sign is a telescoping identity.* For `Tr x ≠ 0` and `w = x/Tr x`, one has
+   `N x/(Tr x)² = w + w²` in characteristic two, and `atr (w + w²) = w + w^(2^n)` — the sum over
+   `i < n` telescopes, the term `w^(2^i)` appearing twice. Since `w^(2^n) = w^q` this is
+   `w + w^q = Tr x/Tr x = 1` (`atr_norm_div_sq`). This is the analogue of the first step of the odd
+   proof's substitution, and it needs nothing but `add_pow_char_pow`.
+2. *Index two without the image description.* `HF = {d²+d}` is shown to have `|HF|·2 = |K|` by counting
+   fibres — every value has the two preimages `d` and `d+1` (`filter_sq_add`, `card_filter_sq_add`), so
+   `card_HF` follows from `Finset.card_eq_sum_card_image` — and `K = HF ∪ (e₀ + HF)` for `e₀ ∉ HF`
+   (`cover_HF`) is then a cardinality statement. Which elements the absolute trace kills is never used:
+   what is used is that a sum which is constant on the two cosets (`Tsum_shift`) must take opposite
+   values on them because the total sum vanishes (`Tsum_sum_zero`), which is `Tsum_off`.
+3. *The two inner sums.* With a fixed `y₀` of trace `1` (`exists_tr2_eq_one`, from the polynomial
+   argument that `X^q + X` has degree `q < q²`), `sum_E` computes the sum over a trace fibre by the
+   bijection `x ↦ x/u − y₀` onto `K`, and `sum_K` computes the `K`-side sum by `y = u d`; the two are
+   `χ(u²)T(t₀)` and `−χ(u²)T(0)`, and the two `u = 0` terms both vanish because squaring is a bijection
+   of `K` (`sum_chi_sq`).
+
+**Numbers.** Tree 224 → **264 declarations**, build 3290 → **3291 jobs**, gate `PASS (264 declarations,
+standard axioms only)`, tamper 48/48 → **53/53** (five new defects at the new file: the false telescoping
+identity, the wrong fibre size, the wrong sign in `Tsum_off`, a dropped hypothesis in `sum_E`, the wrong
+sign in the assembly), warnings still 32 and none in the new file.
+
+**Records.** `LEAN_L17_SCOPE.md` carries a fifth update with the route and says what is still open (the
+general `m`; the `p = 2` instances behind Theorem 1.1's transport, so the group-ring form stays odd-`s`);
+`lean/COVERAGE.md` gives Lemma 1.7 as FULL for `m = 2` at every `q`, with the even-case declarations
+listed; `lean/PIN.md`, `lean/RECEIPT.txt`, `lean/README.md`, `README.md`, `PIN.md` and `VERIFICATION.md`
+carry the new counts and the corrected scope; §1.3 and §10 of the paper say `m = 2` for every `q`, and
+§10 describes the even case as it was actually proved.
+
+**Still open, unchanged.** The Zenodo DOI (the paper is not published on Zenodo, so no DOI exists; one
+line in `CITATION.cff` and a deposit rebuild when it does), the cyclotomic identification
+`𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at
+`PG(2,q)`, the general `m` in Lemma 1.7, and Theorem 1.3.
+
+Paper 17 pages, format gate 0 fails; PDF `f636619f…`, `paper.tex` `648a78f5…`, `PAPER.md` `64ea9b14…`.
+Release `v1.18.0`.
+
+Lessons: (a) a scope note's estimate is a plan, not a bound — the "hard" library lemma was not needed,
+and the route that avoided it was a substitution (`w = x/Tr x`) that the note never tried; (b) when a
+sign in characteristic two is involved, look for a telescoping sum before looking for a character;
+(c) the gate's tamper list is only as good as its newest file: a new file without planted defects is
+untested surface.

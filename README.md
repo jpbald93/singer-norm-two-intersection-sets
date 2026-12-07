@@ -19,7 +19,7 @@ unmodified.
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
 | `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
 | `REVIEW_TRIAGE.md` | the reviewers' findings over three rounds, one row each, every row dispositioned |
-| `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` over odd `q` (model, both counts, the relation), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for even `q`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6) |
+| `lean/` | the Lean 4 tree: the setup of §2, Lemmas 1.5, 1.6 and 1.7 for `m = 2` at every `q` (model, the odd-`q` counts and relation, and the even-`q` case via the absolute trace), the trace-zero counts with the line `ℓ₁` (`Trace.lean`), the Fourier inversion and its instantiation at `A` (`Fourier.lean`, `Instantiation.lean`), the coefficient side (`Coefficients.lean`), the Gauss sums and their assembly (`GaussIdentity.lean`), Theorem 1.1 for every line (`Transport*.lean`), and, for Theorem 1.3, the group-ring layer (`Congruence.lean`), the `p`-adic step (`Padic.lean`), the valuation (`ValuationZN.lean`), the Dedekind step (`DedekindStep.lean`) and the divisibility of Lemma 1.4 (`Lemma14.lean`); not proved: the cyclotomic identification `𝓞 K = ℤ[ζ_N]` for general `N`, the second sentence of Lemma 1.4, the instantiation of the plane at `PG(2,q)`, and Lemma 1.7 for `m > 2`; `lean/COVERAGE.md` is the statement sheet (it uses the draft numbers; the paper prints the same statements as Theorem 2.4, Theorem 2.5 and Lemmas 2.1, 2.2, 2.3, 2.6) |
 | `reviews/PACKET.md` | the packet each reviewer received: context, ten per-part checklists, the paper text |
 | `reviews/raw_*.md` | the reviewers' reports, verbatim |
 | `scout/raw/` | the raw API responses, one file per query |
@@ -58,7 +58,8 @@ partial Lean tree (under `lean/`) checks part of the arithmetic. (The records us
 numbering: Theorem 1.1 is Theorem 2.4 of the printed paper, Theorem 1.3 is 2.5, and Lemmas 1.4, 1.5, 1.6,
 1.7 are Lemmas 2.6, 2.1, 2.2, 2.3.) Section 10 of the paper states exactly
 what the tree proves — Lemma 1.5 in full, Lemma 1.6 in the representative form, Lemma 1.7 for `m = 2`
-over odd `q` (both fibre counts and the relation itself), the trace-zero counts with the `s^2 + 1`
+at every `q` (for odd `q` both fibre counts and the relation itself, for `q = 2^n` the
+absolute-trace route and the same relation), the trace-zero counts with the `s^2 + 1`
 points of the line, the Fourier inversion and its instantiation at `A`, Theorem 1.1 for every line
 (`TransportLine.lean` and `TransportGeneral.lean`), and, for Theorem 1.3, the group-ring layer of its
 proof and its final congruence step (`Congruence.lean`), the `p`-adic step at a prime (`Padic.lean`: `padic_step`, `ceil_half_le`, and `p ∤ N`), the valuation
