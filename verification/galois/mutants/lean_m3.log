@@ -1,0 +1,8 @@
+Scratch/mut/Lemma14_m3.lean:269:35: error: Application type mismatch: The argument
+  hdvd
+has type
+  ↑(n - m) ∣ ↑q
+but is expected to have type
+  ↑(n - m) ∣ ↑(q * q)
+in the application
+  Int.natCast_dvd_natCast.mp hdvd

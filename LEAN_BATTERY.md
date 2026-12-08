@@ -80,9 +80,11 @@ Twenty-six declarations produced no mutant at all and are listed for manual insp
 `nu_mem_Kunits`, `odd_pow_of_ne_two`, `orbit_eq_of_mk_eq`, `separable_cyclotomic_zmod`,
 `squarefree_cyclotomic_zmod`, `tr2_mem`, `tr2_mem_Kset_m`, `tr3_mem_Kset`). Most are membership and
 separation lemmas whose statements the generator cannot mutate into a well-typed one. `lemma14_divisibility`
-is the exception worth naming: it is the formalised Lemma 2.6, a paper-level theorem, and it carries no
-mutant, so the mutation layer says nothing about it and the gate's axiom report is the only machine
-evidence it has.
+was the exception worth naming: the formalised Lemma 2.6, a paper-level theorem, and the generator gave it
+no mutant. Three mutants are now written by hand against its statement — conclusion `(n-m) ∣ (q+1)`,
+conclusion `(n-m) ∣ (q*q)`, and hypothesis `n < m` — and **all three are rejected by Lean** at the pin, so
+the declaration carries killed-mutant evidence; the diffs and the compiler logs are in
+`verification/galois/mutants/`. The other 25 remain generator coverage holes.
 
 ## 9 — contradiction
 
@@ -112,19 +114,35 @@ Of the 72 theorems with no propositional hypothesis, 61 certify; of the 139 that
 The 139 split sharply: 71 of them pin `Nat.card` of the ambient field and **none** of those 71 is
 certifiable, while 40 of the other 68 are.
 
-**Why the 110 are unresolved.** 71 need a finite field of a prescribed size, 14 one of a prescribed
+**Why the 110 were unresolved.** 71 needed a finite field of a prescribed size, 14 one of a prescribed
 characteristic and size, 13 an inhabited witness for the tree's abstract `Plane` (that is the formalised
 Lemma 2.6 and its neighbours — no concrete plane is named), 9 a number field or a height-one prime of ℤ,
-and 3 are plain witness-search misses with no field involved. The first two are one obstruction: at the pin
-`GaloisField p n` has **no `Fintype` instance**, so the only nameable finite fields are `ZMod 2` and
-`ZMod 3` — `#synth Fintype (GaloisField 2 6)` fails while `Field (ZMod 2)`, `Fintype (ZMod 2)` and
-`CommGroup (Multiplicative (ZMod 2))` resolve (`FIELDS_AT_PIN.log`). That is 85 of the 110.
+and 3 were plain witness-search misses with no field involved. The first two were one obstruction: at the
+pin `GaloisField p n` has **no `Fintype` instance**, so the only nameable finite fields were `ZMod 2` and
+`ZMod 3` (`FIELDS_AT_PIN.log`). That is 85 of the 110.
 
-**What it establishes.** For 101 statements, Lean has been shown a model of their hypotheses, so they are
-not vacuously true for want of an instance. For the other 110 it establishes nothing — and it is not
-evidence of contradiction: layer 9 finds 0 contradictory hypothesis sets in the same 211. For the 85
-field-order statements a finite field of every prime-power order exists; the paper's theorems are stated
-conditionally on such an `E`; what is missing is one library instance.
+**Addendum, 2026-12-08 — the instance and 28 of the 85.** `Fintype.ofFinite` supplies the missing instance
+noncomputably, so `GaloisField p n` can be named at any prime-power order. Instantiating the harness's
+existential by hand for the blocked rows, with the cardinality hypothesis discharged by `GaloisField.card`,
+**28 of the 85 now carry a compiled witness** (`verification/galois/GALOIS_WITNESS.lean`, record
+`GALOIS_WITNESS.md`): `card_H`, `card_Kadd`, `card_Kset`, `card_Ksub_cubic`, `card_P`, `card_ker_tr3`,
+`card_line_E`, `card_roots`, `card_traceZero_orbits`, `card_traceZero_units`, `card_trace_zero_E`,
+`card_units`, `card_unitsPow_cube`, `exists_tr2_eq_one`, `exists_tr2_ne_zero`, `exists_tr3_eq_one`,
+`exists_tr3_ne_zero`, `norm2_mem`, `normE_mem`, `pow_card_six`, `pow_q_sq`, `tr2_mem`, `tr3K_apply`,
+`tr3_mem_Kset`, `tr3_surjective_on_Kset`, `trE_mem`, `transCoeff_aug`, `two_le_pow`. The count is therefore
+**129 of 211 certified**, 82 unresolved.
+
+**Why the remaining 57 do not fall to the same fix.** Each needs a witness that is more than a field: a
+non-trivial multiplicative character (30 rows, including `singer_sum` and `hasse_davenport_two`), an
+additive character with `FactorsThroughTrace` (8), an element of prescribed trace or norm such as `x ∈ Kset`
+(12), or a unit group or quotient of one (7). Each is constructible in principle — the unit group of a
+finite field is cyclic — but it is a Lean term per row, not an instance.
+
+**What it establishes.** For 129 statements, Lean has been shown a model of their hypotheses, so they are
+not vacuously true for want of an instance. For the other 82 it establishes nothing — and it is not
+evidence of contradiction: layer 9 finds 0 contradictory hypothesis sets in the same 211. For the 57
+remaining field-order statements a finite field of every prime-power order exists and can now be named; what
+is missing is the character or element witness, not the field.
 
 ## 10 — definition-bridge inventory
 

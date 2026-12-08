@@ -1,16 +1,25 @@
 # RECEIPT
 
 sha256 of the files this round produced or edited, in the order of the run — the paper build, the format
-gate, and the records whose text this round changed (R3, R4 and R7, tag v1.19.4). The archive's own
-`SHA256SUMS`, inside `Paper-Singer-deposit.zip`, covers every file of the deposit, including these.
+gate, and the records whose text this round changed (the `Fintype` addendum and the `lemma14_divisibility`
+mutants, tag v1.19.5). The archive's own `SHA256SUMS`, inside `Paper-Singer-deposit.zip`, covers every file
+of the deposit, including these.
 
-b7fbef6218fb1ff26d9c028714c90597d7e247fe82275ead01a70fffbfcf11bd  paper/PAPER.md
-7d42239a1c9fcd4b21f917b2061c1f8c04e8ae261f03166e73d0112a312c471f  paper/paper.tex
-eea18e999d875e0897f46a5bf825fedaad0db4b9ce54286db0677879e078e3a0  paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf
-83b1913379b68047f32b4507e5825b2c221b3d2d71eaf4770048f9c1e11a8f57  FORMAT_CHECK.log
-a2e559743039c3e1c8bb066a27059733af9f7ff17ae729a01d21f598cd4aa9e4  REVIEW_TRIAGE.md
-af7c7acc49dc80c9ce6d381913d84584a5552e4bd29bcdc0478f7bbeb5edd532  CHANGE_LOG.md
-2a8e86fbd83e692c172bd1970ba7c817bc190131d0de09c4cbe667e9c793c8db  VERIFICATION.md
-388450273758b0e1f8c9780feb913dd1ca2cca1026c3fac8b55189a473a11ae2  PIN.md
-83799b5178d635b428bc8b5c08277f3ead8a3a0c94c9e2717e912061e815b4f0  README.md
-78f7e186ec48c06d0952cb73ed3cc75e3a4129839ae08b908a13ab6a0c90ab94  LAYER15_CLAIMS.md
+784c6315530f4cc14f39ed39825361834c494dcfeddc61da226f21b22ac988ff  paper/PAPER.md
+6b01fbd2dc64736f0e60781338a47bf0933d02434c8639e07481a21877077faf  paper/paper.tex
+b91bf493d70ef98c25d18c788bf3966e3f442924ef5d1bb0ad74f6f8c2dc47c9  paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf
+b8eea46759cc0aa5f1c48a8940d21677a320f79b84c52dddb0cc638e1e323182  FORMAT_CHECK.log
+7e14ce980fdb245ce7781e8881e8243b7cc4dd792ce2f7829d6e17e1031520ad  LEAN_BATTERY.md
+04ae9643108cbbbe0abee28e63e9a13d0fe958232d2eb6991b2ce30aff9fff6e  VERIFICATION.md
+5677945b416a7722c272bca5355b17b4ffff071b54c8ccec6bb7ea6260f46d9f  CHANGE_LOG.md
+4dc2e1208e5ea20ca4c2801a68f9ac951727e559feee658cfd3ca5540ddd3f71  README.md
+a7a470ce570e48058795fd086ccf28686e5216d47c88ef93f2bd3397e7b9bf1e  PIN.md
+5fd1615db61933da247f8becad46a421fe17722ca229ab5cf1a277a9dcd9176a  verification/battery/SAT_REPORT.md
+1ec889f85e0402cebdc932887143275a83d7f202e34f91745479d4eab7ffc0b9  verification/battery/SAT_TABLE.md
+758b27c21ca184bc1663d5372f0387d7014f514a85211fbc28bf35da7d6e65bd  verification/galois/GALOIS_WITNESS.lean
+bebe9cb594ee8d8c5b527094f2ab41a086d4624c900b164ee926552400e783fa  verification/galois/GALOIS_WITNESS.md
+d99af22e0edf3b3d44bfb4874ccf50ca884daa5ca06ba06e2650d5476265e355  verification/galois/mutants/MUTANTS_LEMMA14.md
+7aa8e589d0ed95604c0ea30b0c6e2c1a4fcdadc01fe942442111757d4985c91f  verification/galois/mutants/MUTANTS.diff
+155e090104cf39510eb854e68a230d49196df595903f4b58dbd929758a4cb592  verification/galois/mutants/lean_m1.log
+fc055145f854ee4aea5057142462a8117ac355d99738fa0cd23657329b3b7843  verification/galois/mutants/lean_m2.log
+141697c152e2c3369003b7769d95a25995aed9f6e14d96d2bddb82eedb416eed  verification/galois/mutants/lean_m3.log

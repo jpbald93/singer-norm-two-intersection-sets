@@ -80,7 +80,7 @@ declaration. Raw records in `verification/battery/`; the run is written up in `L
 | 2 no hole | yes | no `sorry`/`admit`/`native_decide` in `SingerNorm/` | `lean/gate.sh` |
 | 3 axioms | yes | 264 declarations, each with one `#print axioms` report, all on the three standard axioms | `lean/AXIOMS.log` |
 | 4 hypotheses used | yes | 146 declarations with hypotheses, 274 jobs: 272 NEEDED, 2 UNUSED (`congruence_final`'s `1 ≤ m`, `lineB_sum`'s `hcard`), 0 skipped, 0 timeout, controls compiled | `verification/battery/GAPCHECK_REPORT_2026-12-07.md` |
-| 5 conclusion used | yes, both halves | 211 theorems, 446 mutants, 443 killed, 3 killed only by timeout, 0 survived; 26 declarations produced no mutant; witnesses: **101 of 211 SAT-CERTIFIED**, 110 unresolved (85 need a finite field of a prescribed order and the pin cannot name one, 13 the abstract plane, 9 a number field, 3 witness-search misses) | `verification/battery/RUNALL_REPORT_2026-12-07.md`, `SAT_REPORT.md` |
+| 5 conclusion used | yes, both halves | 211 theorems, 446 mutants, 443 killed, 3 killed only by timeout, 0 survived; 25 declarations produced no mutant, and `lemma14_divisibility` has 3 hand-written mutants, all killed; witnesses: **129 of 211 SAT-CERTIFIED**, 82 unresolved (57 of the 85 field-order rows now need a character or element witness rather than an instance, 13 the abstract plane, 9 a number field, 3 witness-search misses) | `verification/battery/RUNALL_REPORT_2026-12-07.md`, `SAT_REPORT.md`, `verification/galois/` |
 | 6 forbidden constructs | yes | token scan clean; linter 2 warnings in 17 files, both the unused `hcard` in `psiB` and `lineB_sum` | `verification/battery/lint.json` |
 | 7 tamper | yes | 53 planted defects rejected, 0 missed, tree restored byte-identically | `lean/tests/tamper.sh` |
 | 8 mutation | yes | 446 mutants over 211 theorems: 443 killed, 3 timeout, 0 survived, 0 unattributed | `verification/battery/RUNALL_REPORT_2026-12-07.md` |
@@ -95,12 +95,14 @@ declaration. Raw records in `verification/battery/`; the run is written up in `L
 Three things the table makes plain and the paper should not be read without. Layer 13 is at **reduced
 strength**: the skill's instrument is a Lean comparison of the blind statements with the real ones, and
 the blind writer had no Lean, so the comparison is textual against the `#check`ed signatures. The
-satisfiability half of layer 5 reaches 101 of the 211 theorems: for those, Lean has been shown a model of
+satisfiability half of layer 5 reaches 129 of the 211 theorems: for those, Lean has been shown a model of
 the hypotheses together with every section variable in scope, so they are not vacuously true. For the other
-110 it says nothing, and the obstacle is reach, not contradiction — layer 9 finds none. Eighty-five of the
-110 need a finite field of a prescribed order, and the pin has no `Fintype` instance for `GaloisField`, so
-`ZMod 2` and `ZMod 3` are the only nameable finite fields; 13 need an inhabited witness for the abstract
-plane of Lemma 2.6; 9 a number field; 3 are witness-search misses. And layers 4–9 and 10–15 together say nothing about the hand proofs of
+82 it says nothing, and the obstacle is reach, not contradiction — layer 9 finds none. The first pass left
+110, 85 of them blocked by one missing instance (`Fintype (GaloisField p n)` at the pin); `Fintype.ofFinite`
+supplies it and 28 of those rows now carry a compiled witness (`verification/galois/GALOIS_WITNESS.lean`).
+The 57 still unresolved in that group need a character, an element of prescribed trace or norm, or a
+quotient of units — a term per row, not an instance; 13 need an inhabited witness for the abstract plane of
+Lemma 2.6; 9 a number field; 3 are witness-search misses. And layers 4–9 and 10–15 together say nothing about the hand proofs of
 §3–§8: they establish that the tree's proofs use their hypotheses and conclusions as stated, that the Lean
 statements say what the paper says where they exist, that the names are real and that the claims are
 sourced.
@@ -161,7 +163,7 @@ setup of §2 — `unitsPow` for the units of `F_s`, `F_{s^2}`, `F_{s^3}` inside 
 What it does not do: Theorem 1.1 has both analytic inputs now — Lemma 1.6 and Lemma 1.7 for `m = 2` at every `q` — its counting step, its Fourier inversion, its instantiated character-of-the-image identity and, since 6 December, its coefficient side: `2A − B·B` is a function on `K^*/F_s^*` with augmentation `s²+1`, both sides are now known to have that augmentation, and its character values `−ψ(B)²` determine it (`eq_twoAminusBB`). Since 6 December the analytic identity is in the tree as far as the Gauss sums go: the division by `q − 1` is `sum_traceZero_eq_card_mul`, the two line sums are `g_E/s²` and `g_K/s` (`sum_line_E`, `sum_line_K`), and `line_sum_identity` assembles them into `∑_{ℓ₁}χ = −(∑_Bψ)²` given the identification of the two characters, which `Transport.lean` then provides (`line_sum_identity_transport`). In `Transport.lean` it builds that identification: `chiTransport` is `χ_E = χ_K ∘ N` as a `MulChar` of `E`, nontrivial whenever `χ_K` is because the norm is onto `K` (`normE_surjective`, from `FiniteField.norm_surjective`), and trivial on `F_{s²}^*` because `N c = c^{s+1} ∈ F_s^*` for `c ∈ F_{s²}` (`chiTransport_trivial`); `psiTransport` is `ψ_E = ψ ∘ Tr_{E/K}`, and `psiTransport_factors` shows that a character of `F_s` composed with the trace `K → F_s` is also one composed with the trace `E → F_{s²}`, through the trace chain `Tr_{K/F}(Tr_{E/K} x) = Tr_{B/F}(Tr_{E/B} x)` (`tr_chain`); `gauss_transport` is Lemma 1.7 at the quadratic extension `E/K`; and `line_sum_identity_transport` puts them together, so that the line-sum identity `∑_{ℓ₁}χ = −(∑_Bψ)²` holds with no character hypotheses left. In `TransportLine.lean` it carries the norm image across: `chiField` reads a character of `K^*/F_s^*` on `K`, `normClass` is the class of the norm, `transCoeff` is the coefficient function of `ν(ℓ₁)` on `K^*/F_s^*`, its character sums are `−(ψ(B))²` at every nontrivial character (`transCoeff_char_twoAminusBB`, the line-sum identity on one side and `lineB_sum` on the other) and its augmentation is `s²+1` (`transCoeff_aug`), so `transCoeff_eq_twoAminusBB` gives `ν(ℓ₁) = 2A − B·B` by Fourier inversion: Theorem 1.1 for the line `ℓ₁`, with `a = 1`. `TransportGeneral.lean` then gives the general line: `mulShift g f` is the coefficient function of `g·X` when `f` is that of `X`, with `sum_mulShift` its augmentation and `mulShift_char` its character sums `ψ(gX) = ψ(g)ψ(X)`; `normClass_mul` is the multiplicativity of the class of the norm; `transCoeffMul` is the fibre-count function of `ν(cℓ₁)` itself, `transCoeffMul_eq` identifies it with `mulShift (ν c) transCoeff`, and `transCoeffMul_eq_mulShift_twoAminusBB` (with its existential form `exists_transCoeffMul`) gives `ν(cℓ₁) = ν(c)(2A − B·B)` — Theorem 1.1 for every line, the lines of `PG(2,s²)` being by definition the sets `cℓ₁`. The `m = 2` case of Lemma 1.7 is proved for every `q`, over odd `q` and over `q = 2^n`;
 Theorem 1.3 needs two things beyond the group-ring layer: the Dedekind step from `Φ_N` separable mod `p` to ramification index `1`, and the cyclotomic identification `𝓞 K = ℤ[ζ_N]`. The first is now in the tree (`DedekindStep.lean`: `ramificationIdx_eq_one_of_separable_minpoly` from Kummer–Dedekind and `multiplicity_eq_one_of_mem_normalizedFactors_squarefree`, with `count_coe_eq_count_normalizedFactors` and `heightOneVal_eq_ramificationIdx` identifying the valuation with the index, so `heightOneVal_algebraMap_eq_one_of_separable_minpoly` and `heightOneVal_eq_one_of_adjoin_eq_top` give `v_𝔭(p) = 1` at every prime over `p`); the second — that `ℤ[ζ_N]` is the full ring of integers for general `N`, which Mathlib has for prime-power levels only — is not. Lemma 1.4's divisibility is now in the tree as well (`Lemma14.lean`: the plane as a structure, the two counting identities and `lemma14_divisibility`, `n - m ∣ q` in any plane of order `q`), though not the lemma's second sentence (`n - m = 1` forces `K` or its complement to be a single point) and not the instantiation of the abstract plane at `PG(2,q)`. `lean/COVERAGE.md` gives the statement-by-statement sheet. The
 fifteen-layer battery of the series is applied to this paper as far as it reaches: layers 4–9 were run at
-the pin on the declarations that exist, including the witness half of layer 5, which reaches 101 of the 211
+the pin on the declarations that exist, including the witness half of layer 5, which reaches 129 of the 211
 (the counts are in §5 and the raw records in `verification/battery/`), and they cannot reach the seven
 numbered statements with no Lean counterpart.
 
@@ -200,7 +202,10 @@ proposition of `CHANGE_LOG.md` §35 — Proposition 2.12 with its proof, the rew
 (`verification/baer/`), and the record updates of §11 below, `REVIEW_TRIAGE.md` §9, `LAYER15_CLAIMS.md`
 and `lean/COVERAGE.md`. **The tag of `v1.19.3`** added layer 5's witness half (`CHANGE_LOG.md` §36):
 101 of the 211 theorems SAT-CERTIFIED and 110 unresolved, with the reason table, `SAT_REPORT.md`,
-`SAT_RESULTS.jsonl` and the paper's §11. **The tag of this deposit is `v1.19.4`**: it applies R3, R4 and
+`SAT_RESULTS.jsonl` and the paper's §11. **The tag of `v1.19.5`** closes the `Fintype` obstruction and the
+`lemma14_divisibility` mutant hole of `CHANGE_LOG.md` §38: 28 of the 85 field-order rows carry a compiled
+`GaloisField` witness (`verification/galois/`), layer history reads 129 of 211 certified, and Lemma 2.6's
+formalisation has 3 killed mutants. **`v1.19.4`** applied R3, R4 and
 R7 of the fourth review (`CHANGE_LOG.md` §37 and `REVIEW_TRIAGE.md` §10) — §12's novelty narrowed to
 Theorem 2.5, Theorem 2.8 and the applications with the index-3 sets named as the classical semiprimitive
 case ([BM72], [SW02]); §7's planar-size count proved in three lines instead of cited; and the even-`s`

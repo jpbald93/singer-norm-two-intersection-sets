@@ -87,9 +87,9 @@ finite field the pin cannot name (`GaloisField` has no `Fintype` instance). The 
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `b7fbef6218fb1ff26d9c028714c90597d7e247fe82275ead01a70fffbfcf11bd` |
-| typeset source | `paper/paper.tex`, sha256 `7d42239a1c9fcd4b21f917b2061c1f8c04e8ae261f03166e73d0112a312c471f` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 21 pages, 230697 bytes, sha256 `eea18e999d875e0897f46a5bf825fedaad0db4b9ce54286db0677879e078e3a0` |
+| source | `paper/PAPER.md`, sha256 `784c6315530f4cc14f39ed39825361834c494dcfeddc61da226f21b22ac988ff` |
+| typeset source | `paper/paper.tex`, sha256 `6b01fbd2dc64736f0e60781338a47bf0933d02434c8639e07481a21877077faf` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 21 pages, 231562 bytes, sha256 `b91bf493d70ef98c25d18c788bf3966e3f442924ef5d1bb0ad74f6f8c2dc47c9` |
 | build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
 | format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

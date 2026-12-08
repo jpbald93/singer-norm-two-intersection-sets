@@ -1128,3 +1128,40 @@ the paper's §10 and §11 keep saying that the tree's Theorem 2.4 is odd-`s`.
 0 fails (abstract 249 words, 14 numbered sections, 21 references, hand-check clause present, AI paragraph
 185 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). The one known
 house-checker false positive (`v1.0.1` in two references) is unchanged and recorded in VERIFICATION §6.
+
+## 38. The `Fintype` obstruction and the mutant hole (8 December 2026, v1.19.5)
+
+The author's instruction (task #31, DM message 16044084, "Yes start with that", after his tap on the
+two-button question about the three limits recorded at v1.19.4) closes two of the limits and leaves the
+third where it was.
+
+**Layer 5, the 85.** The witness pass left 85 statements unresolved for one reason — a statement that
+prescribes the order or characteristic of its ambient field needs a model, and at the pin
+`GaloisField p n` has no `Fintype` instance. It is an instance, not a theorem: the type already carries
+`Field`, `CharP`, `Finite`, `FiniteDimensional` and `IsSplittingField`, and `Fintype.ofFinite` supplies
+what is missing noncomputably. Instantiating the harness's existential by hand with `E := GaloisField p n`
+and the cardinality hypothesis discharged by `GaloisField.card` gives **28 compiled witnesses** — a
+deterministic pass, no model in the loop — so layer 5 reads **129 of 211 certified** and 82 unresolved.
+The 57 remaining in that group each need more than a field (a non-trivial multiplicative character 30, an
+additive character with `FactorsThroughTrace` 8, an element of prescribed trace or norm 12, a unit group
+or quotient 7), which is a Lean term per row rather than an instance. Files:
+`verification/galois/GALOIS_WITNESS.lean` and `.md`; the row-level reasoning is in `LEAN_BATTERY.md` §5b
+and `SAT_REPORT.md`'s addendum; the paper's §11 carries the corrected counts.
+
+**The mutant hole.** `lemma14_divisibility` produced no mutant in the battery — a generator coverage hole,
+not a property of the theorem. Three mutants are now written by hand against its statement: conclusion
+`(n-m) ∣ (q+1)`, conclusion `(n-m) ∣ (q*q)`, hypothesis `n < m`. All three are rejected by Lean at the pin
+(`verification/galois/mutants/`, diffs plus compiler logs), so the formalised Lemma 2.6 has killed-mutant
+evidence and the sentence in `LEAN_BATTERY.md` §5 and in the paper's §11 that made it the exception is
+corrected. The other 25 no-mutant declarations are unchanged.
+
+**Layer 13 is not lifted.** The kernel-checked `R↔B` comparison still is not run. Its two reachable rows
+each need formalisation work that is not a by-product of this pass: P2's class-sum form needs the sum over
+`Eˣ/Kset` (a fibre-count lemma and a quotient sum), and P4's arbitrary-line form needs the shift
+`2A − (bB₀)² = b²(2A − B₀²)` as a declaration. The record therefore keeps saying layer 13 is textual.
+
+**Build and gate.** `paper/build_singer.py`, two `xelatex` runs, 21 pages; `paper/check_paper_format.py`
+0 fails (abstract 249 words, 14 numbered sections, 21 references, hand-check clause present, AI paragraph
+185 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). The one known
+house-checker false positive (`v1.0.1` in two references) is unchanged and recorded in VERIFICATION §6.
+No Lean file of the paper's tree changed; the two new artifacts live under `verification/galois/`.

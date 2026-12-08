@@ -1,0 +1,61 @@
+Scratch/mut/Lemma14_m2.lean:191:53: error: Application type mismatch: The argument
+  hmn
+has type
+  n < m
+but is expected to have type
+  m < n
+in the application
+  lt_of_le_of_lt (Nat.zero_le m) hmn
+Scratch/mut/Lemma14_m2.lean:210:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 2
+  a ≥ 1
+  a - b ≤ -1
+where
+ a := ↑(#(PP.hit K l0))
+ b := ↑(#(PP.hit K l1))
+Scratch/mut/Lemma14_m2.lean:260:35: error: mod_cast has type
+  n < m
+but is expected to have type
+  m < n
+Scratch/mut/Lemma14_m2.lean:266:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(m - n)
+in the target expression
+  ↑(n - m) = ↑n - ↑m
+
+q : ℕ
+PP : Plane q
+hq : 0 < q
+m n : ℕ
+hmn : n < m
+K : Finset PP.Point
+htype : ∀ (l : PP.Line), #(PP.hit K l) = m ∨ #(PP.hit K l) = n
+hnle : n ≤ q + 1
+hnm : 0 < n
+l0 : PP.Line
+hl0 : #(PP.hit K l0) = n
+p0 : PP.Point
+hp0' : p0 ∈ PP.hit K l0
+hp0 : p0 ∈ K
+l1 : PP.Line
+hl1 : #(PP.hit K l1) = m
+hssub : PP.hit K l1 ⊂ PP.pts l1
+p1 : PP.Point
+hp1pts : p1 ∈ PP.pts l1
+hp1' : p1 ∉ PP.hit K l1
+hp1 : p1 ∉ K
+X : ℕ := #({l ∈ PP.thru p1 | #(PP.hit K l) = n})
+eq1 : X * n + (q + 1 - X) * m = #K
+hX : X = #({l ∈ PP.thru p1 | #(PP.hit K l) = n})
+Y : ℕ := #({l ∈ PP.thru p0 | #(PP.hit K l) = n})
+eq2 : Y * n + (q + 1 - Y) * m = #K + q
+hY : Y = #({l ∈ PP.thru p0 | #(PP.hit K l) = n})
+hXle : X ≤ q + 1
+hYle : Y ≤ q + 1
+e1 : ↑X * ↑n + (↑(q + 1) - ↑X) * ↑m = ↑(#K)
+e2 : ↑Y * ↑n + (↑(q + 1) - ↑Y) * ↑m = ↑(#K) + ↑q
+hkey : (↑Y - ↑X) * (↑n - ↑m) = ↑q
+hnmpos : 0 < ↑n - ↑m
+hqpos : 0 < ↑q
+hYX : 0 < ↑Y - ↑X
+⊢ ↑(n - m) = ↑n - ↑m

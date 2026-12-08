@@ -339,17 +339,24 @@ are in the deposit (`LEAN_BATTERY.md`, `verification/battery/`); the summary is 
 - **Layer 5, conclusion used.** Conclusion mutation over the 211 theorems of the tree: 446 mutants, 443
   killed, 0 survived, and 3 killed only by timeout (named in the record, all of them transport lemmas at one
   mutation site). Twenty-six declarations generated no mutant, most of them membership and separation
-  lemmas the generator cannot mutate into a well-typed statement; the exception is the formalised Lemma
-  \ref{lem:nm}, `lemma14_divisibility`, which carries no mutant and therefore has the axiom audit as its
-  only machine evidence. The other half of the layer --- witnesses that the hypotheses are inhabited ---
-  was run: the harness states the existential over the binders in scope and a local model proposes witnesses
-  that only Lean can accept, so every certificate is a compiled term. 101 of the 211 theorems certify,
-  among them 40 of the 139 that carry a hypothesis; the 110 that do not are accounted for, 85 of them by one
-  obstruction: a statement that prescribes the order or the characteristic of the ambient field needs a
-  finite field to name, and at the pin `GaloisField` carries no `Fintype` instance, so only `ZMod 2` and
-  `ZMod 3` can be named. Thirteen need an inhabited witness for the abstract plane of Lemma \ref{lem:nm}
-  and nine a number field; three are witness-search misses. The half establishes non-vacuity where it
-  reaches, and where it does not, the limit is the library rather than the paper.
+  lemmas the generator cannot mutate into a well-typed statement; the formalised Lemma
+  \ref{lem:nm}, `lemma14_divisibility`, had none until three mutants were written by hand against its
+  statement --- changing its conclusion to $(n-m)\mid(q+1)$ and to $(n-m)\mid q^2$, and its hypothesis to
+  $n<m$ --- and all three are rejected by Lean, so the declaration now carries killed-mutant evidence
+  (`verification/galois/mutants/`). The other half of the layer --- witnesses that the hypotheses are
+  inhabited --- was run: the harness states the existential over the binders in scope and a local model
+  proposes witnesses that only Lean can accept, so every certificate is a compiled term. 129 of the 211
+  theorems certify, among them 40 of the 139 that carry a hypothesis. The first pass left 110 unresolved,
+  85 of them by one obstruction: a statement that prescribes the order or the characteristic of the
+  ambient field needs a finite field to name, and at the pin `GaloisField` carries no `Fintype` instance.
+  That instance is a library convenience, not a theorem --- `Fintype.ofFinite` supplies it --- and with it
+  a model of every prime-power order can be named: 28 of the 85 are now certified by a compiled witness
+  (`verification/galois/GALOIS_WITNESS.lean`), and the 57 that remain need more than a field --- a
+  non-trivial multiplicative character, a character factoring through the trace, an element of prescribed
+  trace or norm, or a quotient of units --- not an instance. Of the other 25, thirteen need an inhabited
+  witness for the abstract plane of Lemma \ref{lem:nm} and nine a number field; three are witness-search
+  misses. The half establishes non-vacuity where it reaches, and where it does not, the limit is the
+  library rather than the paper.
 - **Layer 6, forbidden constructs.** The gate's token scan finds no `sorry`, `admit` or `native_decide`;
   the linter's two warnings are the unused hypothesis of layer 4 and not a forbidden construct.
 - **Layer 7, tamper.** Fifty-three planted defects, each a plausible misstatement of a step of this

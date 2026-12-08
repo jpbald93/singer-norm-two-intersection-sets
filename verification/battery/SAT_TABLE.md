@@ -1,4 +1,8 @@
 total sat records: 211; distinct statements: 158
+NOTE (2026-12-08 addendum): the statuses below are the harness run of 2026-12-07. Twenty-eight of the 85
+rows listed under the two finite-field reasons now carry a compiled witness in
+`verification/galois/GALOIS_WITNESS.lean` (`verification/galois/GALOIS_WITNESS.md`), so the live count is
+129 SAT-CERTIFIED and 82 unresolved. The rows are left as the harness recorded them.
 status: {'SAT-CERTIFIED': 101, 'unresolved': 110}
 by kind: {'hyp-free|SAT-CERTIFIED': 61, 'hyp-free|unresolved': 11, 'hyps|SAT-CERTIFIED': 40, 'hyps|unresolved': 99}
 certified by route: {'deterministic': 53, 'model-witness': 47, 'deterministic-pattern': 1}

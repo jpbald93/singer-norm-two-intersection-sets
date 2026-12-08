@@ -93,3 +93,19 @@ blocked on a Mathlib instance rather than on this paper.
 - `SAT_TABLE.md` — the same, grouped: every unresolved statement under its reason, every certificate as
   the `example` Lean accepted.
 - `FIELDS_AT_PIN.log` — the `#synth` check of the instances that exist and the one that does not.
+
+## Addendum, 2026-12-08 02:15 UTC — 28 of the 85, and why the block was an instance
+
+The paragraph above says the 85 field-order rows are blocked by one library instance. That instance is
+`Fintype (GaloisField p n)`, which Mathlib withholds although it gives the type `Field`, `CharP`, `Finite`
+and `IsSplittingField`. `Fintype.ofFinite` supplies it noncomputably, so a witness can name a model of
+every prime-power order. Instantiating the harness's existential by hand for the blocked rows — the
+cardinality hypothesis discharged by `GaloisField.card` and `norm_num`, no model in the loop — **28 of the
+85 now carry a compiled witness** at the pin. The certificate file is
+`verification/galois/GALOIS_WITNESS.lean`; the record, with the model used per row, is
+`verification/galois/GALOIS_WITNESS.md`.
+
+The count for this report is therefore **129 of 211 SAT-CERTIFIED, 82 unresolved** (57 of the 85 still
+open, plus the 13 plane rows, the 9 number-field rows and the 3 misses). The 57 need more than a field: a
+non-trivial multiplicative character (30), an additive character with `FactorsThroughTrace` (8), an element
+of prescribed trace or norm such as `x ∈ Kset` (12), or a unit group or quotient (7).

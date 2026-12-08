@@ -1,0 +1,33 @@
+--- singer_lean/SingerNorm/Lemma14.lean	2026-12-07 14:45:42.698948201 -0500
++++ singer_lean/Scratch/mut/Lemma14_m1.lean	2026-12-07 20:49:32.425459509 -0500
+@@ -181,7 +181,7 @@
+ theorem lemma14_divisibility (hq : 0 < q) {m n : ℕ} (hmn : m < n) (K : Finset PP.Point)
+     (htype : ∀ l, (PP.hit K l).card = m ∨ (PP.hit K l).card = n)
+     (hm : ∃ l, (PP.hit K l).card = m) (hn : ∃ l, (PP.hit K l).card = n) :
+-    (n - m) ∣ q := by
++    (n - m) ∣ (q + 1) := by
+   classical
+   have hnle : n ≤ q + 1 := by
+     obtain ⟨l, hl⟩ := hn
+--- singer_lean/SingerNorm/Lemma14.lean	2026-12-07 14:45:42.698948201 -0500
++++ singer_lean/Scratch/mut/Lemma14_m2.lean	2026-12-07 20:49:32.425840709 -0500
+@@ -178,7 +178,7 @@
+ 
+ /-- **Lemma 1.4, divisibility part.**  If every line of a finite projective plane of order `q` meets a
+ set `K` in `m` or `n > m` points, and both numbers occur, then `n - m` divides `q`. -/
+-theorem lemma14_divisibility (hq : 0 < q) {m n : ℕ} (hmn : m < n) (K : Finset PP.Point)
++theorem lemma14_divisibility (hq : 0 < q) {m n : ℕ} (hmn : n < m) (K : Finset PP.Point)
+     (htype : ∀ l, (PP.hit K l).card = m ∨ (PP.hit K l).card = n)
+     (hm : ∃ l, (PP.hit K l).card = m) (hn : ∃ l, (PP.hit K l).card = n) :
+     (n - m) ∣ q := by
+--- singer_lean/SingerNorm/Lemma14.lean	2026-12-07 14:45:42.698948201 -0500
++++ singer_lean/Scratch/mut/Lemma14_m3.lean	2026-12-07 20:49:32.426194709 -0500
+@@ -181,7 +181,7 @@
+ theorem lemma14_divisibility (hq : 0 < q) {m n : ℕ} (hmn : m < n) (K : Finset PP.Point)
+     (htype : ∀ l, (PP.hit K l).card = m ∨ (PP.hit K l).card = n)
+     (hm : ∃ l, (PP.hit K l).card = m) (hn : ∃ l, (PP.hit K l).card = n) :
+-    (n - m) ∣ q := by
++    (n - m) ∣ (q * q) := by
+   classical
+   have hnle : n ≤ q + 1 := by
+     obtain ⟨l, hl⟩ := hn

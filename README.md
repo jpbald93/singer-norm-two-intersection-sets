@@ -22,7 +22,7 @@ unmodified.
 | `LAYER10_BRIDGES.md` | layer 10: the paper's definitions against the Lean objects, 14 rows |
 | `LAYER11_ANCHORS.md` | layer 11: the names the paper cites, the numbers it prints, and what the pin says |
 | `LAYER13_COMPARISON.md` | layer 13: a blind re-statement of the eleven results by a writer with the prose alone, and the comparison |
-| `LEAN_BATTERY.md`, `verification/battery/` | the battery: layers 1–10 run at the pin on jack, with the harness report, the ablation/inventory run and the linter's output; the two UNUSED hypotheses and the three timeout mutants are named in it. `SAT_REPORT.md`, `SAT_TABLE.md`, `SAT_RESULTS.jsonl` and `FIELDS_AT_PIN.log` are layer 5's witness half: 101 of the 211 theorems certify that their hypotheses are inhabited, 110 do not, and the reason for 85 of those is one missing Mathlib instance |
+| `LEAN_BATTERY.md`, `verification/battery/` | the battery: layers 1–10 run at the pin on jack, with the harness report, the ablation/inventory run and the linter's output; the two UNUSED hypotheses and the three timeout mutants are named in it. `SAT_REPORT.md`, `SAT_TABLE.md`, `SAT_RESULTS.jsonl` and `FIELDS_AT_PIN.log` are layer 5's witness half: 129 of the 211 theorems certify that their hypotheses are inhabited, 82 do not; 85 of the original 110 were blocked by one missing Mathlib instance, and 28 of those are closed by `verification/galois/` |
 | `LAYER14_RESTATEMENT_AUDIT.md` | layer 14: every declaration at the pin against the sentence it is attached to |
 | `LAYER15_CLAIMS.md` | layer 15: eighteen claims against the cited sources, with the evidence level of each |
 | `NOVELTY_FULLTEXT.md` | the full-text pass on the two blind spots (the identity; the 2017–2026 `(m,n)` literature) |
@@ -32,6 +32,7 @@ unmodified.
 | `scout/raw/` | the raw API responses, one file per query |
 | `VERIFICATION.md` | what was run, what was re-run for this deposit, and what was not |
 | `verification/baer/` | the check of Proposition 2.12: the Baer family for `s = 4, 9, 16, 25, 49, 64, 81`, and a brute-force re-check at `s = 4` and `s = 9` |
+| `verification/galois/` | layer 5's `Fintype` addendum: `GALOIS_WITNESS.lean`, 28 compiled witnesses on `GaloisField p n`, with `GALOIS_WITNESS.md`; and `mutants/`, three hand-written mutants of `lemma14_divisibility`, all killed |
 | `CHANGE_LOG.md` | what v2 changed (the author's list), and what this run changed in the house format |
 | `PIN.md` | the pins: archive hash, toolchain, file hashes of the paper build |
 | `RECEIPT.txt` | sha256 of the files this run produced, as a receipt |
