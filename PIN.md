@@ -77,16 +77,19 @@ The author's originals are in `draft/` and `supplement/` and are not modified by
 Layers 4–9 were run on the pinned tree on jack (2026-12-07): `~/leancheck/runall.sh singer_run --fast`
 plus `gapcheck.py` for the ablation and the bridge inventory. The numbers are 274 ablation jobs with 2
 hypotheses UNUSED, 446 conclusion mutants with 443 killed, 3 timeout, 0 survived, and 0 contradictory
-hypothesis sets in 211 probes; the tree is untouched at `ed6783d`. Raw records in `verification/battery/`,
-the write-up in `LEAN_BATTERY.md`.
+hypothesis sets in 211 probes. The witness half of layer 5 was run the same night, without `--fast`:
+101 of the 211 theorems certify that their hypotheses are inhabited, 110 do not, and 85 of the 110 need a
+finite field the pin cannot name (`GaloisField` has no `Fintype` instance). The tree is untouched at
+`ed6783d`. Raw records in `verification/battery/`, the write-up in `LEAN_BATTERY.md` and
+`verification/battery/SAT_REPORT.md`.
 
 ## The build
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `a22904b79be8ddbd8680216ed5ba77ea4896d5fe1b39a6d22904dbbea1ddace5` |
-| typeset source | `paper/paper.tex`, sha256 `945bf39f53250df3ed7cb36cefb4abc3c5a5d58cd6a5083b5958619311df9683` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 20 pages, 226036 bytes, sha256 `06277199539e33889cdc414bd4d63c5a6098fed5b9cdbe4a4ac0c154586d6ef0` |
+| source | `paper/PAPER.md`, sha256 `da07957fd8f0349c31cbdcd37904cfccbff8778a33410f0be90602135e68e177` |
+| typeset source | `paper/paper.tex`, sha256 `face58fa9dffe4db09059e9a4628e7ecc00122e656107a0ae028354749aac25b` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 20 pages, 226975 bytes, sha256 `c67353fb62b083f03b5b449c88115a26d5e01f46b2b45da028d8152b02a5e4e2` |
 | build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
 | format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

@@ -18,7 +18,8 @@ therefore run, and this record replaces the waiver.
 | build | `lake build` → **3,291 jobs, exit 0** |
 | battery | `bash ~/leancheck/runall.sh singer_run --fast`, 2026-12-07 20:58–21:09 UTC |
 | ablation | `AUDIT_MODULE=lc_mod GAPDIR=lc_gap_singer_run python3 ~/leancheck/gapcheck.py`, 21:12–22:05 UTC |
-| raw records | `verification/battery/` (`RUNALL_REPORT`, `RUNALL_LOG`, `GAPCHECK_REPORT`, `GAPCHECK_INVENTORY`, `lint.json`) |
+| witnesses | `mkmod.py singer_run` (no `--fast`), then `lc_mod.py` in three passes, 2026-12-07 22:16 – 2026-12-08 00:40 UTC |
+| raw records | `verification/battery/` (`RUNALL_REPORT`, `RUNALL_LOG`, `GAPCHECK_REPORT`, `GAPCHECK_INVENTORY`, `lint.json`, `SAT_REPORT`, `SAT_TABLE`, `SAT_RESULTS.jsonl`, `FIELDS_AT_PIN.log`) |
 
 The tree was not edited. The mutation layer restores its copy and compares byte-identically
 (`real tree restored, byte-identical`), and `diff -rq` against the clone after the whole run reports no
@@ -32,7 +33,7 @@ difference.
 | 2 no hole | gate forbidden-token scan | **PASS** — no `sorry`, `admit`, `native_decide` |
 | 3 axioms | `#print axioms`, 264 gated declarations | **PASS** — all on `propext`, `Classical.choice`, `Quot.sound` |
 | 4 hypotheses used | ablation, 146 declarations with hypotheses, 274 jobs | **272 NEEDED, 2 UNUSED**, 0 skipped, 0 timeout, all controls compiled (§4) |
-| 5 conclusion used | conclusion mutation, 211 theorems | **443 killed, 0 survived**, 3 killed only by timeout (§5) |
+| 5 conclusion used | conclusion mutation, 211 theorems; then witnesses that the hypotheses are inhabited | **443 killed, 0 survived**, 3 killed only by timeout (§5); satisfiability **101 of 211 certified**, 110 unresolved with their reasons (§5b) |
 | 6 forbidden constructs | gate token scan + unused-variable linter | token scan clean; linter **2 warnings**, both the unused `hcard` (§4) |
 | 7 tamper | `tests/tamper.sh` | **PASS** — 53 defects rejected, 0 missed, tree restored |
 | 8 mutation | same run as layer 5 | **446 mutants, 443 killed, 3 timeout, 0 survived**; 26 declarations produced no mutant (§5) |
@@ -88,12 +89,42 @@ evidence it has.
 211 probes: **0 contradictory hypothesis sets**, 152 `ok`, 59 `no-hyp` (statements with no hypotheses to
 combine), 0 `invalid`, 0 timeout. The 59 are counted as no-hypothesis rather than as support.
 
-## Satisfiability (the model-assisted half of layer 5)
+## 5b — satisfiability, the witness half of layer 5
 
-**Not established.** `runall.sh --fast` sets the 2b job list empty (harness line `sat = []  # fast mode`),
-so 0 witnesses were certified, 0 unresolved, 0 statement-invalid — a coverage hole, not a pass, and it is
-recorded as one. No `*_sat` witness theorems exist in the tree either, so the linked-witness route
-(step 2b+) has nothing to link.
+**Run, and it reaches 101 of 211.** The `--fast` run had left this half empty — the harness line
+`sat = []  # fast mode` — and it was recorded as a hole. It has now been run on the same tree, in three
+passes, 2026-12-07 22:16 – 2026-12-08 00:40 UTC. The harness builds the statement itself,
+`∃ <every in-scope section variable and binder of the theorem>, True`, places it after the declaration, and
+has a local model (qwen3:32b on jack) propose concrete witnesses; **only Lean decides**, every certificate
+is a compiled `example`, and the model never writes or weakens the statement. Two harness defaults written
+for the series' inner-product papers were corrected during the pass — the type slot defaulted to `ℚ`, and
+now picks `ZMod 2` (a field) or `Multiplicative (ZMod 2)` (a group) when the statement needs `Fintype`; the
+prompt hints name the same two types — and the first pass's 24 group-structure failures are an artefact of
+the old default, not of the tree. `SAT_REPORT.md` is the write-up; `SAT_RESULTS.jsonl` the 211 rows.
+
+| | count |
+|---|---|
+| SAT-CERTIFIED — deterministic witness / model witness | **101** (54 / 47) |
+| unresolved | 110 |
+| statement invalid, model error | 0, 0 |
+
+Of the 72 theorems with no propositional hypothesis, 61 certify; of the 139 that carry one, 40 certify.
+The 139 split sharply: 71 of them pin `Nat.card` of the ambient field and **none** of those 71 is
+certifiable, while 40 of the other 68 are.
+
+**Why the 110 are unresolved.** 71 need a finite field of a prescribed size, 14 one of a prescribed
+characteristic and size, 13 an inhabited witness for the tree's abstract `Plane` (that is the formalised
+Lemma 2.6 and its neighbours — no concrete plane is named), 9 a number field or a height-one prime of ℤ,
+and 3 are plain witness-search misses with no field involved. The first two are one obstruction: at the pin
+`GaloisField p n` has **no `Fintype` instance**, so the only nameable finite fields are `ZMod 2` and
+`ZMod 3` — `#synth Fintype (GaloisField 2 6)` fails while `Field (ZMod 2)`, `Fintype (ZMod 2)` and
+`CommGroup (Multiplicative (ZMod 2))` resolve (`FIELDS_AT_PIN.log`). That is 85 of the 110.
+
+**What it establishes.** For 101 statements, Lean has been shown a model of their hypotheses, so they are
+not vacuously true for want of an instance. For the other 110 it establishes nothing — and it is not
+evidence of contradiction: layer 9 finds 0 contradictory hypothesis sets in the same 211. For the 85
+field-order statements a finite field of every prime-power order exists; the paper's theorems are stated
+conditionally on such an `E`; what is missing is one library instance.
 
 ## 10 — definition-bridge inventory
 
@@ -116,6 +147,8 @@ cd ~/singer_run && ~/.elan/bin/lake build
 cd ~ && bash ~/leancheck/runall.sh singer_run --fast          # layers 1,2,4,5,7,8,9
 cd ~/leancheck && AUDIT_MODULE=lc_mod AUDIT_MODULE_DIR=$HOME/lc_mod \
   GAPDIR=lc_gap_singer_run python3 gapcheck.py                # layers 4,10 (ablation, inventory)
+cd ~/leancheck && python3 mkmod.py singer_run                 # no --fast: the witness jobs are kept
+cd ~/lc_mod && python3 lc_mod.py                              # layer 5b (satisfiability), resumable
 ```
 
 The `--fast` flag is what leaves the sat pass empty; dropping it runs the local model over all 211

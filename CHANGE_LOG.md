@@ -1053,3 +1053,40 @@ instead of through the group ring. `verification/baer/BAER_CHECK.log` is the out
 **What did not change.** No numbered statement other than the new Proposition 2.12; no Lean declaration;
 no computed number of the paper. R3 (semiprimitive novelty), R4 (the three-line planar-size proof) and R7
 (the even-`s` form into Theorem 2.4) remain open for the author.
+
+## 36. Layer 5's other half: witnesses that the hypotheses are inhabited (8 December 2026, v1.19.3)
+
+The author asked for the witness pass on the v1.19.1 hand-back ("Do that now", 2026-12-07T21:58Z). The
+mutation half of layer 5 was already in the record; the satisfiability half had been skipped by
+`runall.sh --fast` and named as a coverage hole. It has now been run on the tree at the pin, in three
+passes on jack, 22:16–00:40 UTC. No Lean file changed; the tree stays at `ed6783d`.
+
+**Method.** The harness builds the statement itself, `∃ <every in-scope section variable and binder of the
+theorem>, True`, places it after the declaration, and has a local model propose concrete witnesses; only
+Lean decides, and every certificate is a compiled `example` in a copy of the file. Deterministic patterns
+are tried before any model call. Two harness defaults written for the inner-product papers were corrected
+during the pass and the correction is part of the record: the type slot defaulted to `ℚ` and now picks
+`ZMod 2` (a field) or `Multiplicative (ZMod 2)` (a group) where the statement needs `Fintype`, and the
+model's hints name the same two types.
+
+**Result.** 101 of the 211 theorems are SAT-CERTIFIED (54 by a deterministic witness, 47 by a model
+witness), 110 unresolved, 0 statement-invalid, 0 model error. Of the 72 theorems without a propositional
+hypothesis 61 certify; of the 139 that carry one, 40 do. Of those 139, 71 pin `Nat.card` of the ambient
+field and none of the 71 certifies, while 40 of the other 68 do.
+
+**Why the 110.** 71 need a finite field of a prescribed size, 14 one of a prescribed characteristic and
+size, 13 an inhabited witness for the tree's abstract `Plane` (the formalised Lemma 2.6 and its
+neighbours), 9 a number field or a height-one prime of ℤ, and 3 are witness-search misses with no field
+involved. The first two are one obstruction: at Mathlib `1ccd71f89cbb`, `GaloisField p n` carries no
+`Fintype` instance, so `ZMod 2` and `ZMod 3` are the only nameable finite fields (`#synth Fintype
+(GaloisField 2 6)` fails; `Field (ZMod 2)`, `Fintype (ZMod 2)`, `CommGroup (Multiplicative (ZMod 2))`
+resolve). That is 85 of the 110.
+
+**What it establishes.** For 101 statements, Lean has been shown a model of the hypotheses, so they are not
+vacuously true for want of an instance. For the 110 it establishes nothing, and it is not evidence of
+contradiction — layer 9 finds 0 contradictory hypothesis sets in the same 211. The missing part is a
+library instance, not an idea, and the paper's §11 now says so instead of saying the half was not run.
+
+**Records.** `verification/battery/SAT_REPORT.md` (the write-up), `SAT_RESULTS.jsonl` (211 rows),
+`SAT_TABLE.md` (the per-statement lists), `FIELDS_AT_PIN.log` and `fields_at_pin.lean.txt` (the `#synth`
+check). `LEAN_BATTERY.md` §5b, `VERIFICATION.md` §5 and the paper's §11 carry the counts.

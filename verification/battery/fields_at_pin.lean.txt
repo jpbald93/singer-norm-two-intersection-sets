@@ -1,0 +1,12 @@
+-- Layer-5 satisfiability record: the finite types at the Mathlib pin that carry the instances the
+-- tree's hypotheses need, and the one instance that is missing.  Run with `lake env lean` inside lean/.
+import SingerNorm
+
+#synth Field (ZMod 2)
+#synth Fintype (ZMod 2)
+#synth DecidableEq (ZMod 2)
+#synth CommGroup (Multiplicative (ZMod 2))
+#synth Fintype (Multiplicative (ZMod 2))
+#synth IsCyclic (Multiplicative (ZMod 2))
+#synth Fintype (GaloisField 2 6)
+#synth Fintype (GaloisField 2 4)

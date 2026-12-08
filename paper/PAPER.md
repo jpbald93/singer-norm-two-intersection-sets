@@ -339,8 +339,15 @@ are in the deposit (`LEAN_BATTERY.md`, `verification/battery/`); the summary is 
   mutation site). Twenty-six declarations generated no mutant, most of them membership and separation
   lemmas the generator cannot mutate into a well-typed statement; the exception is the formalised Lemma
   \ref{lem:nm}, `lemma14_divisibility`, which carries no mutant and therefore has the axiom audit as its
-  only machine evidence. The model-assisted half of this layer --- witnesses that the hypotheses are
-  inhabited --- was not run, and the record says so instead of counting an empty set as a pass.
+  only machine evidence. The other half of the layer --- witnesses that the hypotheses are inhabited ---
+  was run: the harness states the existential over the binders in scope and a local model proposes witnesses
+  that only Lean can accept, so every certificate is a compiled term. 101 of the 211 theorems certify,
+  among them 40 of the 139 that carry a hypothesis; the 110 that do not are accounted for, 85 of them by one
+  obstruction: a statement that prescribes the order or the characteristic of the ambient field needs a
+  finite field to name, and at the pin `GaloisField` carries no `Fintype` instance, so only `ZMod 2` and
+  `ZMod 3` can be named. Thirteen need an inhabited witness for the abstract plane of Lemma \ref{lem:nm}
+  and nine a number field; three are witness-search misses. The half establishes non-vacuity where it
+  reaches, and where it does not, the limit is the library rather than the paper.
 - **Layer 6, forbidden constructs.** The gate's token scan finds no `sorry`, `admit` or `native_decide`;
   the linter's two warnings are the unused hypothesis of layer 4 and not a forbidden construct.
 - **Layer 7, tamper.** Fifty-three planted defects, each a plausible misstatement of a step of this
