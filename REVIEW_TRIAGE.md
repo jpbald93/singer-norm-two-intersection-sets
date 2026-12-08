@@ -207,11 +207,11 @@ sizes 2912 and 2993, and it recomputed from fresh primitive polynomials the inte
 |---|---|---|---|
 | R1 | Lean claims outrun the tree: "Lemma 2.1 in full" (the codomain and surjectivity are not there), "Theorem 2.4 for every line" (only the trace-zero `B`), no conic counterpart, and the record claiming a paper sentence that had not been written | MAJOR | **Applied.** §10 now says "up to the codomain", adds the trace-zero-`B` and `2A−(bB₀)² = b²(2A−B₀²)` shift and "the conic description is not formalised"; §1.3 says the divisibility holds in any plane of order `q`, hence in `PG(2,q)`; the acknowledgements' count sentence says "in group-ring form"; `LAYER14`'s F2 disposition now records what was actually done |
 | R2 | The exceptions are not sporadic: for `s = t²` the Baer subplane `U` (order `t²+t+1`) gives `ν⁻¹(aU)` of type `(t+1, s+t+1)` for every square `s` — with `(3,7)` at `s=4`, `(4,13)` at `s=9`, `(5,21)` at `s=16`, `(6,31)` at `s=25`, `(9,73)` at `s=64` — so the `s=4` and `s=9` examples are the subfield family, and the `s=16,25,64` index-3 sets are a second family | MAJOR | **Applied at v1.19.2 (author's decision, 2026-12-07).** Proposition 2.12 with its proof (§6), the abstract, §1.2, §1.3, Remark 6.1(4) and §13 rewritten; the family named as the subfield family with [DGM+08, Table 1]; checked numerically for `s = 4, 9, 16, 25, 49, 64, 81` (`verification/baer/`), and brute-forced at `s = 4` and `s = 9`. See §9 |
-| R3 | The index-3 family's two-weight property is the classical semiprimitive case (Baumert–McEliece; one of the two infinite families in Schmidt–White), not an empirical pattern; the novelty should be narrowed to Theorem 5, Theorem 8 and the applications | MAJOR | **Open for the author.** A novelty-scope judgement on §12 and Remark 6(4); recorded, not applied |
-| R4 | §7's "A planar set of type (m,n) in PG(2,s²) has m(s²+s+1) or n(s²−s+1) points [Bal26]" is supported only by an unrefereed self-citation, and needs `(m,n)` restricted to the Tallini Scafati values | MINOR | **Open**: the three-line proof should be added; not applied here (it is proof text for a statement this pass may not touch) |
+| R3 | The index-3 family's two-weight property is the classical semiprimitive case (Baumert–McEliece; one of the two infinite families in Schmidt–White), not an empirical pattern; the novelty should be narrowed to Theorem 5, Theorem 8 and the applications | MAJOR | **Applied at v1.19.4 (author's decision, 2026-12-08).** §12's novelty narrowed to Theorem 2.5, Theorem 2.8 and their applications, the even-`s` reading removed from the list of new claims, and the index-3 sets named as the classical semiprimitive case in §1.3, §12 and Remark 6.1(4), with only the exhaustive count for `s = 4` claimed there. See §10 |
+| R4 | §7's "A planar set of type (m,n) in PG(2,s²) has m(s²+s+1) or n(s²−s+1) points [Bal26]" is supported only by an unrefereed self-citation, and needs `(m,n)` restricted to the Tallini Scafati values | MINOR | **Applied at v1.19.4.** The three-line proof (flag count, point-pair count, the quadratic and its two roots) added in §7, with `(m,n)` the Tallini Scafati values; the claim no longer rests on [Bal26]. See §10 |
 | R5 | §7's appeal to Lemma 7 should quote the count `(q+1)|K∩π| = c(q²+q+1)` and `gcd(q+1,q²+q+1)=1` | NIT | **Applied** |
 | R6 | §8's reduction assumes `2A − B'·B'` for a `B'` attached to the same primitive element (`a = 1`); for an independently chosen difference set it holds only up to a multiplier | MINOR | **Applied** ("the trace-zero Singer difference set `B'` attached to the same primitive element … with `a = 1`") |
-| R7 | The even-`s` form is claimed as a result (abstract, §1.2, §12) but appears only in Remark 4(4), not in Theorem 4 | MINOR | **Open for the author**: adding it to Theorem 4 changes a numbered statement. The remark's proof is in the paper and the referee calls it correct; the gap is where the result is stated |
+| R7 | The even-`s` form is claimed as a result (abstract, §1.2, §12) but appears only in Remark 4(4), not in Theorem 4 | MINOR | **Applied at v1.19.4.** The even-`s` clause added to Theorem 2.4, with its derivation in Remark 4.4 and the proof of Theorem 2.4 pointing there; abstract, §1.2 and §12 aligned. See §10 |
 | R8 | The paper numbers its statements 1–11, `VERIFICATION.md` uses the draft numbers 1.1–1.7, the layer records use the printed 2.x numbers | MINOR | **Applied**: a concordance line now opens `VERIFICATION.md` §8, and `lean/COVERAGE.md` carried one already |
 | R9 | §10–§11 are pipeline documentation (a fifth of the paper) and belong in the deposit; §10 also says the search result "is the two lists of Section 12", which has prose, not lists | MINOR | **Recorded, not applied**: cutting a fifth of the paper is the author's editorial decision; the "two lists" sentence is fixed to "the two paragraphs" |
 | R10 | Proposition 11 is computational and unlabelled as such in its statement | MINOR | **Applied**: "Proposition (The case `s = 9`, computer-assisted)" |
@@ -220,8 +220,9 @@ sizes 2912 and 2993, and it recomputed from fresh primitive polynomials the inte
 
 R1–R12 as they stood at v1.19.0 changed no numbered statement's content; R2, R3, R4 and R7 were the
 four that would. R2 has since been applied on the author's decision of 2026-12-07, which adds Proposition
-2.12 (§9 below); R3, R4 and R7 remain open. The verdict *minor revision* stands for the v1.19.0 text; the
-text shipped at v1.19.2 is that text with R2 also applied.
+2.12 (§9 below); R3, R4 and R7 have since been applied on the author's decision of 2026-12-08 (§10
+below). The verdict *minor revision* stands for the v1.19.0 text; the text shipped at v1.19.4 is that
+text with R2, R3, R4 and R7 applied.
 
 ## 9. Round 7 — the Baer proposition, applied (7 December 2026)
 
@@ -242,5 +243,27 @@ other coset in one, so `ψ(B) = tψ(x₀)` for a character trivial on `U`; (eq:F
 were already there, and the new cases are `(5,21)`, `(6,31)`, `(8,57)`, `(9,73)`, `(10,91)`.
 
 R3 (the semiprimitive reading), R4 (the three-line planar-size proof) and R7 (the even-`s` form into
-Theorem 2.4) remain open for the author; each changes either a novelty claim or a numbered statement, and
-none was part of this decision.
+Theorem 2.4) were left open at this decision; all three were applied on the author's instruction of
+2026-12-08 (§10).
+
+## 10. Round 8 — R3, R4 and R7 applied (8 December 2026, v1.19.4)
+
+The author's instruction (task #31, DM message 16029190, 2026-12-08T00:57Z, "Can you fix all of these to
+your suggestion") applies the three findings left open at v1.19.3.
+
+| item | change |
+|---|---|
+| R3 | §12's list of new claims is now the norm interpretation, the conic description, Theorem 2.5, Theorem 2.8 and the applications, and the paragraph says so in one sentence; the even-`s` reading is described as Theorem 2.4's second clause, not as a separate construction. §1.3, Remark 6.1(4) and §12 name the index-3 sets as the classical semiprimitive case (Baumert–McEliece [BM72]; Schmidt–White [SW02]); only the exhaustive count for `s = 4` is claimed there |
+| R4 | §7's planar-size claim now carries its proof — the flag count `x + y = s⁴ + s² + 1`, `mx + ny = k(s² + 1)`; the point-pair count `C(m,2)x + C(n,2)y = C(k,2)`; the quadratic `k² − (1 + (m+n−1)(s²+1))k + mn(s⁴+s²+1) = 0` — and for the Tallini Scafati values `m = (s−1)²/2`, `n = (s²+1)/2` its roots `m(s²+s+1)` and `n(s²−s+1)`. [Bal26] no longer carries the claim |
+| R7 | Theorem 2.4 states the even-`s` case (`B·B = B + 2E`, `ν(ℓ)` the line `aB` counted once and `a(A∖(B∪E))` twice, `E` the products of distinct points of `B`, `s(s+1)/2` of them); the proof of Theorem 2.4 points to Remark 4.4, where the derivation is; the abstract, §1.2 and §12 agree with the theorem |
+| references | [BM72] L. D. Baumert, R. J. McEliece, *Weights of irreducible cyclic codes*, added; 21 references |
+
+No theorem or lemma was renumbered. Theorem 2.4 gained a clause, §7 three lines of proof, and Remark
+6.1(4), §1.3 and §12 the semiprimitive attribution. The paper is 21 pages (was 20). The Lean tree is
+untouched at `ed6783d`; its Theorem 2.4 statement stays odd-`s`, which §11's layer-12 bullet and §10's
+coverage paragraph record as the tree's scope, not the paper's.
+
+The R4 quadratic was checked symbolically before it was written into the paper: with `m + n − 1 = s² − s`
+the two claimed roots have product `mn(s⁴+s²+1)` and sum `1 + (m+n−1)(s²+1)`, which are the constant and
+linear coefficients (sympy, `expand((k − m(s²+s+1))(k − n(s²−s+1)))` equals the quadratic). At `s = 9`
+the roots are 2912 and 2993, the sizes §8 uses.

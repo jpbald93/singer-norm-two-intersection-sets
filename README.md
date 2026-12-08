@@ -13,7 +13,7 @@ unmodified.
 |---|---|
 | `paper/PAPER.md` | the working source of the paper (markdown, the artifact of record for the text) |
 | `paper/paper.tex` | the typeset source, generated from `PAPER.md` by `paper/build_singer.py` |
-| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 20 pages, 14 numbered sections plus the unnumbered Acknowledgements |
+| `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf` | the paper, 21 pages, 14 numbered sections plus the unnumbered Acknowledgements |
 | `paper/build_singer.py` | PAPER.md → paper.tex (pandoc + post-processing + thebibliography) |
 | `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |

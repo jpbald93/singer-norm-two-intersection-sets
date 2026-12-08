@@ -1090,3 +1090,41 @@ library instance, not an idea, and the paper's §11 now says so instead of sayin
 **Records.** `verification/battery/SAT_REPORT.md` (the write-up), `SAT_RESULTS.jsonl` (211 rows),
 `SAT_TABLE.md` (the per-statement lists), `FIELDS_AT_PIN.log` and `fields_at_pin.lean.txt` (the `#synth`
 check). `LEAN_BATTERY.md` §5b, `VERIFICATION.md` §5 and the paper's §11 carry the counts.
+
+## 37. R3, R4 and R7: the last three review findings applied (8 December 2026, v1.19.4)
+
+The author's instruction (task #31, DM message 16029190, "Can you fix all of these to your suggestion")
+applies the three findings that were left to him at v1.19.3. R2 had been applied at v1.19.2; with these
+three, every finding of the fourth review that changes the text is closed.
+
+**R3 (novelty scope).** §12's list of new claims keeps the norm interpretation, the conic description,
+Theorem 2.5, Theorem 2.8 and the applications, says in one sentence that the novelty claimed is that of
+Theorems 2.5 and 2.8 and of the applications, and describes the even-`s` reading as the second clause of
+Theorem 2.4 rather than a separate construction. The index-3 sets are named as the classical semiprimitive
+two-weight case in §1.3, Remark 6.1(4) and §12 — Baumert–McEliece [BM72], one of the two infinite families
+of Schmidt–White [SW02] — so that only the exhaustive count for `s = 4` is claimed in that family.
+
+**R4 (the planar-size count).** §7 no longer rests the count on the unrefereed self-citation [Bal26]. The
+sentence now proves it: with `k` the size of the planar set and `x`, `y` the numbers of `m`- and `n`-lines,
+the flag count gives `x + y = s⁴ + s² + 1` and `mx + ny = k(s² + 1)`, the count of point pairs on common
+lines gives `C(m,2)x + C(n,2)y = C(k,2)`, and eliminating `x`, `y` leaves
+`k² − (1 + (m+n−1)(s²+1))k + mn(s⁴+s²+1) = 0`; for the Tallini Scafati values `m = (s−1)²/2`,
+`n = (s²+1)/2` the roots are `m(s²+s+1)` and `n(s²−s+1)`, because `m + n − 1 = s² − s` and the two roots
+have that product and that sum. Checked symbolically before the build; at `s = 9` the roots are 2912 and
+2993, the sizes §8 uses.
+
+**R7 (where the even-`s` result is stated).** Theorem 2.4 now carries the even-`s` clause: `B·B = B + 2E`
+with `E = {yz : y, z ∈ B, y ≠ z}` of size `s(s+1)/2`, so `ν(ℓ)` is `aB` counted once and the
+`s(s−1)/2` points of `a(A∖(B∪E))` counted twice. The derivation stays in Remark 4.4 (squaring is an
+automorphism of `K` fixing `F` setwise, `B^[2] = B`), and the proof of Theorem 2.4 now points there; the
+abstract and §1.2 already carried the two-parity statement.
+
+**Records.** `REVIEW_TRIAGE.md` rows R3, R4 and R7 and its new §10; [BM72] added to the references (21);
+§11's layer-15 bullet now says twenty-one references; `VERIFICATION.md` §12 and the counts in §1 and §6;
+`PIN.md` and `README.md` (21 pages, new hashes). No Lean file changed; the tree stays at `ed6783d`, and
+the paper's §10 and §11 keep saying that the tree's Theorem 2.4 is odd-`s`.
+
+**Build and gate.** `paper/build_singer.py`, two `xelatex` runs, 21 pages; `paper/check_paper_format.py`
+0 fails (abstract 249 words, 14 numbered sections, 21 references, hand-check clause present, AI paragraph
+185 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). The one known
+house-checker false positive (`v1.0.1` in two references) is unchanged and recorded in VERIFICATION §6.

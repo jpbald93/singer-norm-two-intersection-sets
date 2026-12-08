@@ -20,7 +20,7 @@ describes, by its own gate and axiom audit.
 | 2 pre-review | `REVIEW_TRIAGE.md`, `reviews/` | three model families, ten section-parts each, blind to each other; every finding dispositioned |
 | 3 formalisation | `lean/`, `lean/COVERAGE.md`, `lean/PIN.md` | a partial tree: 264 declarations, gate PASS, no `sorry`, three standard axioms; §7 says statement by statement what it proves |
 | 4 battery | `LEAN_BATTERY.md`, `verification/battery/` | all fifteen layers run at the pin: gate PASS 264 declarations, 3,291 jobs; tamper 53/53; 274 ablation jobs with 2 hypotheses UNUSED; 446 conclusion mutants, 443 killed, 3 timeout, 0 survived; 0 contradictory hypothesis sets; linter 2 warnings (the unused `hcard`) |
-| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 20 pages, 14 numbered sections, 249-word abstract, 20 references, 0 format fails |
+| 5 house format | `paper/PAPER.md`, `paper/paper.tex`, the PDF, `FORMAT_CHECK.log` | 21 pages, 14 numbered sections, 249-word abstract, 21 references, 0 format fails |
 | 6 deposit | this repository, `Paper-Singer-deposit.zip` | self-verifying archive at the repository root, in the same commit as the tag |
 | 7 hand-back | the task's report to the author | seven blocks: what is new, what was fixed, what is not proved, what was re-run, the decisions that are his |
 
@@ -111,7 +111,7 @@ sourced.
 adapted for a paper with a partial Lean tree: it keeps the house checks and the "the paper claims no
 machine or formal verification" check, and it requires the hand-check clause to be **present**, at the
 strength the author confirmed (2026-12-06T19:58Z, id 15561382). Its last run (`FORMAT_CHECK.log`) reports
-15 rows, 0 fails: no version token, abstract 249 words, 14 numbered sections, 20 references, 20 pages,
+15 rows, 0 fails: no version token, abstract 249 words, 14 numbered sections, 21 references, 21 pages,
 title 100 characters, no claim of formal verification, no claim of peer review, hand-check clause present,
 AI paragraph present (185 words), no placeholders, no unresolved references, no missing glyphs, and no
 `Undefined control sequence` in the log — the last row was added at v1.17.0, because xelatex in
@@ -194,12 +194,18 @@ the new §11 of the paper with its fifteen-layer map, the house-format pass, the
 triage, the full-text novelty pass on the two blind spots, and the record repairs that pass turned up.
 The tag of `v1.19.1` added the battery run of `CHANGE_LOG.md` §34: layers 4–9 on the tree at the pin,
 with `LEAN_BATTERY.md` and `verification/battery/`, and the paper's §11 reporting them as run rather
-than waived; no Lean file changed. **The tag of this deposit is `v1.19.2`**: it adds the Baer
+than waived; no Lean file changed. **The tag of `v1.19.2`** added the Baer
 proposition of `CHANGE_LOG.md` §35 — Proposition 2.12 with its proof, the rewritten abstract, §1.2,
 §1.3, Remark 6.1(4) and §13, the proposition checked numerically for `s = 4, 9, 16, 25, 49, 64, 81`
 (`verification/baer/`), and the record updates of §11 below, `REVIEW_TRIAGE.md` §9, `LAYER15_CLAIMS.md`
-and `lean/COVERAGE.md`. The tree stays at `ed6783d` and no Lean file changed. The paper is 20 pages.
-Its deposit zip sits at the repository root, in the same commit as the tag of record.
+and `lean/COVERAGE.md`. **The tag of `v1.19.3`** added layer 5's witness half (`CHANGE_LOG.md` §36):
+101 of the 211 theorems SAT-CERTIFIED and 110 unresolved, with the reason table, `SAT_REPORT.md`,
+`SAT_RESULTS.jsonl` and the paper's §11. **The tag of this deposit is `v1.19.4`**: it applies R3, R4 and
+R7 of the fourth review (`CHANGE_LOG.md` §37 and `REVIEW_TRIAGE.md` §10) — §12's novelty narrowed to
+Theorem 2.5, Theorem 2.8 and the applications with the index-3 sets named as the classical semiprimitive
+case ([BM72], [SW02]); §7's planar-size count proved in three lines instead of cited; and the even-`s`
+clause moved into Theorem 2.4. The tree stays at `ed6783d` and no Lean file changed. The paper is 21
+pages. Its deposit zip sits at the repository root, in the same commit as the tag of record.
 
 ## 11. The Baer proposition (round 5)
 
@@ -225,3 +231,37 @@ the proposition, whose proof is the five-line argument of §6. It also reconfirm
 two smallest members of the family that the paper already had — the `s = 4` cosets are the three Baer
 subplanes of `PG(2,4)`, and the `s = 9` one is the index-`7` example of §13 — and it adds `s = 49` and
 `s = 81`, which the referee's list did not contain.
+
+## 12. The R3, R4 and R7 round (v1.19.4)
+
+The three findings left to the author at v1.19.3 were applied on his instruction of 2026-12-08 (task #31,
+DM message 16029190). Each is a text change; none touches the Lean tree, which stays at `ed6783d`.
+
+R3 corrects the novelty scope. The index-3 orbits at `s = 16, 25, 64` are two-intersection sets whose
+two-weight property is the classical semiprimitive case of Baumert–McEliece [BM72] and one of the two
+infinite families of Schmidt–White [SW02]. §12 therefore claims novelty only for Theorem 2.5, Theorem 2.8
+and the applications (the norm interpretation and the `B^[2]` description of the conic stay as the paper's
+reading of [FMX16]'s identity), the even-`s` reading is no longer listed as a separate construction, and
+§1.3, Remark 6.1(4) and §12 say the index-3 sets are not claimed as new beyond the exhaustive count for
+`s = 4`.
+
+R4 replaces a citation by a proof. In §7 the size of a planar set of type `(m,n)` in `PG(2,s²)` was quoted
+from [Bal26]; the sentence now counts flags and point pairs and solves the resulting quadratic. With
+`k` the size and `x`, `y` the numbers of `m`- and `n`-lines, `x + y = s⁴ + s² + 1` and
+`mx + ny = k(s² + 1)`; counting the pairs of points of the set on common lines gives
+`C(m,2)x + C(n,2)y = C(k,2)`; elimination gives `k² − (1 + (m+n−1)(s²+1))k + mn(s⁴+s²+1) = 0`. For the
+Tallini Scafati values `m = (s−1)²/2`, `n = (s²+1)/2` one has `m + n − 1 = s² − s`, so that
+`m(s²+s+1)` and `n(s²−s+1)` have the quadratic's product and sum and are its roots. The identity
+`expand((k − m(s²+s+1))(k − n(s²−s+1))) = k² − (1+(m+n−1)(s²+1))k + mn(s⁴+s²+1)` was checked in sympy
+before the sentence was written; at `s = 9` the roots are 2912 and 2993, the two sizes §8 uses.
+
+R7 moves the even-`s` result into the statement where it is claimed. Theorem 2.4 now ends with the even
+case, `B·B = B + 2E` and `ν(ℓ)` equal to `aB` counted once and `a(A∖(B∪E))` twice, `E` the `s(s+1)/2`
+products of distinct points of `B`; the derivation (squaring is an automorphism of `K` fixing `F` setwise,
+`B^[2] = B`) stays in Remark 4.4 and the theorem's proof now points to it. The abstract and §1.2 already
+stated both parities; §12 was aligned.
+
+The additions are prose: three lines in §7 and two sentences in Theorem 2.4, plus the recording sentences.
+The paper grew from 20 to 21 pages and from 20 to 21 references ([BM72] added). The format gate is
+unchanged at 0 fails. No Lean statement was added, so the tree's Theorem 2.4 remains odd-`s`; §10 and §11
+of the paper say so, and that gap is the tree's scope, not a mismatch introduced here.

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 19:46
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 20:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -725,24 +725,24 @@ File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 ) [2] [3] [4] [5]
 [6] [7] [8] [9] [10]
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
-(Font)              scaled to size 9.41699pt on input line 290.
+(Font)              scaled to size 9.41699pt on input line 292.
  [11]
-Underfull \hbox (badness 2173) in paragraph at lines 316--317
+Underfull \hbox (badness 2173) in paragraph at lines 318--319
 \OT1/cmr/m/n/10.95 1$ \TU/LatinModernRoman(0)/m/n/10.95 at every prime over $\O
 ML/cmm/m/it/10.95 p$ \TU/LatinModernRoman(0)/m/n/10.95 (\TU/DejaVuSansMono(0)/m
 /n/10.95 heightOneVal_algebraMap_eq_one_of_separable_minpoly\TU/LatinModernRoma
 n(0)/m/n/10.95 , and
  []
 
-[12] [13] [14]
-Underfull \hbox (badness 2042) in paragraph at lines 354--357
+[12] [13] [14] [15]
+Underfull \hbox (badness 2042) in paragraph at lines 356--359
 []\TU/LatinModernRoman(0)/b/n/10.95 Layer 1, build. \TU/DejaVuSansMono(0)/m/n/1
 0.95 lake build SingerNorm \TU/LatinModernRoman(0)/m/n/10.95 at \TU/DejaVuSansM
 ono(0)/m/n/10.95 ed6783d \TU/LatinModernRoman(0)/m/n/10.95 (Lean 4 v4.25.0, Mat
 hlib
  []
 
-[15] [16] [17] [18] [19] [20] (./paper.aux)
+[16] [17] [18] [19] [20] [21] (./paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -751,12 +751,12 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: 203FC28F8183083B9BB70A192D0F6C26;2746.
  ) 
 Here is how much of TeX's memory you used:
- 14444 strings out of 474878
- 278065 string characters out of 5762516
- 1973627 words of memory out of 5000000
- 36255 multiletter control sequences out of 15000+600000
+ 14445 strings out of 474878
+ 278071 string characters out of 5762516
+ 1977627 words of memory out of 5000000
+ 36256 multiletter control sequences out of 15000+600000
  572773 words of font info for 143 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 79i,11n,93p,14867b,497s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,11n,93p,14867b,495s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on paper.pdf (20 pages).
+Output written on paper.pdf (21 pages).

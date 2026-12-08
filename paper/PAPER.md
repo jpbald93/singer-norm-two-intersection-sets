@@ -24,7 +24,7 @@ The orbit space $G/H$ has $s^2+s+1$ elements, and under the relative norm $\F_{s
 
 ### Results {#sec:results}
 
-Write $\nu\colon\PG(2,s^2)\to\PG(2,s)$ for the map induced by the norm, and let $B$ be a line of $\PG(2,s)$ in the Singer representation $\PG(2,s)=\F_{s^3}^*/\F_s^*$. Theorem \ref{thm:norm} states that for every line $\ell$ of $\PG(2,s^2)$ there is $a\in\F_{s^3}^*/\F_s^*$ with $\nu(\ell)=a(2\PG(2,s)-B\cdot B)$ in the group ring of $\F_{s^3}^*/\F_s^*$, and that for odd $s$ the product $B\cdot B$ is a non-degenerate conic counted once together with its external points counted twice, so that $\nu(\ell)$ is a conic counted once with its internal points counted twice. The multiplicities $0,1,2$ of $\nu(\ell)$ are the three-valued Gauss periods of index $s^2+s+1$ of $\F_{s^6}$, the period of a class $a$ being $s^2\nu(\ell_1)(a)-M$ with $M=s^2-s+1$. In group-ring form the identity is equivalent to the identity $g_{E,N}=-(sB-\Z_N)^2$ for the Gauss sums that Feng, Momihara and Xiang obtain in [FMX16, §4.1], where the three values are read off the intersection of a line with a conic. What this note adds is the norm interpretation of the multiplicity vector, the explicit description of the conic as the set $B^{[2]}$ of squares counted once with its external points counted twice, and the even-$s$ form.
+Write $\nu\colon\PG(2,s^2)\to\PG(2,s)$ for the map induced by the norm, and let $B$ be a line of $\PG(2,s)$ in the Singer representation $\PG(2,s)=\F_{s^3}^*/\F_s^*$. Theorem \ref{thm:norm} states that for every line $\ell$ of $\PG(2,s^2)$ there is $a\in\F_{s^3}^*/\F_s^*$ with $\nu(\ell)=a(2\PG(2,s)-B\cdot B)$ in the group ring of $\F_{s^3}^*/\F_s^*$, and that for odd $s$ the product $B\cdot B$ is a non-degenerate conic counted once together with its external points counted twice, so that $\nu(\ell)$ is a conic counted once with its internal points counted twice. The multiplicities $0,1,2$ of $\nu(\ell)$ are the three-valued Gauss periods of index $s^2+s+1$ of $\F_{s^6}$, the period of a class $a$ being $s^2\nu(\ell_1)(a)-M$ with $M=s^2-s+1$. In group-ring form the identity is equivalent to the identity $g_{E,N}=-(sB-\Z_N)^2$ for the Gauss sums that Feng, Momihara and Xiang obtain in [FMX16, §4.1], where the three values are read off the intersection of a line with a conic. What this note adds is the norm interpretation of the multiplicity vector, the explicit description of the conic as the set $B^{[2]}$ of squares counted once with its external points counted twice, and the reading of the same identity in characteristic two, where $B^{[2]}=B$ and the conic degenerates to a line.
 
 Theorem \ref{thm:cong} transfers the planarity to a congruence modulo $p$: if $K=\nu^{-1}(S)$ is a union of $H$-orbits of type $(m,n)$ with $n-m=p^j$, then every line of $\PG(2,s)$ meets $S$ in a number of points congruent to $|S|$ modulo $p^{\lceil j/2\rceil}$. For $s=p$ prime this forces $S$, or its complement, to be a line (Theorem \ref{thm:class}), so that the only $H$-invariant two-intersection sets are the Hermitian curves and their complements. The proof does not use [CEK00]; for the planes $\PG(2,p^2)$ it therefore gives an independent proof of their characterisation. The conclusion does not extend to all prime powers: for every square $s=t^2$ the cosets of the subgroup of $A$ of order $t^2+t+1$, the Baer subplanes of $\PG(2,s)$, are further $H$-invariant two-intersection sets, of type $(t+1,s+t+1)$ (Proposition \ref{prop:baer}); and for $s=16$, $25$ and $64$ the orbits of the subgroup of index $3$ of $G$ are further examples (Remark \ref{rem:comp}(4), and see Coykendall and Dover [CD01]).
 
@@ -32,7 +32,7 @@ Two applications to $\PG(3,s^2)$ follow. Corollary \ref{cor:3d} excludes colline
 
 ### What is not claimed {#sec:notclaimed}
 
-The identity $\nu(\ell)=a(2\PG(2,s)-B\cdot B)$, the three-valued periods behind it and the reading of the $0,1,2$ pattern through a conic are [FMX16, §4.1]'s, in Gauss-sum form; we claim the norm interpretation, the explicit description of the conic as the squares $B^{[2]}$ with the external points counted twice, the even-$s$ form, and the consequences below. The characterisation of the $H$-fixed classical unital is [CEK00]'s theorem; we give an independent proof of its restriction to the planes $\PG(2,p^2)$ with $p$ prime. The Hermitian-curve model of the quotient plane is the $H$-analogue of the model of [CEK01], as we say in Remark \ref{rem:comp}(1). The index-$3$ examples of Remark \ref{rem:comp}(4) are those analysed by Coykendall and Dover [CD01] and by Brouwer; what is new there is the exhaustive count for $s=4$; the types $(3,7)$, $(10,14)$ and $(75,91)$ are parameters of those known examples. The Baer-subplane family of Proposition \ref{prop:baer} is the subfield family of the literature --- its $s=9$ case is the $[949,3,936]_{81}$ code of [DGM+08, Table 1] --- and we claim its derivation here, not priority. The divisibility in Lemma \ref{lem:nm} is proved in a Lean 4 development in the deposit, with its gate, its axiom audit and its coverage table, and so are Lemma \ref{lem:nu}, Lemma \ref{lem:singer} and Lemma \ref{lem:dh} in the case $m=2$ for every $q$, together with Theorem \ref{thm:norm} in group-ring form for every line when $s$ is odd; of Theorem \ref{thm:cong} the tree proves the group-ring layer, the $\mathfrak p$-adic step and Dedekind's factorisation step, but not the identification of the ring of integers of $\mathbb Q(\zeta_N)$ with $\Z[\zeta_N]$. Apart from these statements nothing in this paper is machine-checked in the sense of a proof assistant, and Section \ref{sec:verification} says exactly what the tree covers. The results of Sections \ref{sec:normmap} to \ref{sec:3d}, and Proposition \ref{prop:81} up to its last step, are proved by hand; the computer enters in Section \ref{sec:computations} for the enumerations, and in the last step of Proposition \ref{prop:81}, which reports that $314$ finite integer programs are infeasible and supplies no independently checkable certificate.
+The identity $\nu(\ell)=a(2\PG(2,s)-B\cdot B)$, the three-valued periods behind it and the reading of the $0,1,2$ pattern through a conic are [FMX16, §4.1]'s, in Gauss-sum form; we claim the norm interpretation, the explicit description of the conic as the squares $B^{[2]}$ with the external points counted twice, its reading in characteristic two, and the consequences below. The characterisation of the $H$-fixed classical unital is [CEK00]'s theorem; we give an independent proof of its restriction to the planes $\PG(2,p^2)$ with $p$ prime. The Hermitian-curve model of the quotient plane is the $H$-analogue of the model of [CEK01], as we say in Remark \ref{rem:comp}(1). The index-$3$ examples of Remark \ref{rem:comp}(4) are those analysed by Coykendall and Dover [CD01] and by Brouwer, and as two-weight codes they are the classical semiprimitive case of Baumert--McEliece [BM72] and of Schmidt--White [SW02], so their two-weight property is not claimed as new; what is new there is the exhaustive count for $s=4$; the types $(3,7)$, $(10,14)$ and $(75,91)$ are parameters of those known examples. The Baer-subplane family of Proposition \ref{prop:baer} is the subfield family of the literature --- its $s=9$ case is the $[949,3,936]_{81}$ code of [DGM+08, Table 1] --- and we claim its derivation here, not priority. The divisibility in Lemma \ref{lem:nm} is proved in a Lean 4 development in the deposit, with its gate, its axiom audit and its coverage table, and so are Lemma \ref{lem:nu}, Lemma \ref{lem:singer} and Lemma \ref{lem:dh} in the case $m=2$ for every $q$, together with Theorem \ref{thm:norm} in group-ring form for every line when $s$ is odd; of Theorem \ref{thm:cong} the tree proves the group-ring layer, the $\mathfrak p$-adic step and Dedekind's factorisation step, but not the identification of the ring of integers of $\mathbb Q(\zeta_N)$ with $\Z[\zeta_N]$. Apart from these statements nothing in this paper is machine-checked in the sense of a proof assistant, and Section \ref{sec:verification} says exactly what the tree covers. The results of Sections \ref{sec:normmap} to \ref{sec:3d}, and Proposition \ref{prop:81} up to its last step, are proved by hand; the computer enters in Section \ref{sec:computations} for the enumerations, and in the last step of Proposition \ref{prop:81}, which reports that $314$ finite integer programs are infeasible and supplies no independently checkable certificate.
 
 ### Related work {#sec:related}
 
@@ -75,7 +75,7 @@ Let $\nu\colon\PG(2,s^2)\to\PG(2,s)$ be the map induced by the norm, and let $B$
 $$
 \nu(\ell)=a\bigl(2\,\PG(2,s)-B\cdot B\bigr).
 $$
-If $s$ is odd, $B\cdot B=C+2\Ext(C)$ for a non-degenerate conic $C$, so $\nu(\ell)$ is the conic $aC$ counted once with its internal points counted twice.
+If $s$ is odd, $B\cdot B=C+2\Ext(C)$ for a non-degenerate conic $C$, so $\nu(\ell)$ is the conic $aC$ counted once with its internal points counted twice. If $s$ is even, $B\cdot B=B+2E$, where $E=\{yz:y,z\in B,\ y\ne z\}$ has $s(s+1)/2$ points, so $\nu(\ell)$ is the line $aB$ counted once and the $s(s-1)/2$ points of $a\bigl(A\setminus(B\cup E)\bigr)$ counted twice.
 \end{theorem}
 
 Here $\Ext(C)$ and $\Int(C)$ denote the external and internal points of $C$ (the points on two and on no tangents).
@@ -140,6 +140,8 @@ $$
 Two elements of $\Z[A]$ with the same character values are equal (Fourier inversion).
 
 Now let $s$ be odd. The line $B$ is the set of points of the $2$-dimensional $\F$-subspace $W=\ker\Tr_{\K/\F}$. The multiplication map $\mu\colon\mathrm{Sym}^2W\to\K$ is injective: otherwise $xW=yW$ for two independent $x,y\in W$, so $W$ would be closed under multiplication by $y/x\notin\F$ and hence a vector space over $\F(y/x)=\K$, which is impossible for $\dim_\F W=2$. As $\dim\mathrm{Sym}^2W=3$, $\mu$ is an isomorphism, and $y\mapsto y^2$ maps $\PG(W)\cong\PG(1,s)$ onto a non-degenerate conic $C$ (the image of the Veronese conic under $\mu$). In $\mathrm{Sym}^2W$ the product $yz$ is a square only if $y$ and $z$ are proportional; hence the line $yB=\{yz:z\in B\}$ meets $C$ only in $y^2$, that is, it is the tangent of $C$ at $y^2$. For $y\ne z$ the point $yz$ lies on the tangents at $y^2$ and $z^2$, so it is external, and as an external point lies on exactly two tangents, the map $\{y,z\}\mapsto yz$ is a bijection from the $s(s+1)/2$ pairs onto $\Ext(C)$. Hence $B\cdot B=C+2\Ext(C)$, and $2A-B\cdot B=C+2\Int(C)$ since $A=C+\Ext(C)+\Int(C)$.
+
+For even $s$ the same computation is the identity read in characteristic two, and it is carried out in Remark \ref{rem:norm}(4): squaring is then an automorphism of $\K$ fixing $\F$ setwise, so $B^{[2]}=B$, $B\cdot B=B+2E$ and $\nu(\ell_1)=B+2Y$ with $Y=A\setminus(B\cup E)$ of size $s(s-1)/2$.
 \end{proof}
 
 \begin{remark}\label{rem:norm}
@@ -153,7 +155,7 @@ Now let $s$ be odd. The line $B$ is the set of points of the $2$-dimensional $\F
 $$
 \nu(\ell_1)=B^{[2]}+2Y,
 $$
-where $B^{[2]}=\{y^2:y\in B\}$, $E=\{yz:y,z\in B,\ y\ne z\}$ has $s(s+1)/2$ points, and $Y=A\setminus(B^{[2]}\cup E)$ has $s(s-1)/2$ points. For odd $s$, $B^{[2]}=C$ and $Y=\Int(C)$, as in Theorem \ref{thm:norm}. For even $s$, squaring is an automorphism of $\K$ preserving $\F$ setwise and $\Tr_{\K/\F}(y^2)=\Tr_{\K/\F}(y)^2$, so $B^{[2]}=B$: the image of $\ell_1$ is the line $B$ counted once together with the $s(s-1)/2$ points of $Y$ counted twice, and the image of a general line is a translate of that (checked numerically for $s=2,4,8,16$).
+where $B^{[2]}=\{y^2:y\in B\}$, $E=\{yz:y,z\in B,\ y\ne z\}$ has $s(s+1)/2$ points, and $Y=A\setminus(B^{[2]}\cup E)$ has $s(s-1)/2$ points. For odd $s$, $B^{[2]}=C$ and $Y=\Int(C)$, as in Theorem \ref{thm:norm}. For even $s$, squaring is an automorphism of $\K$ preserving $\F$ setwise and $\Tr_{\K/\F}(y^2)=\Tr_{\K/\F}(y)^2$, so $B^{[2]}=B$: the image of $\ell_1$ is the line $B$ counted once together with the $s(s-1)/2$ points of $Y$ counted twice, which proves the even-$s$ clause of Theorem \ref{thm:norm}; the image of a general line is a translate of that (checked numerically for $s=2,4,8,16$).
 \end{remark}
 
 ## 5. The congruence {#sec:cong}
@@ -205,7 +207,7 @@ Conversely let $S=aB$. Then $\psi(S)=\psi(a)\psi(B)$, and \eqref{eq:F} gives $\p
 
 (3) For $s=p^e$ with $e\ge2$, Theorem \ref{thm:cong} does not determine $S$. For $s=9$ and the sets relevant to $\PG(3,81)$ it gives $|S\cap m|\in\{2,5,8\}$ for all lines $m$ of $\PG(2,9)$; sets of size $41$ with these intersection numbers satisfy the standard equations (with $20$, $66$ and $5$ lines of the three kinds), so the congruence and counting alone give no contradiction; we do not know whether such sets of $\PG(2,9)$ exist.
 
-(4) Theorem \ref{thm:class} does not extend to all prime powers: for square $s$ the Baer subplanes of Proposition \ref{prop:baer} are further sets, and if $s\equiv1\pmod 3$, then $3\mid s^2+s+1$, the subgroup $G_3$ of index $3$ of $G$ contains $H$, and its three orbits are the sets $\nu^{-1}(S)$ for the cosets $S$ of the subgroup of index $3$ of $A$; these are the orbits analysed by Coykendall and Dover [CD01]. For $s=4$ an exhaustive search over the $2^{21}$ subsets $S\subseteq A$ gives $48$ two-intersection sets: the $21$ lines of $\PG(2,4)$ and their complements, and the three cosets of the subgroup of order $7$ of $A$, which are Baer subplanes of $\PG(2,4)$ (the case $t=2$ of Proposition \ref{prop:baer}), and their complements. So each orbit of $G_3$ in $\PG(2,16)$ is a set of $91$ points of type $(3,7)$, and its complement has type $(10,14)$. For $s=16$ a direct computation shows that the orbits of $G_3$ in $\PG(2,256)$ have type $(75,91)$. These examples are consistent with Theorem \ref{thm:cong}: for $s=4$ ($j=2$) the lines of $\PG(2,4)$ meet a Baer subplane in $1$ or $3$ points, and for $s=16$ ($j=4$) the lines of $\PG(2,16)$ meet the corresponding coset, of $91$ points, in $3$ or $7$ points, all congruent to $|S|$ modulo $2$ and $4$ respectively. The same computation for $s=25$ and $s=64$ gives orbits of $G_3$ of types $(192,217)$ in $\PG(2,625)$ and $(1323,1387)$ in $\PG(2,4096)$; the lines of $\PG(2,s)$ meet the coset in $7$ or $12$, respectively $19$ or $27$, points, as Theorem \ref{thm:cong} requires. For $s=7$ and $s=13$ the orbits of $G_3$ have three intersection numbers, $(13,16,21)$ and $(49,57,64)$, so the index-$3$ examples occur, among the cases checked, exactly when $p\equiv2\pmod3$.
+(4) Theorem \ref{thm:class} does not extend to all prime powers: for square $s$ the Baer subplanes of Proposition \ref{prop:baer} are further sets, and if $s\equiv1\pmod 3$, then $3\mid s^2+s+1$, the subgroup $G_3$ of index $3$ of $G$ contains $H$, and its three orbits are the sets $\nu^{-1}(S)$ for the cosets $S$ of the subgroup of index $3$ of $A$; these are the orbits analysed by Coykendall and Dover [CD01]. For $s=4$ an exhaustive search over the $2^{21}$ subsets $S\subseteq A$ gives $48$ two-intersection sets: the $21$ lines of $\PG(2,4)$ and their complements, and the three cosets of the subgroup of order $7$ of $A$, which are Baer subplanes of $\PG(2,4)$ (the case $t=2$ of Proposition \ref{prop:baer}), and their complements. So each orbit of $G_3$ in $\PG(2,16)$ is a set of $91$ points of type $(3,7)$, and its complement has type $(10,14)$. For $s=16$ a direct computation shows that the orbits of $G_3$ in $\PG(2,256)$ have type $(75,91)$. These examples are consistent with Theorem \ref{thm:cong}: for $s=4$ ($j=2$) the lines of $\PG(2,4)$ meet a Baer subplane in $1$ or $3$ points, and for $s=16$ ($j=4$) the lines of $\PG(2,16)$ meet the corresponding coset, of $91$ points, in $3$ or $7$ points, all congruent to $|S|$ modulo $2$ and $4$ respectively. The same computation for $s=25$ and $s=64$ gives orbits of $G_3$ of types $(192,217)$ in $\PG(2,625)$ and $(1323,1387)$ in $\PG(2,4096)$; the lines of $\PG(2,s)$ meet the coset in $7$ or $12$, respectively $19$ or $27$, points, as Theorem \ref{thm:cong} requires. These sets are the classical semiprimitive two-weight case (Baumert--McEliece [BM72]; one of the two infinite families of Schmidt--White [SW02]), so the two-weight property itself is classical; what the computation gives is the parameters and the cases in which an orbit of $G_3$ has two intersection numbers. For $s=7$ and $s=13$ the orbits of $G_3$ have three intersection numbers, $(13,16,21)$ and $(49,57,64)$, so the index-$3$ examples occur, among the cases checked, exactly when $p\equiv2\pmod3$.
 \end{remark}
 
 \begin{proof}[Proof of Proposition \ref{prop:baer}]
@@ -218,7 +220,7 @@ the last equality using $\psi(U)=t^2+t+1$. For $\psi$ not trivial on $U$ both $\
 
 ## 7. Sets of type $(m,m+s)$ in $\PG(3,s^2)$ {#sec:3d}
 
-Let $K$ be a set of type $(m,n)$ with respect to lines in $\PG(3,q)$ that is not a trivial example (a point, a plane or the complement of one, for which $n-m\in\{1,q\}$). By [TS72], $q=s^2$ is an odd square, $n-m=s$ and, up to complementation, $m=(s-1)^2/2$, $n=(s^2+1)/2$. Every plane $\pi$ meets $K$ in a planar set of type $(m,n)$: the lines of $\pi$ meet $K$ in $m$ or $n$ points, and if all of them met it in the same number $c$, then $K\cap\pi$ would be empty or all of $\pi$, since $(q+1)|K\cap\pi|=c(q^2+q+1)$ and $\gcd(q+1,q^2+q+1)=1$, forcing $c\in\{0,q+1\}$, which is not in $\{m,n\}$. A planar set of type $(m,n)$ in $\PG(2,s^2)$ has $m(s^2+s+1)$ or $n(s^2-s+1)$ points [Bal26].
+Let $K$ be a set of type $(m,n)$ with respect to lines in $\PG(3,q)$ that is not a trivial example (a point, a plane or the complement of one, for which $n-m\in\{1,q\}$). By [TS72], $q=s^2$ is an odd square, $n-m=s$ and, up to complementation, $m=(s-1)^2/2$, $n=(s^2+1)/2$. Every plane $\pi$ meets $K$ in a planar set of type $(m,n)$: the lines of $\pi$ meet $K$ in $m$ or $n$ points, and if all of them met it in the same number $c$, then $K\cap\pi$ would be empty or all of $\pi$, since $(q+1)|K\cap\pi|=c(q^2+q+1)$ and $\gcd(q+1,q^2+q+1)=1$, forcing $c\in\{0,q+1\}$, which is not in $\{m,n\}$. A planar set of type $(m,n)$ in $\PG(2,s^2)$ has $m(s^2+s+1)$ or $n(s^2-s+1)$ points: writing $k$ for its size, and $x$, $y$ for the numbers of lines meeting it in $m$ and in $n$ points, counting the flags $(P,\ell)$ with $P$ in the set gives $x+y=s^4+s^2+1$ and $mx+ny=k(s^2+1)$, and counting the pairs of its points on common lines gives $\binom{m}{2}x+\binom{n}{2}y=\binom{k}{2}$; eliminating $x$ and $y$ leaves $k^2-\bigl(1+(m+n-1)(s^2+1)\bigr)k+mn(s^4+s^2+1)=0$, which for the Tallini Scafati values $m=(s-1)^2/2$, $n=(s^2+1)/2$ has roots $m(s^2+s+1)$ and $n(s^2-s+1)$, since $m+n-1=s^2-s$ and the two roots have product $mn(s^4+s^2+1)$ and sum $1+(m+n-1)(s^2+1)$.
 
 \begin{proof}[Proof of Corollary \ref{cor:3d}]
 Let $q=p^2$ with $p$ odd, let $K$ be a set of type $(m,m+p)$ with respect to lines in $\PG(3,q)$, which is not a trivial example, and let $g$ be a collineation of prime order $r=p^2-p+1$ fixing $K$; $r\ge7$ is odd. As $r\nmid2=|\mathrm{Aut}(\F_q)|$, $g\in\mathrm{PGL}(4,q)$. Since $r\mid q^2+q+1$ and $r\nmid q-1=(p-1)(p+1)$, the element $q$ has order $3$ modulo $r$. As $\gcd(r,q-1)=1$, $g$ lifts to a matrix $M$ with $M^r=I$; $M$ is semisimple, its eigenvalues are $r$-th roots of unity, and over $\F_q$ its characteristic polynomial is a product of irreducible cubics and factors $x-1$. Hence $M$ is the sum of an irreducible cubic block and a $1\times1$ block, so $g$ fixes a plane $\pi_0$ and acts on it with order $r$. Since $\gcd(p^2+p+1,p^2-p+1)=1$ and $r^2\nmid q^2+q+1$, the $r$-part of $|\mathrm{PGL}(3,q)|=q^3(q^3-1)(q^2-1)$ is $r$, so $\langle g\rangle$ acts on $\pi_0$ as a group conjugate to the subgroup $H$ of a Singer group. Thus $K\cap\pi_0$ is a union of $H$-orbits of type $(m,m+p)$ with $m=(p-1)^2/2$ or $m=(p^2+1)/2$. By Theorem \ref{thm:class} it has type $(1,p+1)$ or $(p^2-p,p^2)$; but $(p-1)^2/2\ne1,p^2-p$ and $(p^2+1)/2\ne1,p^2-p$ for $p\ge3$.
@@ -366,7 +368,7 @@ are in the deposit (`LEAN_BATTERY.md`, `verification/battery/`); the summary is 
   recorded rather than claimed as a pass. The numbers the record prints were re-derived; one stale table
   (`PIN.md`'s build hashes) was found and fixed. `paper/NAMECHECK.log`, `LAYER11_ANCHORS.md`.
 - **Layer 12, prose against code.** The counts of this section were corrected against the tree: 264 gated
-  declarations of 267, and Theorem \ref{thm:norm} only for odd `s`.
+  declarations of 267, and the tree's Theorem \ref{thm:norm} only for odd `s`.
 - **Layer 13, blind re-statement.** Eleven restatements by a writer that had the prose alone, compared with
   the statements at the pin: one same, four narrower, six with no Lean counterpart. The comparison is
   statement-level and **not** kernel-checked --- the writer had no Lean --- and that is the one layer this
@@ -374,7 +376,7 @@ are in the deposit (`LEAN_BATTERY.md`, `verification/battery/`); the summary is 
 - **Layer 14, restatement audit.** Every one of the 267 declarations, against the sentence it is attached
   to: 122 same, 10 narrower, 135 support, none stronger, different or orphan; the ten narrowings are listed
   with their disposition. `LAYER14_RESTATEMENT_AUDIT.md`.
-- **Layer 15, claims against sources.** Nineteen claims against the twenty references and the search
+- **Layer 15, claims against sources.** Nineteen claims against the twenty-one references and the search
   record, with the evidence level of each row; two wording corrections came out of it, and the two blind
   spots the earlier search left were closed by a second pass over zbMATH, arXiv and the open-access
   full texts of the 2017--2026 literature (`LAYER15_CLAIMS.md`, `NOVELTY_FULLTEXT.md`).
@@ -408,19 +410,24 @@ classes; and the $q=9$ case is the subject of Marshall's unrefereed computer-ass
 [Bal26], which also excludes order $7$ at $q=9$ and at $q=25$, and order $43$ at $q=49$, by search.
 
 To our knowledge the norm interpretation of the identity $\nu(\ell)=a(2\PG(2,s)-B\cdot B)$ — the
-multiplicity vector as the norm image of the line — the description of the conic as the set $B^{[2]}$ of
-squares counted once with its external points counted twice, the even-$s$ form, the congruence of
+multiplicity vector as the norm image of the line — and the description of the conic as the set $B^{[2]}$ of
+squares counted once with its external points counted twice are new; so are the congruence of
 Theorem \ref{thm:cong}, the classification of all $H$-invariant two-intersection sets for $p$ prime, the
-collineation exclusion of Corollary \ref{cor:3d}, the $s=9$ exclusion of Proposition \ref{prop:81}, and
-the exhaustive counts of Remark \ref{rem:comp}(2) and (4) are new. The identity itself, in the equivalent
-Gauss-sum form $g_{E,N}=-(sB-\Z_N)^2$, and the reading of the three multiplicities through a conic are
-[FMX16, §4.1]'s; the characterisation of the $H$-fixed classical unital is [CEK00]'s, and
-Theorem \ref{thm:class} gives a second, independent proof of it for the planes $\PG(2,p^2)$; the index-$3$
-examples and their parameters are [CD01]'s and Brouwer's; the Baer-subplane family of Proposition \ref{prop:baer} is the subfield family, whose $s=9$ case is [DGM+08, Table 1], and we claim its derivation in this framework, not priority; the order-$7$ and order-$43$ exclusions of
-[Bal26] are recovered in the proof of Corollary \ref{cor:3d} for $p=3$ and $p=7$, which are new proofs and
-not new exclusions; and the introduction's statement that the existence question for non-trivial sets of
-type $(m,m+s)$ in $\PG(3,s^2)$ is open is subject to [Mar26]'s unrefereed claim for $q=9$. We claim no
-priority over any of these.
+collineation exclusion of Corollary \ref{cor:3d} and the $s=9$ exclusion of Proposition \ref{prop:81}. The
+novelty claimed is thus that of Theorem \ref{thm:cong} and Theorem \ref{thm:class} and of these
+applications; the reading in characteristic two is the second clause of Theorem \ref{thm:norm}, where
+$B^{[2]}=B$ and the conic degenerates to a line, and it is not claimed as a separate construction. The
+identity itself, in the equivalent Gauss-sum form $g_{E,N}=-(sB-\Z_N)^2$, and the reading of the three
+multiplicities through a conic are [FMX16, §4.1]'s; the characterisation of the $H$-fixed classical unital
+is [CEK00]'s, and Theorem \ref{thm:class} gives a second, independent proof of it for the planes
+$\PG(2,p^2)$; the index-$3$ examples and their parameters are [CD01]'s and Brouwer's, and as two-weight
+codes they are the classical semiprimitive case of Baumert--McEliece [BM72] and of Schmidt--White [SW02];
+the Baer-subplane family of Proposition \ref{prop:baer} is the subfield family, whose $s=9$ case is
+[DGM+08, Table 1], and we claim its derivation in this framework, not priority; the order-$7$ and order-$43$
+exclusions of [Bal26] are recovered in the proof of Corollary \ref{cor:3d} for $p=3$ and $p=7$, which are
+new proofs and not new exclusions; and the introduction's statement that the existence question for
+non-trivial sets of type $(m,m+s)$ in $\PG(3,s^2)$ is open is subject to [Mar26]'s unrefereed claim for
+$q=9$. We claim no priority over any of these.
 
 ## 13. Limits and open cases {#sec:limits}
 
@@ -441,22 +448,23 @@ A large-language-model AI assistant was used to write the Lean proofs and the Py
 ::: {#refs}
 1. [Bal26] J. Bald, *Symmetries of two-intersection sets with respect to lines in $\PG(3,q)$, $q$ an odd square: general restrictions, the case $q=25$, and a check for $q=9$*, v1.0.1, 2026, \url{https://github.com/jpbald93/two-intersection-sets-pg3q-symmetries}.
 2. [BBW91] A. Blokhuis, A. E. Brouwer, H. A. Wilbrink, Hermitian unitals are code words, *Discrete Math.* 97 (1991) 63–68.
-3. [CK86] R. Calderbank, W. M. Kantor, The geometry of two-weight codes, *Bull. London Math. Soc.* 18 (1986) 97–122.
-4. [CD01] J. Coykendall, J. Dover, Sets with few intersection numbers from Singer subgroup orbits, *European J. Combin.* 22 (2001) 455–464, doi:10.1006/eujc.2000.0471.
-5. [CEK00] A. Cossidente, G. L. Ebert, G. Korchmáros, A group-theoretic characterization of classical unitals, *Arch. Math.* 74 (2000) 1–5.
-6. [CEK01] A. Cossidente, G. L. Ebert, G. Korchmáros, Unitals in finite Desarguesian planes, *J. Algebraic Combin.* 14 (2001) 119–125, doi:10.1023/A:1011981711246.
-7. [DGM+08] A. A. Davydov, M. Giulietti, S. Marcugini, F. Pambianco, On sharply transitive sets in $\PG(2,q)$, *Innov. Incidence Geom.* 6 (2008) 139–151.
-8. [FMX16] T. Feng, K. Momihara, Q. Xiang, Three-valued Gauss periods, circulant weighing matrices and association schemes, *J. Algebraic Combin.* 43 (2016) 851–875, doi:10.1007/s10801-016-0664-z.
-9. [FHT86] J. C. Fisher, J. W. P. Hirschfeld, J. A. Thas, Complete arcs in planes of square order, *Ann. Discrete Math.* 30 (1986) 243–250.
-10. [Giu02] L. Giuzzi, A characterisation of classical unitals, *J. Geom.* 74 (2002) 86–89.
-11. [HP01] N. Hamilton, T. Penttila, Sets of type $(a,b)$ from subgroups of $\Gamma L(1,p^R)$, *J. Algebraic Combin.* 13 (2001) 67–76.
-12. [Ih24] F. Ihringer, A survey of Cameron–Liebler sets and low degree Boolean functions in Grassmann graphs, arXiv:2411.16288 (2024).
-13. [Kes81] B. C. Kestenband, Unital intersections in finite projective planes, *Geom. Dedicata* 11 (1981) 107–117.
-14. [LN97] R. Lidl, H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia Math. Appl. 20, Cambridge University Press, 1997.
-15. [Mar26] L. Marshall, No set of type $(2,5)$ with respect to lines in $\PG(3,9)$: computer-assisted proof with checkers, software and certificates, v1.0.1, 2026, \url{https://github.com/LeeMarshall1113/pg39-type25}, doi:10.5281/zenodo.24451165 (not peer reviewed).
-16. [Mom17] K. Momihara, Construction of strongly regular Cayley graphs based on three-valued Gauss periods, arXiv:1705.07623 (2017).
-17. [MWX19] K. Momihara, Q. Wang, Q. Xiang, Cyclotomy, difference sets, sequences with low correlation, strongly regular graphs, and related geometric substructures, survey, arXiv:1809.03007 (2018).
-18. [Sch02] B. Schmidt, *Characters and Cyclotomic Fields in Finite Geometry*, Lecture Notes in Math. 1797, Springer, 2002.
-19. [SW02] B. Schmidt, C. White, All two-weight irreducible cyclic codes?, *Finite Fields Appl.* 8 (2002) 1–17.
-20. [TS72] M. Tallini Scafati, Calotte di tipo $(m,n)$ in uno spazio di Galois $S_{r,q}$, *Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.* (8) 53 (1972) 71–81.
+3. [BM72] L. D. Baumert, R. J. McEliece, Weights of irreducible cyclic codes, *Information and Control* 20 (1972) 158–175.
+4. [CK86] R. Calderbank, W. M. Kantor, The geometry of two-weight codes, *Bull. London Math. Soc.* 18 (1986) 97–122.
+5. [CD01] J. Coykendall, J. Dover, Sets with few intersection numbers from Singer subgroup orbits, *European J. Combin.* 22 (2001) 455–464, doi:10.1006/eujc.2000.0471.
+6. [CEK00] A. Cossidente, G. L. Ebert, G. Korchmáros, A group-theoretic characterization of classical unitals, *Arch. Math.* 74 (2000) 1–5.
+7. [CEK01] A. Cossidente, G. L. Ebert, G. Korchmáros, Unitals in finite Desarguesian planes, *J. Algebraic Combin.* 14 (2001) 119–125, doi:10.1023/A:1011981711246.
+8. [DGM+08] A. A. Davydov, M. Giulietti, S. Marcugini, F. Pambianco, On sharply transitive sets in $\PG(2,q)$, *Innov. Incidence Geom.* 6 (2008) 139–151.
+9. [FMX16] T. Feng, K. Momihara, Q. Xiang, Three-valued Gauss periods, circulant weighing matrices and association schemes, *J. Algebraic Combin.* 43 (2016) 851–875, doi:10.1007/s10801-016-0664-z.
+10. [FHT86] J. C. Fisher, J. W. P. Hirschfeld, J. A. Thas, Complete arcs in planes of square order, *Ann. Discrete Math.* 30 (1986) 243–250.
+11. [Giu02] L. Giuzzi, A characterisation of classical unitals, *J. Geom.* 74 (2002) 86–89.
+12. [HP01] N. Hamilton, T. Penttila, Sets of type $(a,b)$ from subgroups of $\Gamma L(1,p^R)$, *J. Algebraic Combin.* 13 (2001) 67–76.
+13. [Ih24] F. Ihringer, A survey of Cameron–Liebler sets and low degree Boolean functions in Grassmann graphs, arXiv:2411.16288 (2024).
+14. [Kes81] B. C. Kestenband, Unital intersections in finite projective planes, *Geom. Dedicata* 11 (1981) 107–117.
+15. [LN97] R. Lidl, H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia Math. Appl. 20, Cambridge University Press, 1997.
+16. [Mar26] L. Marshall, No set of type $(2,5)$ with respect to lines in $\PG(3,9)$: computer-assisted proof with checkers, software and certificates, v1.0.1, 2026, \url{https://github.com/LeeMarshall1113/pg39-type25}, doi:10.5281/zenodo.24451165 (not peer reviewed).
+17. [Mom17] K. Momihara, Construction of strongly regular Cayley graphs based on three-valued Gauss periods, arXiv:1705.07623 (2017).
+18. [MWX19] K. Momihara, Q. Wang, Q. Xiang, Cyclotomy, difference sets, sequences with low correlation, strongly regular graphs, and related geometric substructures, survey, arXiv:1809.03007 (2018).
+19. [Sch02] B. Schmidt, *Characters and Cyclotomic Fields in Finite Geometry*, Lecture Notes in Math. 1797, Springer, 2002.
+20. [SW02] B. Schmidt, C. White, All two-weight irreducible cyclic codes?, *Finite Fields Appl.* 8 (2002) 1–17.
+21. [TS72] M. Tallini Scafati, Calotte di tipo $(m,n)$ in uno spazio di Galois $S_{r,q}$, *Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.* (8) 53 (1972) 71–81.
 :::

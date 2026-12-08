@@ -24,7 +24,7 @@ special or differently-counted form exists and is cited. `NONE-FOUND` — no sou
 | L15-07 | No set of type `(32,41)` with 2993 points in `PG(2,81)` is a union of orbits of the order-73 subgroup; hence no order-73 collineation for `(32,41)` in `PG(3,81)` (Prop. 2.11) | Nothing. Marshall's non-existence is `q = 9`, type `(2,5)`, a different case | `NONE-FOUND` | `[record]` |
 | L15-08 | The `H`-orbits are complete `(s²−s+1)`-arcs (except `s = 2`) (Lemma 2.10's context, §1.1) | Kestenband 1981; Fisher–Hirschfeld–Thas 1986 | `EXISTS-FULL` | `[record]` |
 | L15-09 | The Hermitian curves invariant under `H` are unions of `s+1` orbits (§1.1) | Kestenband 1981 | `EXISTS-FULL` | `[record]` |
-| L15-10 | The index-3 examples and their types `(3,7)`, `(10,14)`, `(75,91)` (Rem. 6.1(4)) | Coykendall–Dover 2001 and Brouwer 1980; the paper concedes them and claims only the exhaustive count for `s = 4` | `EXISTS-FULL` for the examples; the `s=4` count is the paper's | `[record]`, `[secondary]` (CD01 through its review) |
+| L15-10 | The index-3 examples and their types `(3,7)`, `(10,14)`, `(75,91)` (Rem. 6.1(4)) | Coykendall–Dover 2001 and Brouwer 1980; the paper concedes them and claims only the exhaustive count for `s = 4` | `EXISTS-FULL` for the examples; as two-weight codes they are the classical semiprimitive case (Baumert–McEliece [BM72]; Schmidt–White [SW02]), which the paper now says; the `s=4` count is the paper's | `[record]`, `[secondary]` (CD01 through its review) |
 | L15-11 | The parameters: a non-trivial line-type set forces `q = s²` odd, `n−m = s`, `m = (s−1)²/2` up to complementation (§1.1) | Tallini Scafati 1972/76, the `d`-subspace theorem at `d = 1` | `EXISTS-FULL` | `[record]` (`SCOUT.md`; the source is not re-read here) |
 | L15-12 | No non-trivial such set is known; the existence question has been open for five decades (§1.1, §8) | Marshall 2026 (unrefereed) excludes `q = 9`; [Bal26] restricts `q = 9,25,49`; nothing constructs one. The 2017–2026 literature on `(m,n)` sets in `PG(3,q)` counts intersections with **planes**, not lines, and constructs none (`NOVELTY_FULLTEXT.md` N-b1 to N-b8) | `NONE-FOUND` — no source constructs such a set, so "none known" is supported; no source states the question's status as an open problem, which is why the sentence needs the qualifier of L15-F1 | `[re-read]` (`NOVELTY_FULLTEXT.md` §b, Innamorati 2024 full text) |
 | L15-13 | The quotient model `PG(2,s)` by the `H`-orbits is the `H`-analogue of the CEK01 model by Hermitian curves (Rem. 6.1(1)) | Cossidente–Ebert–Korchmáros 2001 for the `(q+1)²` model; Coykendall–Dover 2001 for the same quotient of arc orbits | `EXISTS-PARTIAL` — the model exists (CD01), the norm identification of it with `PG(2,s)` is the paper's | `[record]`, `[secondary]` |
@@ -37,9 +37,12 @@ special or differently-counted form exists and is cited. `NONE-FOUND` — no sou
 
 ## The priority sentence
 
-§11 claims as new: the norm interpretation of the identity, the description of the conic as `B^{[2]}`
-with the external points doubled, the even-`s` form, the congruence, the classification for `p`
-prime, Corollary 2.9, Proposition 2.11, and the exhaustive counts of Remark 6.1(2) and (4).
+§12 claims as new: the norm interpretation of the identity, the description of the conic as `B^{[2]}`
+with the external points doubled, the congruence (Theorem 2.5), the classification for `p` prime
+(Theorem 2.8) and the applications (Corollary 2.9, Proposition 2.11, the computations). Since v1.19.4 the
+even-`s` reading is stated as the second clause of Theorem 2.4 and is not a separate novelty claim, and
+the index-3 sets are named as the classical semiprimitive case ([BM72], [SW02]), so only the exhaustive
+count for `s = 4` is claimed in that family.
 
 The audit supports that list, with the two concessions the paper already makes: the identity in
 Gauss-sum form and the reading of the three values through a conic are FMX16's (L15-01, L15-02), and
