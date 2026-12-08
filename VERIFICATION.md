@@ -270,3 +270,23 @@ The additions are prose: three lines in §7 and two sentences in Theorem 2.4, pl
 The paper grew from 20 to 21 pages and from 20 to 21 references ([BM72] added). The format gate is
 unchanged at 0 fails. No Lean statement was added, so the tree's Theorem 2.4 remains odd-`s`; §10 and §11
 of the paper say so, and that gap is the tree's scope, not a mismatch introduced here.
+
+## 13. The blind delta read (v1.19.6)
+
+Two independent reads of the text as it stood at v1.19.5 were commissioned on 2026-12-08 (DM message
+16053156), one per model family, each given the source, the PDF and the diff of `paper/PAPER.md` from
+v1.19.0 to v1.19.5, and blind to every earlier review. Neither found a false theorem. Both found the same
+statement defect, and it is repaired here: Theorem 2.4 introduced `B` as "a line", while the even-`s`
+clause of the theorem, `B·B = B + 2E`, is true only for the trace-zero line. At `s = 2` the reviewer's
+counterexample is `B = {3,5,6} ⊂ Z₇` with `B^[2] = B`, but `1 + B = {0,4,6}` has `(1+B)^[2] = {0,1,5}`;
+in general `(cB)·(cB) = c²(B·B) = cB + 2c²E`, so the line in the product is `cB`. The identity
+`ν(ℓ) = a(2·PG(2,s) − B·B)` is unaffected — `a` absorbs the shift — but the display was false as written,
+and Theorem 2.4, the two §1 sentences that introduce `B`, and the abstract now fix `B` as the trace-zero
+line. Twelve further text findings (Baer preimages, the §6 embedding, `λA`, the §7 flag count, the §9
+line orbits, §13's opening sentence, the §12 recap, the abstract's "its size", §10's even-`q` synopsis,
+the §11 counts, §15 on Theorem 2.5) are applied; two suggestions were declined with reasons. The
+row-by-row record is `REVIEW_TRIAGE.md` §11.
+
+No number of the paper changed, no Lean file changed, and the tree stays at `ed6783d`. The build is
+21 pages, format gate 0 fails, abstract 250 words; the deposit verifies from its own unpack and from a
+fresh clone of the tag.

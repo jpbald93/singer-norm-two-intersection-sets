@@ -70,9 +70,9 @@ ok    heightOneVal_eq_one_of_adjoin_eq_top                 lean/SingerNorm/Dedek
 ok    lemma14_divisibility                                 lean/SingerNorm/Lemma14.lean:181  (SingerNorm.SingerNorm.Plane.lemma14_divisibility)
 ok    nuBar                                                lean/SingerNorm/Basic.lean:105  (SingerNorm.SingerNorm.nuBar)
 
-## not checked (file paths, prose, commands, 43)
-skip  classify_H.py
+## not checked (file paths, prose, commands, 48)
 skip  verification/baer/
+skip  classify_H.py
 skip  REVIEW_TRIAGE.md
 skip  CHANGE_LOG.md
 skip  lean/
@@ -91,6 +91,9 @@ skip  Classical.choice
 skip  Quot.sound
 skip  lean/AXIOMS.log
 skip  1 ≤ m
+skip  verification/galois/mutants/
+skip  Fintype.ofFinite
+skip  verification/galois/GALOIS_WITNESS.lean
 skip  lean/tests/tamper.sh
 skip  LAYER10_BRIDGES.md
 skip  File.lean:NN

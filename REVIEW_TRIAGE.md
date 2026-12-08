@@ -267,3 +267,46 @@ The R4 quadratic was checked symbolically before it was written into the paper: 
 the two claimed roots have product `mn(s⁴+s²+1)` and sum `1 + (m+n−1)(s²+1)`, which are the constant and
 linear coefficients (sympy, `expand((k − m(s²+s+1))(k − n(s²−s+1)))` equals the quadratic). At `s = 9`
 the roots are 2912 and 2993, the sizes §8 uses.
+
+## 11. Round 9 — a blind read of the changed text (8 December 2026, v1.19.6)
+
+Every review above predates v1.19.2 (Proposition 2.12) and v1.19.4 (R3, R4, R7), so the text as it now
+stands had not been read blind. On the author's instruction of 2026-12-08 (DM message 16053156, "Yes run
+it") two reads were commissioned, one per model family, each with the full `PAPER.md`, the PDF and a
+unified diff of `paper/PAPER.md` from v1.19.0 to v1.19.5, told to review only the changed material and to
+verify every count themselves. Neither saw any earlier review. Reports: Gemini Neon (one MAJOR, four
+MINOR) and GPT-6.2 (nine MINOR, one NIT); the first GPT attempt handed back without its table and was
+sent back for it.
+
+That both found the same MAJOR independently is the round's main result:
+
+| id | source | location | sev | finding | disposition |
+|---|---|---|---|---|---|
+| D1 | Neon; GPT | Theorem 2.4, sentence 1 | MAJOR | `B` is introduced as "a line", but the even-`s` clause `B·B = B + 2E` holds only for the trace-zero line; for `B' = cB`, `B'·B' = c²(B·B) = cB' + 2c²E`. Neon exhibited it at `s = 2` in `F_{2^6}` (`B' = 1 + B`, `B'^[2] ≠ B'`). The identity `ν(ℓ) = a(2PG − B·B)` itself is true for any `B` with `a` absorbing the shift | **APPLIED.** Theorem 2.4, and the two §1 sentences that introduce `B`, define `B = {y ∈ A : Tr_{K/F}(y) = 0}`; the abstract says "the trace-zero line `B`" |
+| D2 | Neon; GPT | §1 Results; abstract; §13; Remark 6.1(4) | MINOR | "The cosets … the Baer subplanes of `PG(2,s)`" calls a subset of `A` a two-intersection set of `PG(2,s²)`; and "the Baer subplanes" reads as all of them — 360 at `s = 4` — where only the `t²−t+1` Singer cosets are proved | **APPLIED.** All four places now speak of the preimages under `ν` of the cosets (the Baer subplanes of the Singer model) |
+| D3 | GPT | §6, proof of Proposition 2.12, first sentence | MINOR | The proof does not say why the image of `F_{t³}*` is a projective subplane of `PG(2,t²)` | **APPLIED.** `F_{t³}` and `F_{t²}` meet in `F_t`, so `F_{t³}` embeds in the compositum `F_{t⁶}` over `F_t`, and its units give `(t³−1)/(t−1) = t²+t+1` classes |
+| D4 | Neon; GPT | §6, proof of Proposition 2.12, `λA` | NIT | "a multiple `λA` of the augmentation" names the group-sum element as the augmentation | **APPLIED.** "a rational multiple `λA` of the group-sum element `A = Σ[x]`" |
+| D5 | GPT | §7, planar-size proof | NIT | "counting the flags gives `x+y = s⁴+s²+1`" — that count is the lines; the flags give `mx+ny = k(s²+1)` | **APPLIED.** "counting lines gives … counting the flags gives …" |
+| D6 | GPT | §9, the Baer check | MINOR | "with all `s²+s+1` lines" — `PG(2,s²)` has `s⁴+s²+1`; the program uses one representative per orbit | **APPLIED.** "a representative of each of the `s²+s+1` orbits of lines (each orbit has `s²−s+1` lines and the set is `H`-invariant, so this covers every line)" |
+| D7 | Neon | §13, paragraph 1 | MINOR | "The Baer family is not the only further kind" is followed by an example that is a member of the Baer family (`t = 3`) | **APPLIED.** The sentence is deleted; "For `s = 9` the Baer family is the family of index 7" |
+| D8 | Neon; GPT | §12 recap; §1 *What is not claimed* | MINOR | The recap "novelty claimed is thus Theorem 2.5 and 2.8 and the applications" omits the norm interpretation and the square locus claimed in the preceding sentence; §1 claims "its reading in characteristic two" while §12 says it is not a separate construction | **APPLIED.** The recap lists the norm interpretation, Theorem 2.5, Theorem 2.8 and the applications; §1 adds "(the second clause of Theorem 2.4, not a separate construction)"; "what is new there is the exhaustive count for `s = 4`" becomes "only the exhaustive count" |
+| D9 | GPT | Abstract, congruence sentence | MINOR | "congruent to its size" — antecedent `K` rather than `S` | **APPLIED.** "to the size of its image" |
+| D10 | GPT | §10, even-`q` synopsis | MINOR | `χ(c²+c+e)` is not constant on the two cosets of `I = {c²+c}`; what is opposite is the pair of sums | **APPLIED.** `T(e) = 2Σ_{z∈I+e}χ(z)` and `T(0)+T(u) = 0` for `u ∉ I` |
+| D11 | Neon; GPT | §11, Layers 4/5/9 counts | MINOR | 146 declarations, 139 propositional hypotheses, 152 probes with hypotheses are adjacent and unexplained | **APPLIED.** Layer 9 now says the 139/72 split is a different partition of the same 211, taken by its own harness step |
+| D12 | GPT | §15, final sentence | MINOR | Theorem 2.5 is listed among the results with "no Lean counterpart", contradicting §10 and §11 on its partial tree | **APPLIED.** Theorem 2.5 is separated as formalised in part (group-ring layer, `p`-adic step, Dedekind step; not `O_K = Z[ζ_N]`) |
+| D13 | Neon | §11, "on jack" | NIT | an unexplained hostname | **NOT APPLIED.** Host nicknames are this series' convention (the paper uses them throughout the battery section) |
+| D14 | GPT | §1, Gauss periods | MINOR | the periods are affine transforms of the normalised multiplicities | **NO CHANGE.** The sentence defines the period as `s²ν(ℓ₁)(a) − M`, which is exactly that affine transform |
+
+**What the two reads verified independently.** Neon: the Proposition 2.12 proof step by step, including
+`k(t+1)+(t²−t+1−k)=t²+1 ⟹ k=1`, `ψ(B)=tψ(x₀)`, `ψ(F)=ψ(−s(ax₀⁻²U))`, and the augmentation `λ=s+t+1`;
+the types `(3,7)`, `(4,13)`, `(5,21)`, `(6,31)`, `(8,57)`, `(9,73)`, `(10,91)` and the point counts of
+`(t²+t+1)(s²−s+1)` for `s ∈ {4,9,16,25,49,64,81}` in Python; the even-`s` clause and `B^[2] = B` by
+enumerating `F_64`; the §7 quadratic symbolically and at `s ∈ {3,5,7,9}`; the §13 `Z_7` projection
+`(4,13,…,13)`; the layer-5 arithmetic `129+57+25 = 211`. GPT: the same proposition (seven types, the
+`s=9` lift of 949 points and the Griesmer sum `936+12+1`), the plane-section equations and roots
+including the complemented parameters, the `s=4` exhaustion of all `2²¹` subsets (21 lines, three cosets,
+their complements), the index-3 values at `s=4,7,13,16,25,64`, and `−(sB−A)² = s²ν(ℓ₁) − (s²−s+1)A`.
+
+**What they could not check** (stated by both): the deposit's Lean tree and logs, the 314 lift
+infeasibilities, and the literature attributions. Neither found a false theorem, and the two verdicts
+were "minor revision".

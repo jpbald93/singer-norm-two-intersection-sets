@@ -78,8 +78,11 @@ Layers 4–9 were run on the pinned tree on jack (2026-12-07): `~/leancheck/runa
 plus `gapcheck.py` for the ablation and the bridge inventory. The numbers are 274 ablation jobs with 2
 hypotheses UNUSED, 446 conclusion mutants with 443 killed, 3 timeout, 0 survived, and 0 contradictory
 hypothesis sets in 211 probes. The witness half of layer 5 was run the same night, without `--fast`:
-101 of the 211 theorems certify that their hypotheses are inhabited, 110 do not, and 85 of the 110 need a
-finite field the pin cannot name (`GaloisField` has no `Fintype` instance). The tree is untouched at
+129 of the 211 theorems certify that their hypotheses are inhabited, 82 do not; 85 of the original 110
+were blocked by one missing instance (`GaloisField` has no `Fintype` at the pin), and 28 of those are now
+closed by `Fintype.ofFinite` (`verification/galois/GALOIS_WITNESS.lean`), the remaining 57 needing a
+character, an element of prescribed trace or norm, or a quotient of units. `lemma14_divisibility` carries
+three hand-written mutants, all rejected. The tree is untouched at
 `ed6783d`. Raw records in `verification/battery/`, the write-up in `LEAN_BATTERY.md` and
 `verification/battery/SAT_REPORT.md`.
 
@@ -87,9 +90,9 @@ finite field the pin cannot name (`GaloisField` has no `Fintype` instance). The 
 
 | item | value |
 |---|---|
-| source | `paper/PAPER.md`, sha256 `784c6315530f4cc14f39ed39825361834c494dcfeddc61da226f21b22ac988ff` |
-| typeset source | `paper/paper.tex`, sha256 `6b01fbd2dc64736f0e60781338a47bf0933d02434c8639e07481a21877077faf` |
-| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 21 pages, 231562 bytes, sha256 `b91bf493d70ef98c25d18c788bf3966e3f442924ef5d1bb0ad74f6f8c2dc47c9` |
+| source | `paper/PAPER.md`, sha256 `6ddc80929ef1e24a6f8d398a3f37ab272eaa37454746a1a0afb432bf128ba5be` |
+| typeset source | `paper/paper.tex`, sha256 `ad9334777c2f25f57c9e1d4cdf8785224c256e49ae143a414d73539dae96063f` |
+| PDF | `paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf`, 21 pages, 233192 bytes, sha256 `832a7a4dbaf7ed4b23287babc35443f8f3879361cb10ec3d0185da2c982de570` |
 | build script | `paper/build_singer.py`, sha256 `794cbc5c207a4ef7946816d0c5bba4cf83505c7a1937e1893f08781f3d5931cc` |
 | format gate | `paper/check_paper_format.py`, sha256 `77d7efeee6abd1fea57c4f2d7e86e9ef3bb0ebc411a445a1791f0fa33418e24d` |
 | xelatex | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |

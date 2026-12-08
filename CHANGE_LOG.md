@@ -1165,3 +1165,56 @@ each need formalisation work that is not a by-product of this pass: P2's class-s
 185 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). The one known
 house-checker false positive (`v1.0.1` in two references) is unchanged and recorded in VERIFICATION §6.
 No Lean file of the paper's tree changed; the two new artifacts live under `verification/galois/`.
+
+## 39. The blind delta read of the changed text (8 December 2026, v1.19.6)
+
+After the v1.19.5 hand-back the author asked two questions in the DM — how confident the formalisation
+makes the mathematics, and how confident the paper is with its reviews — and, told that the one gap was a
+blind read of the text as it now stands (every review predates v1.19.2 and v1.19.4), he answered "Yes run
+it" (DM message 16053156, 2026-12-08T02:07Z). Two independent reads were commissioned, one per model
+family, each given the full source, the typeset PDF and a unified diff of the paper text from v1.19.0 to
+v1.19.5, and told to attack only the changed material and to check every number themselves.
+
+**What they returned.** Both found the same central defect and neither found a false theorem. Gemini Neon
+reported one MAJOR and four MINOR; GPT-6.2 reported nine MINOR and one NIT (its first attempt handed the
+task back with a headline and no table, which was sent back for the table). The MAJOR: Theorem 2.4
+stated "let `B` be a line", while the new even-`s` clause `B·B = B + 2E` is true only for the trace-zero
+line — for a translate `B' = cB` one has `B'·B' = c²(B·B) = cB' + 2c²E`, so the line in the product is
+`cB`, not `B'`; the reviewer exhibited it at `s = 2` (`B = {3,5,6} ⊂ Z₇`, `B' = 1 + B`, `B'^[2] ≠ B'`).
+The identity `ν(ℓ) = a(2·PG(2,s) − B·B)` itself survives for every line, with `a` absorbing the shift;
+it is the display that was false as written. Applied: Theorem 2.4 and the two sentences of §1 that
+introduce `B` now say `B = {y ∈ A : Tr_{K/F}(y) = 0}`, the trace-zero line, and the abstract says so too.
+
+**The other findings, all text-level, all applied unless noted.**
+- §1 said "the cosets of the subgroup of `A` of order `t²+t+1`, the Baer subplanes of `PG(2,s)`, are
+  further `H`-invariant two-intersection sets", conflating a coset of `A` with its preimage in
+  `PG(2,s²)`; the abstract's "the Baer subplanes of `PG(2,s)` give" overstates to all Baer subplanes,
+  of which there are 360 at `s = 4` while only the three Singer cosets are proved. Both now say the
+  preimages under `ν` of the cosets (the Baer subplanes of the Singer model).
+- §7's new proof said "counting the flags gives `x + y = s⁴+s²+1`"; that equation counts lines. Fixed.
+- §9 said the Baer check intersects `ν⁻¹(U)` "with all `s²+s+1` lines"; `PG(2,s²)` has `s⁴+s²+1` lines.
+  The computation uses one representative per orbit; the sentence now says so.
+- §6's proof of Proposition 2.12 now says why `F_{t³}*` maps onto a subplane of `PG(2,t²)` (the two
+  fields meet in `F_t`), and calls `λA` a multiple of the group-sum element, not "of the augmentation".
+- §13 opened a paragraph with "The Baer family is not the only further kind" and then gave a Baer
+  example; the sentence is gone.
+- §12's recap (novelty = Theorems 2.5 and 2.8 and the applications) omitted the norm interpretation and
+  the square locus claimed in the sentence before it; the recap now lists them. §1's "its reading in
+  characteristic two" gained "(the second clause of Theorem 2.4, not a separate construction)", and
+  "what is new there is the exhaustive count for `s = 4`" became "only the exhaustive count".
+- The abstract's congruence sentence said "congruent to its size", ambiguous between `K` and `S`; now
+  "to the size of its image".
+- §10's even-`q` synopsis said `χ(c²+c+e)` "is constant on each of the two cosets"; the sums over the
+  two cosets of `I = {c²+c}` are what is opposite (`T(0) + T(u) = 0`). Rewritten.
+- §11's Layer 9 bullet (152/59) sat beside Layer 5's (139/72) with no explanation; it now says the two
+  are differently taken partitions of the same 211.
+- §15 said Theorems 2.5 and 2.8 "rest on prose and computation and have no Lean counterpart", which
+  contradicts §10 and §11 on Theorem 2.5's partial tree; it now separates the part that is formalised.
+- Not applied: "on jack" in §11 (host nicknames are the series' convention), and a suggestion that the
+  §1 sentence defining the Gauss period misstates it (it defines the period, correctly).
+
+**Build and gate.** `paper/build_singer.py`, two `xelatex` runs, 21 pages; `paper/check_paper_format.py`
+0 fails (abstract 250 words, 14 numbered sections, 21 references, hand-check clause present, AI paragraph
+209 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). No Lean file
+changed; the tree stays at `ed6783d`, and its Theorem 2.4 remains odd-`s` with `B` the trace-zero line,
+which is now the paper's statement too.

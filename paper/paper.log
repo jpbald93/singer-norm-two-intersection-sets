@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 20:54
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.3.25)  7 DEC 2026 21:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -716,14 +716,14 @@ LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
 (Font)              scaled to size 7.74pt on input line 54.
  [1
 
-]
+] [2]
 LaTeX Font Info:    Trying to load font information for U+euf on input line 73.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
-) [2] [3] [4] [5]
-[6] [7] [8] [9] [10]
+) [3] [4] [5] [6]
+[7] [8] [9] [10]
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
 (Font)              scaled to size 9.41699pt on input line 292.
  [11]
@@ -753,10 +753,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 Here is how much of TeX's memory you used:
  14445 strings out of 474878
  278071 string characters out of 5762516
- 1977627 words of memory out of 5000000
+ 1980627 words of memory out of 5000000
  36256 multiletter control sequences out of 15000+600000
  572773 words of font info for 143 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 79i,11n,93p,14867b,495s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,11n,93p,14940b,495s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on paper.pdf (21 pages).

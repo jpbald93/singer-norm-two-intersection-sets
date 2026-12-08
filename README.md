@@ -18,7 +18,7 @@ unmodified.
 | `paper/check_paper_format.py` | the format gate; its last run is `FORMAT_CHECK.log` |
 | `GATE.md` | the frozen claim sheet (22 rows), their verdicts and locators, and the decision `REFRAME` |
 | `SCOUT.md` | the search: nine source classes, the query log with hit counts, the competitor reads, the gaps |
-| `REVIEW_TRIAGE.md` | the reviewers' findings over four rounds, one row each, every row dispositioned |
+| `REVIEW_TRIAGE.md` | the reviewers' findings over nine rounds, one row each, every row dispositioned |
 | `LAYER10_BRIDGES.md` | layer 10: the paper's definitions against the Lean objects, 14 rows |
 | `LAYER11_ANCHORS.md` | layer 11: the names the paper cites, the numbers it prints, and what the pin says |
 | `LAYER13_COMPARISON.md` | layer 13: a blind re-statement of the eleven results by a writer with the prose alone, and the comparison |
