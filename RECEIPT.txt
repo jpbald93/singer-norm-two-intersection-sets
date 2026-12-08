@@ -1,17 +1,17 @@
 # RECEIPT
 
 sha256 of the files this round produced or edited, in the order of the run — the paper build, the format
-gate, the name check, and the records whose text this round changed (the blind delta read and the
-Theorem 2.4 hypothesis, tag v1.19.6). The archive's own `SHA256SUMS`, inside
-`Paper-Singer-deposit.zip`, covers every file of the deposit, including these.
+gate, the name check, and the records whose text this round changed (the four residual rows of the round-9
+read, tag v1.19.7). The archive's own `SHA256SUMS`, inside `Paper-Singer-deposit.zip`, covers every file
+of the deposit, including these.
 
-6ddc80929ef1e24a6f8d398a3f37ab272eaa37454746a1a0afb432bf128ba5be  paper/PAPER.md
-ad9334777c2f25f57c9e1d4cdf8785224c256e49ae143a414d73539dae96063f  paper/paper.tex
-832a7a4dbaf7ed4b23287babc35443f8f3879361cb10ec3d0185da2c982de570  paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf
+27095ce5c7f1bd96d64fa14d8fd9e87054e4fcf2937ce0650d60b5016ba6fc85  paper/PAPER.md
+a6da92ddf743975d99a5077e4deab2d0e29ac48c8065b02b7166d8e8152f5c32  paper/paper.tex
+265a5bf5a04c26dc9a2c5555713a71af2237e4f9eb692dfdb648157caa3bd9cd  paper/Norms of Lines and Singer-Invariant Two-Intersection Sets.pdf
 affd57f85fc1a5bf9d4967eb8aae0e4f42d53f086f1b1ec4038cdd1d2e60663c  FORMAT_CHECK.log
 0be7d11734b968f64e70dd02e333572024d2cd3c27208209fc2bae392bf2d45c  paper/NAMECHECK.log
-39557919777b999728a3a02b259c9f327141a97b7ff1419d51f6518008eb0b96  CHANGE_LOG.md
-c55c7461fd813c693b95f69c24c326ccb1610434d6343e3208223fc9940ea269  REVIEW_TRIAGE.md
-2ec498faec74ee45ded0950a8891636c5bf4857d7572fad91f635767861c21d9  VERIFICATION.md
+687e0f605abecdcc0eceaccad6f4390c4c23bd1f3ee4870d584120759370059e  CHANGE_LOG.md
+dea8bbabb7f61e8328b45d26ae65566b3600b68b4a81067e06cc2bda707033c9  REVIEW_TRIAGE.md
+483295d380d8f904d2189eacceb5ccff69d08e7065d72bcb0c9d59875c3d79d8  VERIFICATION.md
 e3afc4e67156db470fcee12da0e449bc26f207d724f3820c2fbec0d4716d03d4  PIN.md
 3844d34cf0249abb9891b0ddb6db8caf385cfe50c39317a62dbd033a02d4867e  README.md

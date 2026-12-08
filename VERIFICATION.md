@@ -290,3 +290,15 @@ row-by-row record is `REVIEW_TRIAGE.md` §11.
 No number of the paper changed, no Lean file changed, and the tree stays at `ed6783d`. The build is
 21 pages, format gate 0 fails, abstract 250 words; the deposit verifies from its own unpack and from a
 fresh clone of the tag.
+
+## 14. The round-10 residuals (v1.19.7)
+
+After v1.19.6 was shipped, the round-9 findings were checked row by row against the text of the tag
+rather than against the disposition list. Four places carried an older wording: Remark 6.1(4) named "the
+Baer subplanes" instead of the preimages `ν⁻¹(aU)`; §1 still claimed priority for the `s = 4` exhaustive
+count after §12 had dropped it (the clause is deleted, not restored); §11's Layer 4 base (146 of 267) was
+missing; and §1 used `A` before §2 defined it. All four are applied; "on jack" is kept, as the series
+does. The record is `REVIEW_TRIAGE.md` §12; the text change is `CHANGE_LOG.md` §40.
+
+The build is 21 pages, the format gate 0 fails, no number of the paper changed, no Lean file changed, and
+the tree stays at `ed6783d`. The deposit verifies from its own unpack and from a fresh clone of the tag.

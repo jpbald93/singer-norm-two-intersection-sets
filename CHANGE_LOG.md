@@ -1218,3 +1218,30 @@ introduce `B` now say `B = {y ∈ A : Tr_{K/F}(y) = 0}`, the trace-zero line, an
 209 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). No Lean file
 changed; the tree stays at `ed6783d`, and its Theorem 2.4 remains odd-`s` with `B` the trace-zero line,
 which is now the paper's statement too.
+
+## 40. The residual rows of the round-9 read (8 December 2026, v1.19.7)
+
+A row-by-row re-check of the round-9 findings against the shipped v1.19.6 text, at the author's question
+"were all the Neon edits added", found four places where the round-9 dispositions recorded an intent the
+text did not carry. The re-check was done against the text of the tag, not against the fix list.
+
+- Remark 6.1(4) still opened "for square `s` the Baer subplanes of Proposition 2.12 are further sets",
+  although the abstract, §1 Results and §13 had been changed to the preimages `ν⁻¹(aU)`; it now says
+  "the preimages `ν⁻¹(aU)` of the Baer subplanes of Proposition 2.12 are further sets".
+- §1 *What is not claimed* still claimed "what is new there is only the exhaustive count for `s = 4`",
+  while §12's list of new claims had dropped the count; the clause is deleted rather than restored, so no
+  priority is claimed for the enumeration anywhere. The count is reported as a check in §6.
+- §11's Layer 4 bullet said "the 146 declarations that carry hypotheses" beside Layer 5's 139 and Layer 9's
+  152 with no base; it now says "the 146 of the 267 declarations", and the Layer 9 parenthetical adds that
+  the 146 counts declarations rather than theorems.
+- §1 Results used `A` before §2 defines it; the first use now reads "where `A = F_{s³}*/F_s*` is the Singer
+  group".
+
+Declined on the record: Neon's "on jack" in §11 — host nicknames are the series' convention. The
+row-by-row record is `REVIEW_TRIAGE.md` §12.
+
+**Build and gate.** `paper/build_singer.py`, two `xelatex` runs, 21 pages; `paper/check_paper_format.py`
+0 fails (abstract 250 words, 14 numbered sections, 21 references, hand-check clause present, AI paragraph
+209 words, no placeholders, no `??`, no missing glyph, no undefined control sequence). No Lean file
+changed; the tree stays at `ed6783d`. The deposit was rebuilt over the same file list with the changed
+records and the new `REVIEW_TRIAGE.md` §12.

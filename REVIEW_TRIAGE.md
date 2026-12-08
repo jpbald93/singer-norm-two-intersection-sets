@@ -310,3 +310,24 @@ their complements), the index-3 values at `s=4,7,13,16,25,64`, and `−(sB−A)�
 **What they could not check** (stated by both): the deposit's Lean tree and logs, the 314 lift
 infeasibilities, and the literature attributions. Neither found a false theorem, and the two verdicts
 were "minor revision".
+
+## 12. Round 10 — the residual rows of the round-9 read (8 December 2026, after v1.19.6)
+
+A row-by-row re-check of round 9 against the shipped v1.19.6 text found four places the disposition
+record had claimed closed but the text did not show. §11's D2 says all four places speak of the preimages
+of the cosets: the abstract, §1 Results and §13 do, but the first sentence of Remark 6.1(4) still said
+"the Baer subplanes of Proposition 2.12 are further sets". §11's D8 kept the words "only the exhaustive
+count" in §1 while §12's recap of new claims omits that count, which is the mismatch Neon's row 3 named.
+§11's D11 reconciled Layer 5's 139 with Layer 9's 152 but not Layer 4's 146. And §1 uses `A` before §2
+defines it, the second half of Neon's Baer row.
+
+| id | source | location | finding | disposition |
+|---|---|---|---|---|
+| E1 | Neon, row 2 (second location) | Remark 6.1(4), first sentence | the objects are named as "the Baer subplanes", not their preimages | **APPLIED.** "the preimages `ν⁻¹(aU)` of the Baer subplanes of Proposition 2.12 are further sets" |
+| E2 | Neon, row 3; GPT-6.2, row 8 | §1 *What is not claimed* | claims "what is new there is only the exhaustive count for `s = 4`" while §12's recap omits the count, and the count's priority is not established by the enumeration | **APPLIED by deletion.** The clause is gone, so no priority is claimed for the enumeration anywhere; the alternative of restoring the claim in §12 is the author's call |
+| E3 | Neon, row 5; GPT-6.2, row 11 | §11, Layer 4 | the 146 declarations are adjacent to Layer 5's 139 and Layer 9's 152 with no base given | **APPLIED.** "the 146 of the 267 declarations that carry hypotheses", and the Layer 9 parenthetical now adds that the 146 counts declarations rather than theorems |
+| E4 | Neon, row 2 (sub-point) | §1 Results | `A` is used before §2 defines it | **APPLIED.** "where `A = F_{s³}*/F_s*` is the Singer group" at the first use |
+
+Rebuilt at the same time: 21 pages, no missing character, no overfull box, format gate 0 fails. The
+lesson recorded here: a disposition row is evidence of the editor's intent, not of the text; the round-9
+rows were checked against the fix list, and three of them against the text only now.
